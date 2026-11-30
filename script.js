@@ -1,472 +1,225 @@
 /* ============================================
-   AVISPAS RACING - Main JavaScript
-   Interactions, Animations & Motion
+   AVISPAS RACING — Motion & Interactions
    ============================================ */
-
-// ===== LOADER =====
-window.addEventListener('load', () => {
-    const loader = document.getElementById('loader');
-    setTimeout(() => {
-        loader.classList.add('hidden');
-        document.body.style.overflow = '';
-        initAnimations();
-    }, 2200);
-});
 
 document.body.style.overflow = 'hidden';
 
-// ===== PARTICLES SYSTEM =====
-class ParticleSystem {
-    constructor(canvas) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
-        this.particles = [];
-        this.mouse = { x: 0, y: 0 };
-        this.resize();
-        this.createParticles();
-        this.bindEvents();
-        this.animate();
-    }
-
-    resize() {
-        this.canvas.width = window.innerWidth;
-        this.canvas.height = window.innerHeight;
-    }
-
-    createParticles() {
-        const count = Math.min(60, Math.floor(window.innerWidth / 20));
-        this.particles = [];
-        for (let i = 0; i < count; i++) {
-            this.particles.push({
-                x: Math.random() * this.canvas.width,
-                y: Math.random() * this.canvas.height,
-                size: Math.random() * 2 + 0.5,
-                speedX: (Math.random() - 0.5) * 0.5,
-                speedY: (Math.random() - 0.5) * 0.3,
-                opacity: Math.random() * 0.5 + 0.1,
-                color: Math.random() > 0.7 ? '#FFD600' : '#FF8C00'
-            });
-        }
-    }
-
-    bindEvents() {
-        window.addEventListener('resize', () => {
-            this.resize();
-            this.createParticles();
-        });
-        window.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
-        });
-    }
-
-    animate() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
-        this.particles.forEach(p => {
-            p.x += p.speedX;
-            p.y += p.speedY;
-
-            // Wrap around
-            if (p.x < 0) p.x = this.canvas.width;
-            if (p.x > this.canvas.width) p.x = 0;
-            if (p.y < 0) p.y = this.canvas.height;
-            if (p.y > this.canvas.height) p.y = 0;
-
-            // Draw particle
-            this.ctx.beginPath();
-            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            this.ctx.fillStyle = p.color;
-            this.ctx.globalAlpha = p.opacity;
-            this.ctx.fill();
-        });
-
-        // Draw connections
-        this.ctx.globalAlpha = 0.05;
-        this.ctx.strokeStyle = '#FFD600';
-        this.ctx.lineWidth = 0.5;
-        for (let i = 0; i < this.particles.length; i++) {
-            for (let j = i + 1; j < this.particles.length; j++) {
-                const dx = this.particles[i].x - this.particles[j].x;
-                const dy = this.particles[i].y - this.particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 150) {
-                    this.ctx.globalAlpha = 0.03 * (1 - dist / 150);
-                    this.ctx.beginPath();
-                    this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
-                    this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
-                    this.ctx.stroke();
-                }
-            }
-        }
-
-        this.ctx.globalAlpha = 1;
-        requestAnimationFrame(() => this.animate());
-    }
-}
-
-// Initialize particles
-const particleCanvas = document.getElementById('particles-canvas');
-if (particleCanvas) {
-    new ParticleSystem(particleCanvas);
-}
-
-// ===== NAVIGATION =====
-const navbar = document.getElementById('navbar');
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
-const navLinks = document.querySelectorAll('.nav-link, .mobile-link');
-
-// Scroll effect
-let lastScroll = 0;
-window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-
-    if (currentScroll > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-
-    lastScroll = currentScroll;
-
-    // Update active nav link
-    updateActiveNavLink();
-});
-
-// Hamburger menu
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    mobileMenu.classList.toggle('active');
-    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
-});
-
-// Close mobile menu on link click
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => {
+        if (loader) loader.classList.add('hidden');
         document.body.style.overflow = '';
-    });
+        initReveal();
+    }, 950);
 });
 
-// Update active nav link on scroll
-function updateActiveNavLink() {
-    const sections = document.querySelectorAll('section[id]');
-    const scrollPos = window.scrollY + 100;
+// ===== CURSOR FOLLOWER (DESKTOP) =====
+const cursorDot = document.querySelector('.cursor-dot');
+if (cursorDot && window.matchMedia('(min-width: 768px) and (hover: hover)').matches) {
+    let mx = 0, my = 0, cx = 0, cy = 0;
 
-    sections.forEach(section => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
+    window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursorDot.classList.add('active');
+    });
 
+    const loop = () => {
+        cx += (mx - cx) * 0.18;
+        cy += (my - cy) * 0.18;
+        cursorDot.style.left = `${cx}px`;
+        cursorDot.style.top = `${cy}px`;
+        requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+
+    document.querySelectorAll('a, button, .tier, .car-frame').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorDot.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover'));
+    });
+}
+
+// ===== NAVIGATION & MOBILE MENU =====
+const nav = document.getElementById('nav');
+const menuBtn = document.getElementById('menu-btn');
+const mobileNav = document.getElementById('mobile-nav');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+    if (!nav) return;
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+
+    const scrollPos = window.scrollY + 140;
+    document.querySelectorAll('section[id]').forEach(sec => {
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
         if (scrollPos >= top && scrollPos < top + height) {
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${id}`) {
-                    link.classList.add('active');
-                }
+            navAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
             });
         }
     });
+});
+
+if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', () => {
+        const active = menuBtn.classList.toggle('active');
+        mobileNav.classList.toggle('active', active);
+        document.body.style.overflow = active ? 'hidden' : '';
+    });
+
+    document.querySelectorAll('.mobile-link, .mobile-cta').forEach(link => {
+        link.addEventListener('click', () => {
+            menuBtn.classList.remove('active');
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
 }
 
-// ===== COUNTDOWN =====
+// ===== COUNTDOWN TO FEB 2027 =====
 function updateCountdown() {
-    // Target: February 1, 2027
     const target = new Date('2027-02-01T08:00:00').getTime();
-    const now = new Date().getTime();
-    const diff = target - now;
+    const diff = Math.max(0, target - Date.now());
 
-    if (diff <= 0) {
-        document.getElementById('days').textContent = '000';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        return;
-    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    const elD = document.getElementById('cd-d');
+    const elH = document.getElementById('cd-h');
+    const elM = document.getElementById('cd-m');
+    const elS = document.getElementById('cd-s');
 
-    document.getElementById('days').textContent = String(days).padStart(3, '0');
-    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    if (elD) elD.textContent = String(d).padStart(3, '0');
+    if (elH) elH.textContent = String(h).padStart(2, '0');
+    if (elM) elM.textContent = String(m).padStart(2, '0');
+    if (elS) elS.textContent = String(s).padStart(2, '0');
 }
-
-setInterval(updateCountdown, 1000);
 updateCountdown();
+setInterval(updateCountdown, 1000);
 
-// ===== SCROLL ANIMATIONS =====
-function initAnimations() {
+// ===== REVEAL, COUNTERS & PROGRESS BARS =====
+function initReveal() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.classList.add('visible');
 
-                // Animate progress bars
-                if (entry.target.classList.contains('car-progress') || entry.target.querySelector('.progress-fill')) {
-                    const fills = entry.target.querySelectorAll ? entry.target.querySelectorAll('.progress-fill') : [];
-                    fills.forEach(fill => {
-                        setTimeout(() => fill.classList.add('animated'), 300);
-                    });
-                }
+            el.querySelectorAll('[data-count]').forEach(animateCount);
+            if (el.hasAttribute('data-count')) animateCount(el);
 
-                // Animate counters
-                const counters = entry.target.querySelectorAll('[data-count]');
-                counters.forEach(counter => {
-                    animateCounter(counter);
-                });
+            el.querySelectorAll('.prog-fill').forEach((bar, i) => {
+                setTimeout(() => bar.classList.add('animated'), i * 110);
+            });
 
-                // Animate route path
-                const routePath = entry.target.querySelector('.route-path');
-                if (routePath) {
-                    routePath.style.animation = 'drawRoute 3s cubic-bezier(0.16, 1, 0.3, 1) forwards';
-                }
-            }
+            observer.unobserve(el);
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
-    });
-
-    // Also observe car-progress separately
-    const carProgress = document.querySelector('.car-progress');
-    if (carProgress) observer.observe(carProgress);
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
-// Counter animation
-function animateCounter(element) {
-    const target = parseInt(element.dataset.count);
-    const duration = 2000;
+function animateCount(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseInt(el.dataset.count, 10);
     const start = performance.now();
+    const duration = 1400;
 
-    function update(currentTime) {
-        const elapsed = currentTime - start;
-        const progress = Math.min(elapsed / duration, 1);
-
-        // Easing
-        const eased = 1 - Math.pow(1 - progress, 4);
-        const current = Math.floor(eased * target);
-
-        element.textContent = current.toLocaleString();
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        } else {
-            element.textContent = target.toLocaleString();
-        }
-    }
-
-    requestAnimationFrame(update);
+    const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = Math.floor(eased * target).toLocaleString('es-ES');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString('es-ES');
+    };
+    requestAnimationFrame(tick);
 }
 
 // ===== FAQ ACCORDION =====
-document.querySelectorAll('.faq-question').forEach(button => {
-    button.addEventListener('click', () => {
-        const item = button.parentElement;
-        const isActive = item.classList.contains('active');
+document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const wasOpen = item.classList.contains('active');
 
-        // Close all
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('active');
+            const q = i.querySelector('.faq-q');
+            if (q) q.setAttribute('aria-expanded', 'false');
+        });
 
-        // Toggle current
-        if (!isActive) {
+        if (!wasOpen) {
             item.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
         }
     });
 });
 
-// ===== LANGUAGE SWITCHER =====
-let currentLang = 'es';
+// ===== LANGUAGE SWITCHER (ES / EN) =====
+let lang = 'es';
+const langBtn = document.getElementById('lang-btn');
 
-const langToggle = document.getElementById('lang-toggle');
+if (langBtn) {
+    langBtn.addEventListener('click', () => {
+        lang = lang === 'es' ? 'en' : 'es';
+        langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-lang', lang);
 
-langToggle.addEventListener('click', () => {
-    currentLang = currentLang === 'es' ? 'en' : 'es';
-    updateLanguage();
-});
-
-function updateLanguage() {
-    const flag = langToggle.querySelector('.lang-flag');
-    const label = langToggle.querySelector('.lang-label');
-
-    if (currentLang === 'es') {
-        flag.textContent = '🇬🇧';
-        label.textContent = 'EN';
-    } else {
-        flag.textContent = '🇪🇸';
-        label.textContent = 'ES';
-    }
-
-    document.documentElement.setAttribute('data-lang', currentLang);
-
-    // Update all translatable elements
-    document.querySelectorAll('[data-es][data-en]').forEach(el => {
-        const text = el.getAttribute(`data-${currentLang}`);
-        if (text) {
+        document.querySelectorAll('[data-es][data-en]').forEach(el => {
+            const val = el.getAttribute(`data-${lang}`);
+            if (!val) return;
             if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                el.placeholder = text;
+                el.placeholder = val;
             } else {
-                el.innerHTML = text;
+                el.textContent = val;
             }
-        }
+        });
     });
 }
-
-// ===== SMOOTH SCROLL =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const offset = 80;
-            const top = target.offsetTop - offset;
-            window.scrollTo({
-                top: top,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
 
 // ===== CONTACT FORM =====
-const contactForm = document.getElementById('contact-form');
-const formSuccess = document.getElementById('form-success');
+const form = document.getElementById('contact-form');
+const formOk = document.getElementById('form-ok');
 
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
+if (form) {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
-
-        const formData = new FormData(contactForm);
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-
-        submitBtn.innerHTML = '<span>Enviando...</span>';
-        submitBtn.disabled = true;
+        const data = new FormData(form);
+        const btn = form.querySelector('button[type="submit"]');
+        const prev = btn.innerHTML;
+        btn.disabled = true;
 
         try {
-            const response = await fetch(contactForm.action, {
+            const res = await fetch(form.action, {
                 method: 'POST',
-                body: formData,
+                body: data,
                 headers: { 'Accept': 'application/json' }
             });
-
-            if (response.ok) {
-                contactForm.reset();
-                formSuccess.classList.add('visible');
-                setTimeout(() => formSuccess.classList.remove('visible'), 5000);
+            if (res.ok) {
+                form.reset();
+                if (formOk) formOk.classList.add('visible');
+                setTimeout(() => formOk && formOk.classList.remove('visible'), 5000);
             } else {
-                // Fallback: open email
-                const name = formData.get('name');
-                const email = formData.get('email');
-                const type = formData.get('type');
-                const message = formData.get('message');
-                window.location.href = `mailto:avispasracing@gmail.com?subject=Colaboración Avispas Racing - ${type}&body=Nombre: ${name}%0AEmail: ${email}%0ATipo: ${type}%0A%0A${message}`;
+                fallbackMail(data);
             }
-        } catch (err) {
-            // Fallback: open email
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const type = formData.get('type');
-            const message = formData.get('message');
-            window.location.href = `mailto:avispasracing@gmail.com?subject=Colaboración Avispas Racing - ${type}&body=Nombre: ${name}%0AEmail: ${email}%0ATipo: ${type}%0A%0A${message}`;
+        } catch {
+            fallbackMail(data);
         }
 
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
+        btn.innerHTML = prev;
+        btn.disabled = false;
     });
 }
 
-// ===== PARALLAX EFFECT (subtle) =====
-let ticking = false;
-window.addEventListener('scroll', () => {
-    if (!ticking) {
-        requestAnimationFrame(() => {
-            const scrolled = window.scrollY;
-            const heroGradient = document.querySelector('.hero-gradient');
-            if (heroGradient && scrolled < window.innerHeight) {
-                heroGradient.style.transform = `translateY(${scrolled * 0.3}px)`;
-            }
-            ticking = false;
-        });
-        ticking = true;
-    }
-});
-
-// ===== TILT EFFECT ON CARDS (desktop only) =====
-if (window.matchMedia('(min-width: 768px)').matches) {
-    document.querySelectorAll('.tier-card, .mission-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = (y - centerY) / centerY * -3;
-            const rotateY = (x - centerX) / centerX * 3;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        });
-    });
+function fallbackMail(data) {
+    const name = encodeURIComponent(data.get('name') || '');
+    const email = encodeURIComponent(data.get('email') || '');
+    const type = encodeURIComponent(data.get('type') || '');
+    const msg = encodeURIComponent(data.get('message') || '');
+    window.location.href = `mailto:avispasracing@gmail.com?subject=Avispas%20Racing%20-%20${type}&body=Nombre:%20${name}%0AEmail:%20${email}%0A%0A${msg}`;
 }
-
-// ===== MAGNETIC BUTTONS =====
-if (window.matchMedia('(min-width: 768px)').matches) {
-    document.querySelectorAll('.btn-primary').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-
-            btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) translateY(-2px)`;
-        });
-
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = '';
-        });
-    });
-}
-
-// ===== CURSOR GLOW (desktop) =====
-if (window.matchMedia('(min-width: 768px) and (hover: hover)').matches) {
-    const glow = document.createElement('div');
-    glow.style.cssText = `
-        position: fixed;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(255,214,0,0.04) 0%, transparent 70%);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 0;
-        transform: translate(-50%, -50%);
-        transition: opacity 0.3s;
-    `;
-    document.body.appendChild(glow);
-
-    document.addEventListener('mousemove', (e) => {
-        glow.style.left = e.clientX + 'px';
-        glow.style.top = e.clientY + 'px';
-    });
-}
-
-// ===== CONSOLE BRANDING =====
-console.log(
-    '%c🐝 AVISPAS RACING %c UniRaid 2027 ',
-    'background: #FFD600; color: #000; font-size: 16px; font-weight: bold; padding: 8px 12px; border-radius: 4px 0 0 4px;',
-    'background: #FF8C00; color: #fff; font-size: 16px; padding: 8px 12px; border-radius: 0 4px 4px 0;'
-);
-console.log('Barcelona → Marruecos | Rally Solidario');
-console.log('https://www.instagram.com/avispasracing');
