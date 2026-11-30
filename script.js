@@ -1,6 +1,6 @@
 /* ============================================
    AVISPAS RACING — Motion Graphics & Interactions
-   Auto-hide Pill Nav · Scroll-driven SVG & Parallax
+   Auto-hide Pill Nav · Scroll Route · Car Decal Sim
    ============================================ */
 
 document.body.style.overflow = 'hidden';
@@ -12,10 +12,11 @@ window.addEventListener('load', () => {
         document.body.style.overflow = '';
         initReveal();
         initRouteDraw();
+        initInteractiveRoute();
     }, 850);
 });
 
-// ===== SCROLL ENGINE: PROGRESS, AUTO-HIDE PILL NAV, PARALLAX, ACTIVE LINKS =====
+// ===== SCROLL ENGINE =====
 const navShell = document.getElementById('nav-shell');
 const scrollProgress = document.getElementById('scroll-progress');
 const parallaxEls = document.querySelectorAll('[data-parallax]');
@@ -49,12 +50,11 @@ function updateScrollEffects() {
     const y = window.scrollY;
     const docH = document.documentElement.scrollHeight - window.innerHeight;
 
-    // 1. Top progress bar
     if (scrollProgress && docH > 0) {
         scrollProgress.style.width = `${Math.min(100, (y / docH) * 100)}%`;
     }
 
-    // 2. Auto-hide floating pill header on scroll down, reveal on scroll up
+    // Auto-hide pill header on scroll down, show on scroll up
     if (navShell) {
         const delta = y - lastScrollY;
         if (y > 140 && delta > 6) {
@@ -65,7 +65,7 @@ function updateScrollEffects() {
         lastScrollY = y;
     }
 
-    // 3. Scroll-linked hero parallax + subtle scale
+    // Hero parallax
     parallaxEls.forEach(el => {
         const speed = parseFloat(el.dataset.parallax || '0.15');
         if (y < window.innerHeight * 1.2) {
@@ -74,15 +74,15 @@ function updateScrollEffects() {
         }
     });
 
-    // 4. Scroll-driven SVG route path drawing
+    // Scroll-drawn SVG route path
     if (routeSection && routePath && routeLen > 0) {
         const rect = routeSection.getBoundingClientRect();
         const vh = window.innerHeight;
-        const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height * 0.7)));
+        const progress = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / (rect.height * 0.72)));
         routePath.style.strokeDashoffset = routeLen * (1 - progress);
     }
 
-    // 5. Active section highlight in pill nav
+    // Active section highlight
     const pos = y + 160;
     document.querySelectorAll('section[id]').forEach(sec => {
         const top = sec.offsetTop;
@@ -91,6 +91,90 @@ function updateScrollEffects() {
         if (pos >= top && pos < top + height) {
             navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
         }
+    });
+}
+
+// ===== INTERACTIVE SCROLL ROUTE =====
+function initInteractiveRoute() {
+    const stageCards = document.querySelectorAll('.stage-card');
+    const stageImg = document.getElementById('route-stage-img');
+    const stageKm = document.getElementById('route-stage-km');
+    const stageLoc = document.getElementById('route-stage-loc');
+    const mapDots = document.querySelectorAll('.map-dot');
+
+    if (!stageCards.length || !stageImg) return;
+
+    const activateStage = (card) => {
+        const idx = card.dataset.stage;
+        stageCards.forEach(c => c.classList.toggle('active', c === card));
+        mapDots.forEach(d => d.classList.toggle('active', d.dataset.dot === idx));
+
+        if (stageImg.getAttribute('src') !== card.dataset.img) {
+            stageImg.style.opacity = '0.35';
+            setTimeout(() => {
+                stageImg.src = card.dataset.img;
+                stageImg.style.opacity = '1';
+            }, 140);
+        }
+        if (stageKm) stageKm.textContent = card.dataset.km || '';
+        if (stageLoc) stageLoc.textContent = card.dataset.loc || '';
+    };
+
+    stageCards.forEach(card => {
+        card.addEventListener('click', () => activateStage(card));
+    });
+
+    // Auto-switch stage photo on scroll on desktop
+    if (window.matchMedia('(min-width: 1025px)').matches) {
+        const stageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) activateStage(entry.target);
+            });
+        }, { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 });
+
+        stageCards.forEach(card => stageObserver.observe(card));
+    }
+}
+
+// ===== INTERACTIVE CAR SPONSOR SIMULATOR =====
+const simTabs = document.querySelectorAll('.sim-tab');
+const simStage = document.querySelector('.sim-stage');
+const simInput = document.getElementById('sim-brand-input');
+const simCaption = document.getElementById('sim-caption');
+const decalTexts = document.querySelectorAll('.decal-brand-text');
+
+const simDescriptions = {
+    es: {
+        bronze: 'Nivel Bronce: Pegatina en aleta delantera/trasera + logo en web y mención en redes.',
+        gold: 'Nivel Oro: Vinilo protagonista en la puerta lateral + dorsal #60 + mención y vídeo dedicado.',
+        platinum: 'Nivel Platino: Macro-logo principal en todo el capó + parasol delantero + lateral completo.'
+    },
+    en: {
+        bronze: 'Bronze Tier: Sticker on front/rear fender + website logo and social media mention.',
+        gold: 'Gold Tier: Prominent side door vinyl + #60 number + dedicated desert video.',
+        platinum: 'Platinum Tier: Main macro-logo across the hood + windshield banner + full side branding.'
+    }
+};
+
+let activeSimTier = 'gold';
+
+simTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        activeSimTier = tab.dataset.tier;
+        simTabs.forEach(t => {
+            const on = t === tab;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', String(on));
+        });
+        if (simStage) simStage.setAttribute('data-active-tier', activeSimTier);
+        if (simCaption) simCaption.textContent = simDescriptions[lang][activeSimTier];
+    });
+});
+
+if (simInput) {
+    simInput.addEventListener('input', () => {
+        const val = (simInput.value || 'TU EMPRESA').toUpperCase();
+        decalTexts.forEach(el => { el.textContent = val; });
     });
 }
 
@@ -156,11 +240,11 @@ function initReveal() {
                 el.querySelectorAll('.prog-fill').forEach((bar, i) => {
                     setTimeout(() => bar.classList.add('animated'), i * 100);
                 });
-            }, idx * 45);
+            }, idx * 40);
 
             observer.unobserve(el);
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
@@ -221,6 +305,8 @@ if (langBtn) {
                 el.textContent = val;
             }
         });
+
+        if (simCaption) simCaption.textContent = simDescriptions[lang][activeSimTier];
     });
 }
 
