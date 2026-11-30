@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avispas-racing.vercel.app/sitemap.xml

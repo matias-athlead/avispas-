@@ -1,5 +1,6 @@
 /* ============================================
-   AVISPAS RACING — Motion & Interactions
+   AVISPAS RACING — Motion Graphics & Interactions
+   Auto-hide Pill Nav · Scroll-driven SVG & Parallax
    ============================================ */
 
 document.body.style.overflow = 'hidden';
@@ -10,62 +11,99 @@ window.addEventListener('load', () => {
         if (loader) loader.classList.add('hidden');
         document.body.style.overflow = '';
         initReveal();
-    }, 950);
+        initRouteDraw();
+    }, 850);
 });
 
-// ===== CURSOR FOLLOWER (DESKTOP) =====
-const cursorDot = document.querySelector('.cursor-dot');
-if (cursorDot && window.matchMedia('(min-width: 768px) and (hover: hover)').matches) {
-    let mx = 0, my = 0, cx = 0, cy = 0;
+// ===== SCROLL ENGINE: PROGRESS, AUTO-HIDE PILL NAV, PARALLAX, ACTIVE LINKS =====
+const navShell = document.getElementById('nav-shell');
+const scrollProgress = document.getElementById('scroll-progress');
+const parallaxEls = document.querySelectorAll('[data-parallax]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+const routeSection = document.getElementById('route');
+const routePath = document.getElementById('route-scroll-path');
 
-    window.addEventListener('mousemove', (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        cursorDot.classList.add('active');
-    });
+let lastScrollY = window.scrollY;
+let routeLen = 0;
 
-    const loop = () => {
-        cx += (mx - cx) * 0.18;
-        cy += (my - cy) * 0.18;
-        cursorDot.style.left = `${cx}px`;
-        cursorDot.style.top = `${cy}px`;
-        requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-
-    document.querySelectorAll('a, button, .tier, .car-frame').forEach(el => {
-        el.addEventListener('mouseenter', () => cursorDot.classList.add('hover'));
-        el.addEventListener('mouseleave', () => cursorDot.classList.remove('hover'));
-    });
+function initRouteDraw() {
+    if (!routePath) return;
+    routeLen = routePath.getTotalLength();
+    routePath.style.strokeDasharray = routeLen;
+    routePath.style.strokeDashoffset = routeLen;
+    updateScrollEffects();
 }
 
-// ===== NAVIGATION & MOBILE MENU =====
-const nav = document.getElementById('nav');
-const menuBtn = document.getElementById('menu-btn');
-const mobileNav = document.getElementById('mobile-nav');
-const navAnchors = document.querySelectorAll('.nav-links a');
-
+let rafPending = false;
 window.addEventListener('scroll', () => {
-    if (!nav) return;
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+    if (!rafPending) {
+        requestAnimationFrame(() => {
+            updateScrollEffects();
+            rafPending = false;
+        });
+        rafPending = true;
+    }
+}, { passive: true });
 
-    const scrollPos = window.scrollY + 140;
+function updateScrollEffects() {
+    const y = window.scrollY;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+
+    // 1. Top progress bar
+    if (scrollProgress && docH > 0) {
+        scrollProgress.style.width = `${Math.min(100, (y / docH) * 100)}%`;
+    }
+
+    // 2. Auto-hide floating pill header on scroll down, reveal on scroll up
+    if (navShell) {
+        const delta = y - lastScrollY;
+        if (y > 140 && delta > 6) {
+            navShell.classList.add('is-hidden');
+        } else if (delta < -4 || y <= 80) {
+            navShell.classList.remove('is-hidden');
+        }
+        lastScrollY = y;
+    }
+
+    // 3. Scroll-linked hero parallax + subtle scale
+    parallaxEls.forEach(el => {
+        const speed = parseFloat(el.dataset.parallax || '0.15');
+        if (y < window.innerHeight * 1.2) {
+            const scale = 1 + (y / window.innerHeight) * 0.08;
+            el.style.transform = `translate3d(0, ${y * speed}px, 0) scale(${scale})`;
+        }
+    });
+
+    // 4. Scroll-driven SVG route path drawing
+    if (routeSection && routePath && routeLen > 0) {
+        const rect = routeSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (rect.height * 0.7)));
+        routePath.style.strokeDashoffset = routeLen * (1 - progress);
+    }
+
+    // 5. Active section highlight in pill nav
+    const pos = y + 160;
     document.querySelectorAll('section[id]').forEach(sec => {
         const top = sec.offsetTop;
         const height = sec.offsetHeight;
         const id = sec.getAttribute('id');
-        if (scrollPos >= top && scrollPos < top + height) {
-            navAnchors.forEach(a => {
-                a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
-            });
+        if (pos >= top && pos < top + height) {
+            navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
         }
     });
-});
+}
+
+// ===== MOBILE MENU =====
+const menuBtn = document.getElementById('menu-btn');
+const mobileNav = document.getElementById('mobile-nav');
 
 if (menuBtn && mobileNav) {
     menuBtn.addEventListener('click', () => {
         const active = menuBtn.classList.toggle('active');
         mobileNav.classList.toggle('active', active);
+        menuBtn.setAttribute('aria-expanded', String(active));
+        mobileNav.setAttribute('aria-hidden', String(!active));
         document.body.style.overflow = active ? 'hidden' : '';
     });
 
@@ -73,6 +111,8 @@ if (menuBtn && mobileNav) {
         link.addEventListener('click', () => {
             menuBtn.classList.remove('active');
             mobileNav.classList.remove('active');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            mobileNav.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
         });
     });
@@ -101,24 +141,26 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// ===== REVEAL, COUNTERS & PROGRESS BARS =====
+// ===== ON-SCROLL REVEAL, COUNTERS & PROGRESS BARS =====
 function initReveal() {
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry, idx) => {
             if (!entry.isIntersecting) return;
             const el = entry.target;
-            el.classList.add('visible');
 
-            el.querySelectorAll('[data-count]').forEach(animateCount);
-            if (el.hasAttribute('data-count')) animateCount(el);
+            setTimeout(() => {
+                el.classList.add('visible');
+                el.querySelectorAll('[data-count]').forEach(animateCount);
+                if (el.hasAttribute('data-count')) animateCount(el);
 
-            el.querySelectorAll('.prog-fill').forEach((bar, i) => {
-                setTimeout(() => bar.classList.add('animated'), i * 110);
-            });
+                el.querySelectorAll('.prog-fill').forEach((bar, i) => {
+                    setTimeout(() => bar.classList.add('animated'), i * 100);
+                });
+            }, idx * 45);
 
             observer.unobserve(el);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }

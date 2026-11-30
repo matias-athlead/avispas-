@@ -2,116 +2,189 @@
 <html lang="es" data-lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avispas Racing — UniRaid 2027</title>
-    <meta name="description" content="Rally solidario Barcelona → Marruecos. Cruzamos el desierto en un Peugeot 205 para llevar esperanza. Febrero 2027.">
-    <meta property="og:title" content="Avispas Racing — UniRaid 2027">
-    <meta property="og:description" content="Rally solidario Barcelona → Marruecos. Febrero 2027.">
-    <meta property="og:image" content="assets/images/car-hero.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Avispas Racing — UniRaid 2027 | Rally Solidario Barcelona → Marruecos</title>
+    <meta name="description" content="Avispas Racing: equipo solidario en el UniRaid 2027. Salimos desde Barcelona en un Peugeot 205 rumbo al desierto de Marruecos con +40 kg de material escolar y ropa. Patrocina o colabora.">
+    <meta name="keywords" content="Avispas Racing, UniRaid 2027, rally solidario Marruecos, patrocinio rally, Peugeot 205 rally, Barcelona Marruecos, ayuda humanitaria Sahara, Manuel Broggi, Michail Sar">
+    <meta name="author" content="Avispas Racing">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#080808">
+    <link rel="canonical" href="https://avispas-racing.vercel.app/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Avispas Racing — UniRaid 2027 | Barcelona → Marruecos">
+    <meta property="og:description" content="Dos pilotos, un Peugeot 205 y 3.000 km por el desierto del Sahara llevando +40 kg de material solidario. Febrero 2027.">
+    <meta property="og:image" content="https://avispas-racing.vercel.app/assets/images/car-hero.jpg">
+    <meta property="og:url" content="https://avispas-racing.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="Avispas Racing">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Avispas Racing — UniRaid 2027">
+    <meta name="twitter:description" content="Rally solidario Barcelona → Marruecos en Peugeot 205. Febrero 2027.">
+    <meta name="twitter:image" content="https://avispas-racing.vercel.app/assets/images/car-hero.jpg">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23080808'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='900' font-size='54' fill='%23FFD600'>A</text></svg>">
+
+    <!-- Structured Data (SEO JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SportsTeam",
+          "name": "Avispas Racing",
+          "url": "https://avispas-racing.vercel.app/",
+          "sameAs": ["https://www.instagram.com/avispasracing"],
+          "description": "Equipo participante en el rally solidario UniRaid 2027 desde Barcelona hasta el desierto de Marruecos.",
+          "member": [
+            { "@type": "Person", "name": "Manuel Broggi", "jobTitle": "Piloto" },
+            { "@type": "Person", "name": "Michail Sar", "jobTitle": "Copiloto" }
+          ]
+        },
+        {
+          "@type": "Event",
+          "name": "Avispas Racing en UniRaid 2027",
+          "startDate": "2027-02-01",
+          "location": {
+            "@type": "Place",
+            "name": "Barcelona a Desierto del Sahara, Marruecos"
+          },
+          "description": "Recorrido solidario de 3.000 km en Peugeot 205 distribuyendo más de 40 kg de material escolar y ropa."
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
-    <!-- Grain overlay -->
-    <div class="grain" aria-hidden="true"></div>
+    <!-- Top Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Cursor follower (desktop) -->
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <!-- Subtle Film Grain -->
+    <div class="grain" aria-hidden="true"></div>
 
     <!-- Loader -->
     <div id="loader" aria-hidden="true">
         <div class="loader-inner">
-            <div class="loader-text">
-                <span>AVISPAS</span>
-                <div class="loader-line"></div>
-            </div>
+            <span class="loader-word">AVISPAS RACING</span>
+            <div class="loader-bar"><span></span></div>
         </div>
     </div>
 
-    <!-- Nav -->
-    <nav id="nav">
-        <div class="nav-inner">
-            <a href="#" class="nav-brand">AVISPAS<span>RACING</span></a>
-            <div class="nav-links" id="nav-links">
+    <!-- Floating Apple iOS 27 Liquid Glass Pill Header (auto-hides on scroll down) -->
+    <header class="nav-shell" id="nav-shell">
+        <nav class="nav-pill" aria-label="Navegación principal">
+            <a href="#hero" class="nav-brand">AVISPAS<span>RACING</span></a>
+
+            <div class="nav-links">
                 <a href="#mission" data-es="Misión" data-en="Mission">Misión</a>
                 <a href="#route" data-es="Ruta" data-en="Route">Ruta</a>
                 <a href="#car" data-es="El coche" data-en="The car">El coche</a>
-                <a href="#team" data-es="Equipo" data-en="Team">Equipo</a>
-                <a href="#sponsors" data-es="Colaborar" data-en="Sponsor">Colaborar</a>
+                <a href="#gallery" data-es="Diario" data-en="Journal">Diario</a>
+                <a href="#sponsors" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
                 <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
             </div>
-            <div class="nav-right">
+
+            <div class="nav-actions">
                 <button class="lang-btn" id="lang-btn" aria-label="Cambiar idioma">EN</button>
-                <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="nav-cta" data-es="Donar" data-en="Donate">Donar</a>
-                <button class="menu-btn" id="menu-btn" aria-label="Menu">
+                <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false">
                     <span></span><span></span>
                 </button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <!-- Mobile overlay -->
-    <div class="mobile-nav" id="mobile-nav">
+    <!-- Mobile Fullscreen Liquid Glass Sheet -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
         <div class="mobile-nav-inner">
             <a href="#mission" class="mobile-link" data-es="Misión" data-en="Mission">Misión</a>
             <a href="#route" class="mobile-link" data-es="Ruta" data-en="Route">Ruta</a>
             <a href="#car" class="mobile-link" data-es="El coche" data-en="The car">El coche</a>
+            <a href="#gallery" class="mobile-link" data-es="Diario" data-en="Journal">Diario</a>
             <a href="#team" class="mobile-link" data-es="Equipo" data-en="Team">Equipo</a>
-            <a href="#sponsors" class="mobile-link" data-es="Colaborar" data-en="Sponsor">Colaborar</a>
+            <a href="#sponsors" class="mobile-link" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
             <a href="#contact" class="mobile-link" data-es="Contacto" data-en="Contact">Contacto</a>
-            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="mobile-cta" data-es="Donar ahora" data-en="Donate now">Donar ahora</a>
+            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="mobile-cta" data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</a>
         </div>
     </div>
 
-    <!-- ===== HERO ===== -->
-    <header id="hero" class="hero">
-        <div class="hero-content">
-            <div class="hero-top">
-                <p class="hero-tag reveal" data-es="Rally Solidario — UniRaid 2027" data-en="Charity Rally — UniRaid 2027">Rally Solidario — UniRaid 2027</p>
+    <!-- Always-Visible Floating Donate Pill (Bottom Right) -->
+    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="floating-donate" aria-label="Donar en GoFundMe">
+        <span class="donate-pulse" aria-hidden="true"></span>
+        <span class="donate-label" data-es="Donar" data-en="Donate">Donar</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+    </a>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section id="hero" class="hero">
+            <div class="hero-media" aria-hidden="true">
+                <img src="assets/images/car-hero.jpg" alt="" class="hero-bg-img" fetchpriority="high" data-parallax="0.18">
+                <div class="hero-scrim"></div>
             </div>
-            <h1 class="hero-title">
-                <span class="title-row reveal"><span class="title-word">BARCELONA</span></span>
-                <span class="title-row reveal"><span class="title-arrow">→</span> <span class="title-word accent">MARRUECOS</span></span>
-            </h1>
-            <div class="hero-bottom">
-                <p class="hero-desc reveal" data-es="Dos pilotos. Un Peugeot 205. 3.000 km por el desierto del Sahara repartiendo material humanitario a quien más lo necesita." data-en="Two drivers. A Peugeot 205. 3,000 km across the Sahara desert delivering humanitarian supplies to those who need it most.">
-                    Dos pilotos. Un Peugeot 205. 3.000 km por el desierto del Sahara repartiendo material humanitario a quien más lo necesita.
-                </p>
-                <div class="hero-actions reveal">
-                    <a href="#sponsors" class="btn-main" data-es="Colaborar con nosotros" data-en="Partner with us">Colaborar con nosotros</a>
-                    <a href="#mission" class="btn-ghost" data-es="Conocer más" data-en="Learn more">Conocer más</a>
+
+            <div class="hero-inner container">
+                <div class="hero-meta reveal">
+                    <span class="pill-glass">
+                        <span class="live-dot"></span>
+                        <span data-es="UniRaid 2027 · Rally Solidario" data-en="UniRaid 2027 · Charity Rally">UniRaid 2027 · Rally Solidario</span>
+                    </span>
+                    <span class="hero-coord">41.3874° N, 2.1686° E → SAHARA</span>
+                </div>
+
+                <h1 class="hero-title reveal">
+                    <span class="title-line">BARCELONA</span>
+                    <span class="title-line title-accent"><span class="arrow">→</span> MARRUECOS</span>
+                </h1>
+
+                <div class="hero-grid">
+                    <p class="hero-desc reveal" data-es="Dos pilotos, un Peugeot 205 de más de 20 años y 3.000 km por el desierto del Sahara repartiendo +40 kg de material escolar y ropa." data-en="Two drivers, a 20+ year old Peugeot 205, and 3,000 km across the Sahara desert delivering +40 kg of school supplies and clothing.">
+                        Dos pilotos, un Peugeot 205 de más de 20 años y 3.000 km por el desierto del Sahara repartiendo +40 kg de material escolar y ropa.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a href="#sponsors" class="btn-glass-primary" data-es="Patrocinar proyecto" data-en="Sponsor project">Patrocinar proyecto</a>
+                        <a href="#car" class="btn-glass-secondary" data-es="Ver el coche" data-en="See the car">Ver el coche</a>
+                    </div>
+                </div>
+
+                <!-- Liquid Glass Telemetry Bar -->
+                <div class="hero-telemetry glass-surface reveal">
+                    <div class="tele-item">
+                        <span class="tele-val" data-count="4000">0</span><span class="tele-unit">€</span>
+                        <span class="tele-lbl" data-es="Objetivo campaña" data-en="Campaign goal">Objetivo campaña</span>
+                    </div>
+                    <div class="tele-sep"></div>
+                    <div class="tele-item">
+                        <span class="tele-val" data-count="3000">0</span><span class="tele-unit">km</span>
+                        <span class="tele-lbl" data-es="Travesía total" data-en="Total distance">Travesía total</span>
+                    </div>
+                    <div class="tele-sep"></div>
+                    <div class="tele-item">
+                        <span class="tele-val" data-count="40">0</span><span class="tele-unit">kg+</span>
+                        <span class="tele-lbl" data-es="Material solidario" data-en="Aid supplies">Material solidario</span>
+                    </div>
+                    <div class="tele-sep"></div>
+                    <div class="tele-item">
+                        <span class="tele-val">FEB 27</span>
+                        <span class="tele-lbl" data-es="Fecha de salida" data-en="Departure">Fecha de salida</span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="hero-metrics reveal">
-            <div class="metric">
-                <span class="metric-num" data-count="4000">0</span>
-                <span class="metric-unit">€</span>
-                <span class="metric-label" data-es="objetivo" data-en="goal">objetivo</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric">
-                <span class="metric-num" data-count="3000">0</span>
-                <span class="metric-unit">km</span>
-                <span class="metric-label" data-es="de ruta" data-en="route">de ruta</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric">
-                <span class="metric-num" data-count="40">0</span>
-                <span class="metric-unit">kg</span>
-                <span class="metric-label" data-es="de material" data-en="of supplies">de material</span>
-            </div>
-        </div>
-    </header>
+        </section>
 
-    <!-- ===== COUNTDOWN ===== -->
-    <section class="countdown-strip">
-        <div class="container">
-            <div class="countdown-inner">
-                <span class="countdown-label" data-es="Salida en" data-en="Departure in">Salida en</span>
+        <!-- ===== COUNTDOWN STRIP ===== -->
+        <section class="countdown-strip" aria-label="Cuenta atrás">
+            <div class="container countdown-inner">
+                <span class="cd-title" data-es="Salida oficial" data-en="Official departure">Salida oficial</span>
                 <div class="countdown-digits">
                     <div class="cd"><span id="cd-d">000</span><small data-es="días" data-en="days">días</small></div>
                     <span class="cd-sep">:</span>
@@ -121,380 +194,405 @@
                     <span class="cd-sep">:</span>
                     <div class="cd"><span id="cd-s">00</span><small data-es="seg" data-en="sec">seg</small></div>
                 </div>
-                <span class="countdown-date" data-es="Febrero 2027" data-en="February 2027">Febrero 2027</span>
+                <span class="cd-date">01 · 02 · 2027</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== MISSION ===== -->
-    <section id="mission" class="section">
-        <div class="container">
-            <div class="section-intro">
-                <span class="label reveal" data-es="La misión" data-en="The mission">La misión</span>
-                <h2 class="section-heading reveal" data-es="No es solo un rally. Es llevar lo que hace falta a quien no tiene nada." data-en="It's not just a rally. It's bringing what's needed to those who have nothing.">No es solo un rally. Es llevar lo que hace falta a quien no tiene nada.</h2>
-            </div>
-            <div class="mission-grid">
-                <div class="mission-item reveal">
-                    <span class="mission-num">01</span>
-                    <h3 data-es="Material escolar y ropa" data-en="School supplies & clothing">Material escolar y ropa</h3>
-                    <p data-es="Recogemos y transportamos un mínimo de 40 kg de material: libros, cuadernos, bolígrafos, ropa de abrigo y mantas para los pueblos más aislados del desierto marroquí." data-en="We collect and transport a minimum of 40 kg of supplies: books, notebooks, pens, warm clothing and blankets for the most isolated villages in the Moroccan desert.">Recogemos y transportamos un mínimo de 40 kg de material: libros, cuadernos, bolígrafos, ropa de abrigo y mantas para los pueblos más aislados del desierto marroquí.</p>
+        <!-- ===== MISSION ===== -->
+        <section id="mission" class="section">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="label reveal" data-es="01 / La misión" data-en="01 / The mission">01 / La misión</span>
+                    <h2 class="section-heading reveal" data-es="Llevar lo que hace falta hasta donde no llega nadie." data-en="Delivering what is needed to places nobody reaches.">Llevar lo que hace falta hasta donde no llega nadie.</h2>
                 </div>
-                <div class="mission-item reveal">
-                    <span class="mission-num">02</span>
-                    <h3 data-es="Entrega directa, sin intermediarios" data-en="Direct delivery, no middlemen">Entrega directa, sin intermediarios</h3>
-                    <p data-es="Nosotros mismos entregamos todo el material en cada pueblo que encontramos. Cara a cara. Sin organizaciones intermediarias. Con documentación completa en redes." data-en="We personally deliver all supplies to every village we encounter. Face to face. No intermediary organizations. Fully documented on social media.">Nosotros mismos entregamos todo el material en cada pueblo que encontramos. Cara a cara. Sin organizaciones intermediarias. Con documentación completa en redes.</p>
-                </div>
-                <div class="mission-item reveal">
-                    <span class="mission-num">03</span>
-                    <h3 data-es="Transparencia total" data-en="Full transparency">Transparencia total</h3>
-                    <p data-es="Cada euro, cada kilómetro, cada entrega queda documentada en nuestro Instagram. Publicamos los gastos, el avance del coche y todo el viaje en tiempo real." data-en="Every euro, every kilometer, every delivery is documented on our Instagram. We publish expenses, the car's progress and the entire journey in real time.">Cada euro, cada kilómetro, cada entrega queda documentada en nuestro Instagram. Publicamos los gastos, el avance del coche y todo el viaje en tiempo real.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===== WHAT IS UNIRAID ===== -->
-    <section class="section section-dark">
-        <div class="container">
-            <div class="split-content">
-                <div class="split-left reveal">
-                    <span class="label" data-es="¿Qué es UniRaid?" data-en="What is UniRaid?">¿Qué es UniRaid?</span>
-                    <h2 class="split-heading" data-es="El rally solidario más grande de Europa" data-en="Europe's largest charity rally">El rally solidario más grande de Europa</h2>
-                    <p data-es="UniRaid reúne cada año a cientos de jóvenes europeos. Con coches de más de 20 años de antigüedad, los equipos recorren miles de kilómetros hasta el desierto de Marruecos, donde distribuyen material humanitario a las comunidades más necesitadas." data-en="Every year UniRaid brings together hundreds of young Europeans. With cars over 20 years old, teams travel thousands of kilometers to the Moroccan desert, distributing humanitarian supplies to communities in need.">UniRaid reúne cada año a cientos de jóvenes europeos. Con coches de más de 20 años de antigüedad, los equipos recorren miles de kilómetros hasta el desierto de Marruecos, donde distribuyen material humanitario a las comunidades más necesitadas.</p>
-                </div>
-                <div class="split-right reveal">
-                    <div class="data-block">
-                        <span class="data-num">500+</span>
-                        <span class="data-label" data-es="equipos cada edición" data-en="teams per edition">equipos cada edición</span>
-                    </div>
-                    <div class="data-block">
-                        <span class="data-num">10</span>
-                        <span class="data-label" data-es="días de aventura" data-en="days of adventure">días de aventura</span>
-                    </div>
-                    <div class="data-block">
-                        <span class="data-num">+20</span>
-                        <span class="data-label" data-es="años de antigüedad mínima del coche" data-en="minimum car age in years">años de antigüedad mínima del coche</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <div class="mission-editorial">
+                    <article class="mission-card glass-surface reveal">
+                        <figure class="mission-media">
+                            <img src="assets/images/solidarity-cargo.jpg" alt="Cajas de material escolar, libros y ropa preparadas en el maletero para el rally solidario" loading="lazy">
+                        </figure>
+                        <div class="mission-body">
+                            <span class="mission-num">01</span>
+                            <h3 data-es="Mínimo 40 kg de material" data-en="Minimum 40 kg of supplies">Mínimo 40 kg de material</h3>
+                            <p data-es="Recogemos libros, cuadernos, material escolar, ropa de abrigo y mantas para entregar en aldeas remotas del desierto." data-en="We collect books, notebooks, school supplies, warm clothing and blankets for remote desert villages.">Recogemos libros, cuadernos, material escolar, ropa de abrigo y mantas para entregar en aldeas remotas del desierto.</p>
+                        </div>
+                    </article>
 
-    <!-- ===== ROUTE ===== -->
-    <section id="route" class="section">
-        <div class="container">
-            <div class="section-intro">
-                <span class="label reveal" data-es="La ruta" data-en="The route">La ruta</span>
-                <h2 class="section-heading reveal" data-es="Barcelona hasta las dunas del Sahara. Y vuelta." data-en="Barcelona to the Sahara dunes. And back.">Barcelona hasta las dunas del Sahara. Y vuelta.</h2>
+                    <article class="mission-card glass-surface reveal">
+                        <figure class="mission-media">
+                            <img src="assets/images/rally-dunes.jpg" alt="Peugeot 205 cruzando las dunas doradas del desierto del Sahara en Marruecos" loading="lazy">
+                        </figure>
+                        <div class="mission-body">
+                            <span class="mission-num">02</span>
+                            <h3 data-es="Entrega directa, cara a cara" data-en="Direct, face-to-face delivery">Entrega directa, cara a cara</h3>
+                            <p data-es="Sin intermediarios. Atravesamos las dunas y entregamos personalmente cada caja en cada escuela y pueblo de la ruta." data-en="No middlemen. We cross the dunes and personally hand over every box to each school and village along the route.">Sin intermediarios. Atravesamos las dunas y entregamos personalmente cada caja en cada escuela y pueblo de la ruta.</p>
+                        </div>
+                    </article>
+
+                    <article class="mission-card glass-surface reveal">
+                        <figure class="mission-media">
+                            <img src="assets/images/garage-prep.jpg" alt="Preparación mecánica del coche de rally en taller con herramientas y neumáticos todoterreno" loading="lazy">
+                        </figure>
+                        <div class="mission-body">
+                            <span class="mission-num">03</span>
+                            <h3 data-es="Transparencia en cada etapa" data-en="Transparency at every stage">Transparencia en cada etapa</h3>
+                            <p data-es="Documentamos la preparación del coche, cada gasto y cada kilómetro recorrido en tiempo real a través de Instagram." data-en="We document the car build, every expense and every kilometer driven in real time on Instagram.">Documentamos la preparación del coche, cada gasto y cada kilómetro recorrido en tiempo real a través de Instagram.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
-            <div class="route-steps">
-                <div class="route-step reveal">
-                    <div class="step-line"></div>
-                    <div class="step-marker">01</div>
-                    <div class="step-content">
-                        <span class="step-place">Barcelona, España</span>
-                        <h3 data-es="Punto de salida" data-en="Starting point">Punto de salida</h3>
-                        <p data-es="Salimos con el coche cargado de material solidario. Comienza la aventura." data-en="We depart with the car loaded with humanitarian supplies. The adventure begins.">Salimos con el coche cargado de material solidario. Comienza la aventura.</p>
+        </section>
+
+        <!-- ===== ROUTE (WITH SCROLL-DRAWN SVG MOTION GRAPHIC) ===== -->
+        <section id="route" class="section section-elevated">
+            <div class="container">
+                <div class="route-header">
+                    <div>
+                        <span class="label reveal" data-es="02 / La ruta" data-en="02 / The route">02 / La ruta</span>
+                        <h2 class="section-heading reveal" data-es="De Barcelona al corazón del Sahara." data-en="From Barcelona to the heart of the Sahara.">De Barcelona al corazón del Sahara.</h2>
+                    </div>
+                    <div class="route-visual-box glass-surface reveal">
+                        <svg viewBox="0 0 360 140" class="route-svg" aria-label="Mapa esquemático de la ruta Barcelona a Sahara">
+                            <path d="M 30 30 C 95 28, 120 65, 165 72 C 210 78, 255 52, 330 110" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path id="route-scroll-path" d="M 30 30 C 95 28, 120 65, 165 72 C 210 78, 255 52, 330 110" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="30" cy="30" r="5" fill="#FFD600"/>
+                            <text x="20" y="18" fill="#F4F4F0" font-family="JetBrains Mono" font-size="10">BCN</text>
+                            <circle cx="165" cy="72" r="4" fill="#FF7A00"/>
+                            <text x="148" y="92" fill="#9A9A95" font-family="JetBrains Mono" font-size="9">ATLAS</text>
+                            <circle cx="330" cy="110" r="5" fill="#FFD600"/>
+                            <text x="285" y="128" fill="#FFD600" font-family="JetBrains Mono" font-size="10">SAHARA</text>
+                        </svg>
                     </div>
                 </div>
-                <div class="route-step reveal">
-                    <div class="step-line"></div>
-                    <div class="step-marker">02</div>
-                    <div class="step-content">
-                        <span class="step-place">Estrecho de Gibraltar</span>
-                        <h3 data-es="Cruce a África" data-en="Crossing to Africa">Cruce a África</h3>
-                        <p data-es="Cruzamos en ferry. Empieza la parte real de la aventura." data-en="We cross by ferry. The real part of the adventure begins.">Cruzamos en ferry. Empieza la parte real de la aventura.</p>
+
+                <div class="route-steps">
+                    <div class="route-step reveal">
+                        <span class="step-marker">01</span>
+                        <span class="step-place">Barcelona</span>
+                        <h3 data-es="Salida oficial" data-en="Official start">Salida oficial</h3>
+                        <p data-es="Cargamos el Peugeot 205 con todo el material solidario y ponemos rumbo sur." data-en="We load the Peugeot 205 with all aid supplies and head south.">Cargamos el Peugeot 205 con todo el material solidario y ponemos rumbo sur.</p>
                     </div>
-                </div>
-                <div class="route-step reveal">
-                    <div class="step-line"></div>
-                    <div class="step-marker">03</div>
-                    <div class="step-content">
-                        <span class="step-place">Atlas → Sahara</span>
-                        <h3 data-es="Montañas y desierto" data-en="Mountains and desert">Montañas y desierto</h3>
-                        <p data-es="Atravesamos el Atlas y nos adentramos en el desierto. Las entregas comienzan aquí." data-en="We cross the Atlas Mountains and enter the desert. Deliveries begin here.">Atravesamos el Atlas y nos adentramos en el desierto. Las entregas comienzan aquí.</p>
+                    <div class="route-step reveal">
+                        <span class="step-marker">02</span>
+                        <span class="step-place">Estrecho</span>
+                        <h3 data-es="Salto a África" data-en="Crossing to Africa">Salto a África</h3>
+                        <p data-es="Cruzamos en ferry hacia Marruecos para iniciar las primeras pistas de tierra." data-en="Ferry crossing to Morocco to hit the first dirt tracks.">Cruzamos en ferry hacia Marruecos para iniciar las primeras pistas de tierra.</p>
                     </div>
-                </div>
-                <div class="route-step reveal">
-                    <div class="step-line"></div>
-                    <div class="step-marker">04</div>
-                    <div class="step-content">
+                    <div class="route-step reveal">
+                        <span class="step-marker">03</span>
+                        <span class="step-place">Cordillera del Atlas</span>
+                        <h3 data-es="Puertos y pistas" data-en="Mountain passes">Puertos y pistas</h3>
+                        <p data-es="Superamos pasos de montaña pedregosos antes de descender hacia las llanuras áridas." data-en="Crossing rocky mountain passes before descending into arid plains.">Superamos pasos de montaña pedregosos antes de descender hacia las llanuras áridas.</p>
+                    </div>
+                    <div class="route-step reveal">
+                        <span class="step-marker">04</span>
                         <span class="step-place">Desierto del Sahara</span>
-                        <h3 data-es="Dunas y entregas" data-en="Dunes and deliveries">Dunas y entregas</h3>
-                        <p data-es="Recorremos las dunas distribuyendo material pueblo a pueblo. La parte más intensa." data-en="We traverse the dunes distributing supplies village by village. The most intense part.">Recorremos las dunas distribuyendo material pueblo a pueblo. La parte más intensa.</p>
+                        <h3 data-es="Dunas y entregas" data-en="Dunes & deliveries">Dunas y entregas</h3>
+                        <p data-es="Navegación por arena y reparto directo en pueblos y escuelas aisladas." data-en="Sand navigation and direct distribution in isolated villages and schools.">Navegación por arena y reparto directo en pueblos y escuelas aisladas.</p>
                     </div>
-                </div>
-                <div class="route-step reveal">
-                    <div class="step-line"></div>
-                    <div class="step-marker">05</div>
-                    <div class="step-content">
-                        <span class="step-place">Marrakech, Marruecos</span>
-                        <h3 data-es="Llegada" data-en="Finish">Llegada</h3>
-                        <p data-es="Gran celebración final con todos los equipos participantes." data-en="Grand finale celebration with all participating teams.">Gran celebración final con todos los equipos participantes.</p>
+                    <div class="route-step reveal">
+                        <span class="step-marker">05</span>
+                        <span class="step-place">Marrakech</span>
+                        <h3 data-es="Meta final" data-en="Finish line">Meta final</h3>
+                        <p data-es="Cierre de etapa con los más de 500 equipos universitarios participantes." data-en="Final celebration alongside 500+ participating university teams.">Cierre de etapa con los más de 500 equipos universitarios participantes.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== CAR ===== -->
-    <section id="car" class="section section-dark">
-        <div class="container">
-            <div class="car-layout">
-                <div class="car-visual reveal">
-                    <div class="car-frame">
-                        <img src="assets/images/car-hero.jpg" alt="Peugeot 205 — Avispas Racing, nuestro coche para el UniRaid 2027" loading="lazy">
-                        <div class="car-badge">#60</div>
+        <!-- ===== THE CAR ===== -->
+        <section id="car" class="section">
+            <div class="container">
+                <div class="car-layout">
+                    <div class="car-visual reveal">
+                        <div class="car-frame glass-surface">
+                            <img src="assets/images/car-hero.jpg" alt="Peugeot 205 blanco número 60 de Avispas Racing en taller con baca de techo y neumáticos todoterreno" loading="lazy">
+                            <div class="car-badge">#60</div>
+                        </div>
+                        <div class="car-status">
+                            <span class="status-dot"></span>
+                            <span data-es="En fase de modificación — Sigue cada avance en @avispasracing" data-en="Under modification — Follow every update on @avispasracing">En fase de modificación — Sigue cada avance en @avispasracing</span>
+                        </div>
                     </div>
-                    <div class="car-status">
-                        <span class="status-dot"></span>
-                        <span data-es="En preparación — Siguelo en nuestras redes" data-en="In preparation — Follow us on social media">En preparación — Siguelo en nuestras redes</span>
+
+                    <div class="car-info reveal">
+                        <span class="label" data-es="03 / El coche" data-en="03 / The car">03 / El coche</span>
+                        <h2 class="split-heading">Peugeot 205</h2>
+                        <p data-es="Un clásico de más de 20 años que estamos reforzando pieza a pieza: protecciones de cárter, suspensión elevada, neumáticos de tacos y baca para soportar la carga solidaria por las dunas." data-en="A 20+ year old classic we are reinforcing piece by piece: skid plates, lifted suspension, off-road tires and roof rack built to carry aid across the dunes.">
+                            Un clásico de más de 20 años que estamos reforzando pieza a pieza: protecciones de cárter, suspensión elevada, neumáticos de tacos y baca para soportar la carga solidaria por las dunas.
+                        </p>
+
+                        <div class="car-progress-list">
+                            <div class="prog-item">
+                                <div class="prog-top">
+                                    <span data-es="Mecánica y motor" data-en="Mechanics & engine">Mecánica y motor</span>
+                                    <span class="prog-pct">35%</span>
+                                </div>
+                                <div class="prog-bar"><div class="prog-fill" style="--w:35%"></div></div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-top">
+                                    <span data-es="Suspensión y protecciones" data-en="Suspension & skid plates">Suspensión y protecciones</span>
+                                    <span class="prog-pct">20%</span>
+                                </div>
+                                <div class="prog-bar"><div class="prog-fill" style="--w:20%"></div></div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-top">
+                                    <span data-es="Equipamiento rally y baca" data-en="Rally gear & roof rack">Equipamiento rally y baca</span>
+                                    <span class="prog-pct">15%</span>
+                                </div>
+                                <div class="prog-bar"><div class="prog-fill" style="--w:15%"></div></div>
+                            </div>
+                            <div class="prog-item">
+                                <div class="prog-top">
+                                    <span data-es="Rotulación y sponsors" data-en="Livery & sponsors">Rotulación y sponsors</span>
+                                    <span class="prog-pct">10%</span>
+                                </div>
+                                <div class="prog-bar"><div class="prog-fill" style="--w:10%"></div></div>
+                            </div>
+                        </div>
+
+                        <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="ig-link">
+                            <span data-es="Seguir evolución en @avispasracing" data-en="Follow build on @avispasracing">Seguir evolución en @avispasracing</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+                        </a>
                     </div>
                 </div>
-                <div class="car-info reveal">
-                    <span class="label" data-es="El coche" data-en="The car">El coche</span>
-                    <h2 class="split-heading">Peugeot 205</h2>
-                    <p data-es="Más de 20 años de historia. Lo estamos modificando para que aguante las dunas, la arena y los kilómetros de desierto. Cada avance lo compartimos en redes." data-en="Over 20 years of history. We're modifying it to withstand the dunes, sand and kilometers of desert. Every update is shared on our social media.">Más de 20 años de historia. Lo estamos modificando para que aguante las dunas, la arena y los kilómetros de desierto. Cada avance lo compartimos en redes.</p>
-                    <div class="car-progress-list">
-                        <div class="prog-item">
-                            <div class="prog-top">
-                                <span data-es="Mecánica" data-en="Mechanics">Mecánica</span>
-                                <span class="prog-pct">35%</span>
-                            </div>
-                            <div class="prog-bar"><div class="prog-fill" style="--w:35%"></div></div>
-                        </div>
-                        <div class="prog-item">
-                            <div class="prog-top">
-                                <span data-es="Suspensión" data-en="Suspension">Suspensión</span>
-                                <span class="prog-pct">20%</span>
-                            </div>
-                            <div class="prog-bar"><div class="prog-fill" style="--w:20%"></div></div>
-                        </div>
-                        <div class="prog-item">
-                            <div class="prog-top">
-                                <span data-es="Estética" data-en="Aesthetics">Estética</span>
-                                <span class="prog-pct">10%</span>
-                            </div>
-                            <div class="prog-bar"><div class="prog-fill" style="--w:10%"></div></div>
-                        </div>
-                        <div class="prog-item">
-                            <div class="prog-top">
-                                <span data-es="Equipamiento rally" data-en="Rally gear">Equipamiento rally</span>
-                                <span class="prog-pct">15%</span>
-                            </div>
-                            <div class="prog-bar"><div class="prog-fill" style="--w:15%"></div></div>
+            </div>
+        </section>
+
+        <!-- ===== VISUAL JOURNAL / GALLERY ===== -->
+        <section id="gallery" class="section section-elevated">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="label reveal" data-es="04 / Diario visual" data-en="04 / Visual journal">04 / Diario visual</span>
+                    <h2 class="section-heading reveal" data-es="El terreno, el coche y la causa." data-en="The terrain, the car and the cause.">El terreno, el coche y la causa.</h2>
+                </div>
+
+                <div class="bento-gallery">
+                    <figure class="bento-item bento-wide glass-surface reveal">
+                        <img src="assets/images/atlas-route.jpg" alt="Pista de tierra atravesando las montañas del Atlas en Marruecos al atardecer" loading="lazy">
+                        <figcaption data-es="Pistas del Atlas rumbo al sur" data-en="Atlas tracks heading south">Pistas del Atlas rumbo al sur</figcaption>
+                    </figure>
+                    <figure class="bento-item glass-surface reveal">
+                        <img src="assets/images/garage-prep.jpg" alt="Puesta a punto del Peugeot 205 en taller mecánico" loading="lazy">
+                        <figcaption data-es="Preparación en taller" data-en="Workshop build">Preparación en taller</figcaption>
+                    </figure>
+                    <figure class="bento-item glass-surface reveal">
+                        <img src="assets/images/solidarity-cargo.jpg" alt="Material escolar y ropa lista para entregar en Marruecos" loading="lazy">
+                        <figcaption data-es="Carga solidaria (+40 kg)" data-en="Aid cargo (+40 kg)">Carga solidaria (+40 kg)</figcaption>
+                    </figure>
+                    <figure class="bento-item bento-wide glass-surface reveal">
+                        <img src="assets/images/rally-dunes.jpg" alt="Travesía por las dunas del desierto del Sahara" loading="lazy">
+                        <figcaption data-es="Dunas del Sahara · UniRaid" data-en="Sahara dunes · UniRaid">Dunas del Sahara · UniRaid</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TEAM ===== -->
+        <section id="team" class="section">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="label reveal" data-es="05 / El equipo" data-en="05 / The team">05 / El equipo</span>
+                    <h2 class="section-heading reveal" data-es="Dos pilotos. Un mismo objetivo." data-en="Two drivers. One shared goal.">Dos pilotos. Un mismo objetivo.</h2>
+                </div>
+                <div class="team-row">
+                    <div class="team-member glass-surface reveal">
+                        <div class="member-avatar">MB</div>
+                        <div class="member-info">
+                            <h3>Manuel Broggi</h3>
+                            <span class="member-role" data-es="Piloto · Co-fundador" data-en="Driver · Co-founder">Piloto · Co-fundador</span>
                         </div>
                     </div>
-                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="ig-link">
-                        <span>@avispasracing</span>
+                    <div class="team-member glass-surface reveal">
+                        <div class="member-avatar">MS</div>
+                        <div class="member-info">
+                            <h3>Michail Sar</h3>
+                            <span class="member-role" data-es="Copiloto · Co-fundador" data-en="Co-driver · Co-founder">Copiloto · Co-fundador</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SPONSORS ===== -->
+        <section id="sponsors" class="section section-elevated">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="label reveal" data-es="06 / Patrocinio" data-en="06 / Sponsorship">06 / Patrocinio</span>
+                    <h2 class="section-heading reveal" data-es="Tu empresa en nuestro coche. Tu marca en el desierto." data-en="Your company on our car. Your brand in the desert.">Tu empresa en nuestro coche. Tu marca en el desierto.</h2>
+                    <p class="section-sub reveal" data-es="Necesitamos 4.000 € para cubrir inscripción, ferry, combustible, preparación mecánica y logística. Ofrecemos visibilidad real y contenido documentado." data-en="We need €4,000 to cover registration, ferry, fuel, mechanical prep and logistics. We offer real visibility and documented content.">Necesitamos 4.000 € para cubrir inscripción, ferry, combustible, preparación mecánica y logística. Ofrecemos visibilidad real y contenido documentado.</p>
+                </div>
+
+                <div class="tiers-grid">
+                    <div class="tier glass-surface reveal">
+                        <div class="tier-head">
+                            <span class="tier-name" data-es="Bronce" data-en="Bronze">Bronce</span>
+                            <span class="tier-price">100 — 300€</span>
+                        </div>
+                        <ul class="tier-list">
+                            <li data-es="Logo en redes sociales" data-en="Logo on social media">Logo en redes sociales</li>
+                            <li data-es="Mención en stories y reels" data-en="Mention in stories & reels">Mención en stories y reels</li>
+                            <li data-es="Logo en la web oficial" data-en="Logo on official website">Logo en la web oficial</li>
+                            <li data-es="Agradecimiento público" data-en="Public acknowledgment">Agradecimiento público</li>
+                        </ul>
+                        <a href="#contact" class="tier-btn" data-es="Contactar" data-en="Get in touch">Contactar</a>
+                    </div>
+
+                    <div class="tier tier-highlight glass-surface reveal">
+                        <div class="tier-tag" data-es="Recomendado" data-en="Recommended">Recomendado</div>
+                        <div class="tier-head">
+                            <span class="tier-name" data-es="Oro" data-en="Gold">Oro</span>
+                            <span class="tier-price">500 — 1.000€</span>
+                        </div>
+                        <ul class="tier-list">
+                            <li data-es="Todo lo del plan Bronce" data-en="Everything in Bronze">Todo lo del plan Bronce</li>
+                            <li data-es="Logo en el lateral del Peugeot 205" data-en="Logo on the side of the Peugeot 205">Logo en el lateral del Peugeot 205</li>
+                            <li data-es="Vídeo dedicado desde el desierto" data-en="Dedicated video from the desert">Vídeo dedicado desde el desierto</li>
+                            <li data-es="Contenido exclusivo para tu marca" data-en="Exclusive content for your brand">Contenido exclusivo para tu marca</li>
+                            <li data-es="Presencia en el vídeo-resumen" data-en="Presence in the recap film">Presencia en el vídeo-resumen</li>
+                        </ul>
+                        <a href="#contact" class="tier-btn tier-btn-fill" data-es="Contactar" data-en="Get in touch">Contactar</a>
+                    </div>
+
+                    <div class="tier glass-surface reveal">
+                        <div class="tier-head">
+                            <span class="tier-name" data-es="Platino" data-en="Platinum">Platino</span>
+                            <span class="tier-price">1.000€+</span>
+                        </div>
+                        <ul class="tier-list">
+                            <li data-es="Todo lo del plan Oro" data-en="Everything in Gold">Todo lo del plan Oro</li>
+                            <li data-es="Logo principal en el capó" data-en="Main logo on the hood">Logo principal en el capó</li>
+                            <li data-es="Co-branding en equipación y material" data-en="Co-branding on gear & materials">Co-branding en equipación y material</li>
+                            <li data-es="Naming del equipo (Avispas x Marca)" data-en="Team naming rights">Naming del equipo (Avispas x Marca)</li>
+                            <li data-es="Derechos de uso publicitario del material" data-en="Advertising rights to footage">Derechos de uso publicitario del material</li>
+                        </ul>
+                        <a href="#contact" class="tier-btn" data-es="Contactar" data-en="Get in touch">Contactar</a>
+                    </div>
+                </div>
+
+                <div class="donate-banner glass-surface reveal">
+                    <div>
+                        <h3 data-es="¿Particular? Cada euro suma." data-en="Individual? Every euro counts.">¿Particular? Cada euro suma.</h3>
+                        <p data-es="Aporta directamente en nuestra campaña oficial de GoFundMe y ayúdanos a llegar a la meta." data-en="Contribute directly to our official GoFundMe campaign and help us reach the goal.">Aporta directamente en nuestra campaña oficial de GoFundMe y ayúdanos a llegar a la meta.</p>
+                    </div>
+                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn-glass-primary">
+                        <span data-es="Ir a GoFundMe" data-en="Go to GoFundMe">Ir a GoFundMe</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
                     </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ===== TEAM ===== -->
-    <section id="team" class="section">
-        <div class="container">
-            <div class="section-intro">
-                <span class="label reveal" data-es="El equipo" data-en="The team">El equipo</span>
-                <h2 class="section-heading reveal" data-es="Dos personas. Una misión." data-en="Two people. One mission.">Dos personas. Una misión.</h2>
-            </div>
-            <div class="team-row">
-                <div class="team-member reveal">
-                    <div class="member-avatar">MB</div>
-                    <div class="member-info">
-                        <h3>Manuel Broggi</h3>
-                        <span class="member-role" data-es="Piloto · Co-fundador" data-en="Driver · Co-founder">Piloto · Co-fundador</span>
-                    </div>
+        <!-- ===== FAQ ===== -->
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="label reveal">07 / FAQ</span>
+                    <h2 class="section-heading reveal" data-es="Preguntas frecuentes." data-en="Frequently asked.">Preguntas frecuentes.</h2>
                 </div>
-                <div class="team-member reveal">
-                    <div class="member-avatar">MS</div>
-                    <div class="member-info">
-                        <h3>Michail Sar</h3>
-                        <span class="member-role" data-es="Copiloto · Co-fundador" data-en="Co-driver · Co-founder">Copiloto · Co-fundador</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== SPONSORS ===== -->
-    <section id="sponsors" class="section section-dark">
-        <div class="container">
-            <div class="section-intro">
-                <span class="label reveal" data-es="Colaborar" data-en="Sponsor us">Colaborar</span>
-                <h2 class="section-heading reveal" data-es="Tu marca, parte de esta historia." data-en="Your brand, part of this story.">Tu marca, parte de esta historia.</h2>
-                <p class="section-sub reveal" data-es="Diferentes niveles de visibilidad para empresas que quieran asociarse a un proyecto solidario real, transparente y bien documentado." data-en="Different visibility levels for companies wanting to associate with a real, transparent and well-documented solidarity project.">Diferentes niveles de visibilidad para empresas que quieran asociarse a un proyecto solidario real, transparente y bien documentado.</p>
-            </div>
-            <div class="tiers-grid">
-                <div class="tier reveal">
-                    <div class="tier-head">
-                        <span class="tier-name" data-es="Bronce" data-en="Bronze">Bronce</span>
-                        <span class="tier-price">100 — 300€</span>
-                    </div>
-                    <ul class="tier-list">
-                        <li data-es="Logo en redes sociales" data-en="Logo on social media">Logo en redes sociales</li>
-                        <li data-es="Mención en stories y posts" data-en="Mention in stories and posts">Mención en stories y posts</li>
-                        <li data-es="Logo en la web del equipo" data-en="Logo on team website">Logo en la web del equipo</li>
-                        <li data-es="Agradecimiento público" data-en="Public acknowledgment">Agradecimiento público</li>
-                    </ul>
-                    <a href="#contact" class="tier-btn" data-es="Contactar" data-en="Get in touch">Contactar</a>
-                </div>
-                <div class="tier tier-highlight reveal">
-                    <div class="tier-tag" data-es="Recomendado" data-en="Recommended">Recomendado</div>
-                    <div class="tier-head">
-                        <span class="tier-name" data-es="Oro" data-en="Gold">Oro</span>
-                        <span class="tier-price">500 — 1.000€</span>
-                    </div>
-                    <ul class="tier-list">
-                        <li data-es="Todo lo del plan Bronce" data-en="Everything in Bronze">Todo lo del plan Bronce</li>
-                        <li data-es="Logo en el coche (lateral)" data-en="Logo on the car (side)">Logo en el coche (lateral)</li>
-                        <li data-es="Vídeo dedicado de agradecimiento" data-en="Dedicated thank-you video">Vídeo dedicado de agradecimiento</li>
-                        <li data-es="Contenido exclusivo del viaje" data-en="Exclusive trip content">Contenido exclusivo del viaje</li>
-                        <li data-es="Presencia en el documental" data-en="Documentary presence">Presencia en el documental</li>
-                    </ul>
-                    <a href="#contact" class="tier-btn tier-btn-fill" data-es="Contactar" data-en="Get in touch">Contactar</a>
-                </div>
-                <div class="tier reveal">
-                    <div class="tier-head">
-                        <span class="tier-name" data-es="Platino" data-en="Platinum">Platino</span>
-                        <span class="tier-price">1.000€+</span>
-                    </div>
-                    <ul class="tier-list">
-                        <li data-es="Todo lo del plan Oro" data-en="Everything in Gold">Todo lo del plan Oro</li>
-                        <li data-es="Logo principal en el capó" data-en="Main logo on the hood">Logo principal en el capó</li>
-                        <li data-es="Co-branding en todo el material" data-en="Co-branding on all materials">Co-branding en todo el material</li>
-                        <li data-es="Naming del equipo" data-en="Team naming rights">Naming del equipo</li>
-                        <li data-es="Uso de contenido para publicidad" data-en="Content usage for advertising">Uso de contenido para publicidad</li>
-                    </ul>
-                    <a href="#contact" class="tier-btn" data-es="Contactar" data-en="Get in touch">Contactar</a>
-                </div>
-            </div>
-            <div class="donate-banner reveal">
-                <div>
-                    <h3 data-es="¿Particular? También puedes ayudar." data-en="Individual? You can help too.">¿Particular? También puedes ayudar.</h3>
-                    <p data-es="Cualquier aportación cuenta. Desde 1€ estás cambiando algo." data-en="Every contribution counts. Even €1 makes a difference.">Cualquier aportación cuenta. Desde 1€ estás cambiando algo.</p>
-                </div>
-                <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn-main">
-                    <span data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section id="faq" class="section">
-        <div class="container">
-            <div class="section-intro">
-                <span class="label reveal">FAQ</span>
-                <h2 class="section-heading reveal" data-es="Lo que nos preguntan." data-en="What people ask us.">Lo que nos preguntan.</h2>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item reveal">
-                    <button class="faq-q" aria-expanded="false">
-                        <span data-es="¿Qué es UniRaid?" data-en="What is UniRaid?">¿Qué es UniRaid?</span>
-                        <span class="faq-toggle">+</span>
-                    </button>
-                    <div class="faq-a">
-                        <p data-es="El rally solidario más grande de Europa. Cientos de jóvenes con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para distribuir material humanitario." data-en="Europe's largest charity rally. Hundreds of young people with cars over 20 years old travel thousands of kilometers to the Moroccan desert to distribute humanitarian supplies.">El rally solidario más grande de Europa. Cientos de jóvenes con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para distribuir material humanitario.</p>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <button class="faq-q" aria-expanded="false">
-                        <span data-es="¿Cuándo es el rally?" data-en="When is the rally?">¿Cuándo es el rally?</span>
-                        <span class="faq-toggle">+</span>
-                    </button>
-                    <div class="faq-a">
-                        <p data-es="Febrero de 2027. La aventura dura aproximadamente 10 días." data-en="February 2027. The adventure lasts approximately 10 days.">Febrero de 2027. La aventura dura aproximadamente 10 días.</p>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <button class="faq-q" aria-expanded="false">
-                        <span data-es="¿Cómo se usa mi donación?" data-en="How is my donation used?">¿Cómo se usa mi donación?</span>
-                        <span class="faq-toggle">+</span>
-                    </button>
-                    <div class="faq-a">
-                        <p data-es="Inscripción al rally, combustible, ferry, seguros, mantenimiento del coche y compra de material solidario. Publicamos todos los gastos de forma transparente." data-en="Rally registration, fuel, ferry, insurance, car maintenance and purchasing humanitarian supplies. We publish all expenses transparently.">Inscripción al rally, combustible, ferry, seguros, mantenimiento del coche y compra de material solidario. Publicamos todos los gastos de forma transparente.</p>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <button class="faq-q" aria-expanded="false">
-                        <span data-es="¿Puedo donar material en vez de dinero?" data-en="Can I donate supplies instead of money?">¿Puedo donar material en vez de dinero?</span>
-                        <span class="faq-toggle">+</span>
-                    </button>
-                    <div class="faq-a">
-                        <p data-es="Sí. Aceptamos ropa, material escolar, libros y juguetes en buen estado. Contáctanos para coordinar la entrega." data-en="Yes. We accept clothing, school supplies, books and toys in good condition. Contact us to coordinate delivery.">Sí. Aceptamos ropa, material escolar, libros y juguetes en buen estado. Contáctanos para coordinar la entrega.</p>
-                    </div>
-                </div>
-                <div class="faq-item reveal">
-                    <button class="faq-q" aria-expanded="false">
-                        <span data-es="¿Qué obtiene mi empresa como sponsor?" data-en="What does my company get as a sponsor?">¿Qué obtiene mi empresa como sponsor?</span>
-                        <span class="faq-toggle">+</span>
-                    </button>
-                    <div class="faq-a">
-                        <p data-es="Visibilidad en redes, logo en el coche, contenido exclusivo, presencia en el documental y asociación directa con una causa real. Consulta los paquetes de patrocinio." data-en="Social media visibility, logo on the car, exclusive content, documentary presence and direct association with a real cause. Check our sponsorship packages.">Visibilidad en redes, logo en el coche, contenido exclusivo, presencia en el documental y asociación directa con una causa real. Consulta los paquetes de patrocinio.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section id="contact" class="section section-dark">
-        <div class="container">
-            <div class="contact-layout">
-                <div class="contact-left reveal">
-                    <span class="label" data-es="Contacto" data-en="Contact">Contacto</span>
-                    <h2 class="split-heading" data-es="¿Quieres formar parte?" data-en="Want to be part of it?">¿Quieres formar parte?</h2>
-                    <p data-es="Empresa, medio de comunicación o particular — escríbenos y hablamos." data-en="Company, media outlet or individual — write to us and let's talk.">Empresa, medio de comunicación o particular — escríbenos y hablamos.</p>
-                    <div class="contact-links">
-                        <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="c-link">
-                            <span>Instagram</span>
-                            <span class="c-link-handle">@avispasracing</span>
-                        </a>
-                        <a href="mailto:avispasracing@gmail.com" class="c-link">
-                            <span>Email</span>
-                            <span class="c-link-handle">avispasracing@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="contact-right reveal">
-                    <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                        <div class="field">
-                            <label for="f-name" data-es="Nombre / Empresa" data-en="Name / Company">Nombre / Empresa</label>
-                            <input type="text" id="f-name" name="name" required autocomplete="organization">
-                        </div>
-                        <div class="field">
-                            <label for="f-email">Email</label>
-                            <input type="email" id="f-email" name="email" required autocomplete="email">
-                        </div>
-                        <div class="field">
-                            <label for="f-type" data-es="Tipo de colaboración" data-en="Collaboration type">Tipo de colaboración</label>
-                            <select id="f-type" name="type">
-                                <option value="sponsor-bronze" data-es="Sponsor Bronce (100–300€)" data-en="Bronze Sponsor (100–300€)">Sponsor Bronce (100–300€)</option>
-                                <option value="sponsor-gold" data-es="Sponsor Oro (500–1.000€)" data-en="Gold Sponsor (500–1,000€)">Sponsor Oro (500–1.000€)</option>
-                                <option value="sponsor-platinum" data-es="Sponsor Platino (1.000€+)" data-en="Platinum Sponsor (1,000€+)">Sponsor Platino (1.000€+)</option>
-                                <option value="material" data-es="Donación de material" data-en="Material donation">Donación de material</option>
-                                <option value="other" data-es="Otra colaboración" data-en="Other">Otra colaboración</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="f-msg" data-es="Mensaje" data-en="Message">Mensaje</label>
-                            <textarea id="f-msg" name="message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn-main btn-full">
-                            <span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <div class="faq-list">
+                    <div class="faq-item reveal">
+                        <button class="faq-q" aria-expanded="false">
+                            <span data-es="¿Qué es UniRaid?" data-en="What is UniRaid?">¿Qué es UniRaid?</span>
+                            <span class="faq-toggle">+</span>
                         </button>
-                        <div class="form-ok" id="form-ok" data-es="Mensaje enviado. Te responderemos pronto." data-en="Message sent. We'll get back to you soon.">Mensaje enviado. Te responderemos pronto.</div>
-                    </form>
+                        <div class="faq-a">
+                            <p data-es="El rally solidario universitario más grande de Europa. Cientos de equipos con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para entregar material humanitario." data-en="Europe's largest university charity rally. Hundreds of teams in 20+ year old cars travel thousands of kilometers to the Moroccan desert to deliver humanitarian supplies.">El rally solidario universitario más grande de Europa. Cientos de equipos con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para entregar material humanitario.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q" aria-expanded="false">
+                            <span data-es="¿Cuándo es la expedición?" data-en="When is the expedition?">¿Cuándo es la expedición?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p data-es="En febrero de 2027. La travesía completa dura unos 10 días desde la salida hasta el regreso." data-en="In February 2027. The complete crossing lasts around 10 days from departure to return.">En febrero de 2027. La travesía completa dura unos 10 días desde la salida hasta el regreso.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q" aria-expanded="false">
+                            <span data-es="¿En qué se invierten los 4.000 €?" data-en="How are the €4,000 invested?">¿En qué se invierten los 4.000 €?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p data-es="Inscripción oficial, billetes de ferry, combustible, seguros, puesta a punto del Peugeot 205 y compra de material solidario. Todo se documenta con transparencia." data-en="Official registration, ferry tickets, fuel, insurance, Peugeot 205 preparation and humanitarian supplies. Everything is documented transparently.">Inscripción oficial, billetes de ferry, combustible, seguros, puesta a punto del Peugeot 205 y compra de material solidario. Todo se documenta con transparencia.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item reveal">
+                        <button class="faq-q" aria-expanded="false">
+                            <span data-es="¿Podemos donar material físico?" data-en="Can we donate physical supplies?">¿Podemos donar material físico?</span>
+                            <span class="faq-toggle">+</span>
+                        </button>
+                        <div class="faq-a">
+                            <p data-es="Sí. Recogemos ropa en buen estado, libros, material escolar y juguetes en Barcelona y alrededores. Escríbenos para coordinarlo." data-en="Yes. We collect clothing in good condition, books, school supplies and toys around Barcelona. Write to us to coordinate.">Sí. Recogemos ropa en buen estado, libros, material escolar y juguetes en Barcelona y alrededores. Escríbenos para coordinarlo.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section id="contact" class="section section-elevated">
+            <div class="container">
+                <div class="contact-layout">
+                    <div class="contact-left reveal">
+                        <span class="label" data-es="08 / Contacto" data-en="08 / Contact">08 / Contacto</span>
+                        <h2 class="split-heading" data-es="Hablemos de patrocinio." data-en="Let's talk sponsorship.">Hablemos de patrocinio.</h2>
+                        <p data-es="Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente." data-en="If you represent a company or want to help with supplies or media, reach out directly.">Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente.</p>
+                        <div class="contact-links">
+                            <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="c-link">
+                                <span>Instagram</span>
+                                <span class="c-link-handle">@avispasracing</span>
+                            </a>
+                            <a href="mailto:avispasracing@gmail.com" class="c-link">
+                                <span>Email</span>
+                                <span class="c-link-handle">avispasracing@gmail.com</span>
+                            </a>
+                            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="c-link">
+                                <span>GoFundMe</span>
+                                <span class="c-link-handle">gofund.me/cc8a4b1bc</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-right glass-surface reveal">
+                        <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                            <div class="field">
+                                <label for="f-name" data-es="Nombre / Empresa" data-en="Name / Company">Nombre / Empresa</label>
+                                <input type="text" id="f-name" name="name" required autocomplete="organization">
+                            </div>
+                            <div class="field">
+                                <label for="f-email">Email</label>
+                                <input type="email" id="f-email" name="email" required autocomplete="email">
+                            </div>
+                            <div class="field">
+                                <label for="f-type" data-es="Tipo de colaboración" data-en="Collaboration type">Tipo de colaboración</label>
+                                <select id="f-type" name="type">
+                                    <option value="sponsor-bronze" data-es="Sponsor Bronce (100–300€)" data-en="Bronze Sponsor (100–300€)">Sponsor Bronce (100–300€)</option>
+                                    <option value="sponsor-gold" data-es="Sponsor Oro (500–1.000€)" data-en="Gold Sponsor (500–1,000€)">Sponsor Oro (500–1.000€)</option>
+                                    <option value="sponsor-platinum" data-es="Sponsor Platino (1.000€+)" data-en="Platinum Sponsor (1,000€+)">Sponsor Platino (1.000€+)</option>
+                                    <option value="material" data-es="Donación de material" data-en="Material donation">Donación de material</option>
+                                    <option value="other" data-es="Otra colaboración" data-en="Other">Otra colaboración</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="f-msg" data-es="Mensaje" data-en="Message">Mensaje</label>
+                                <textarea id="f-msg" name="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-glass-primary btn-full">
+                                <span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="form-ok" id="form-ok" data-es="Mensaje enviado. Te responderemos pronto." data-en="Message sent. We'll get back to you soon.">Mensaje enviado. Te responderemos pronto.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
@@ -502,7 +600,7 @@
             <div class="footer-row">
                 <div class="footer-brand">
                     <span class="nav-brand">AVISPAS<span>RACING</span></span>
-                    <p data-es="Rally solidario Barcelona → Marruecos" data-en="Charity rally Barcelona → Morocco">Rally solidario Barcelona → Marruecos</p>
+                    <p data-es="Rally solidario Barcelona → Marruecos · Febrero 2027" data-en="Charity rally Barcelona → Morocco · February 2027">Rally solidario Barcelona → Marruecos · Febrero 2027</p>
                 </div>
                 <div class="footer-links">
                     <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">Instagram</a>
@@ -511,7 +609,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>© 2025 Avispas Racing</span>
+                <span>© 2026 Avispas Racing</span>
             </div>
         </div>
     </footer>
