@@ -1,6 +1,6 @@
 /* ============================================
-   AVISPAS RACING — Motion Graphics & Interactions
-   Auto-hide Pill Nav · Scroll Route · Car Decal Sim
+   AVISPAS RACING — Motion & Interactions
+   Auto-hide Pill Nav · Scroll Route · Parallax
    ============================================ */
 
 document.body.style.overflow = 'hidden';
@@ -18,7 +18,6 @@ window.addEventListener('load', () => {
 
 // ===== SCROLL ENGINE =====
 const navShell = document.getElementById('nav-shell');
-const scrollProgress = document.getElementById('scroll-progress');
 const parallaxEls = document.querySelectorAll('[data-parallax]');
 const navAnchors = document.querySelectorAll('.nav-links a');
 const routeSection = document.getElementById('route');
@@ -48,11 +47,6 @@ window.addEventListener('scroll', () => {
 
 function updateScrollEffects() {
     const y = window.scrollY;
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-
-    if (scrollProgress && docH > 0) {
-        scrollProgress.style.width = `${Math.min(100, (y / docH) * 100)}%`;
-    }
 
     // Auto-hide pill header on scroll down, show on scroll up
     if (navShell) {
@@ -124,7 +118,6 @@ function initInteractiveRoute() {
         card.addEventListener('click', () => activateStage(card));
     });
 
-    // Auto-switch stage photo on scroll on desktop
     if (window.matchMedia('(min-width: 1025px)').matches) {
         const stageObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -134,48 +127,6 @@ function initInteractiveRoute() {
 
         stageCards.forEach(card => stageObserver.observe(card));
     }
-}
-
-// ===== INTERACTIVE CAR SPONSOR SIMULATOR =====
-const simTabs = document.querySelectorAll('.sim-tab');
-const simStage = document.querySelector('.sim-stage');
-const simInput = document.getElementById('sim-brand-input');
-const simCaption = document.getElementById('sim-caption');
-const decalTexts = document.querySelectorAll('.decal-brand-text');
-
-const simDescriptions = {
-    es: {
-        bronze: 'Nivel Bronce: Pegatina en aleta delantera/trasera + logo en web y mención en redes.',
-        gold: 'Nivel Oro: Vinilo protagonista en la puerta lateral + dorsal #60 + mención y vídeo dedicado.',
-        platinum: 'Nivel Platino: Macro-logo principal en todo el capó + parasol delantero + lateral completo.'
-    },
-    en: {
-        bronze: 'Bronze Tier: Sticker on front/rear fender + website logo and social media mention.',
-        gold: 'Gold Tier: Prominent side door vinyl + #60 number + dedicated desert video.',
-        platinum: 'Platinum Tier: Main macro-logo across the hood + windshield banner + full side branding.'
-    }
-};
-
-let activeSimTier = 'gold';
-
-simTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-        activeSimTier = tab.dataset.tier;
-        simTabs.forEach(t => {
-            const on = t === tab;
-            t.classList.toggle('active', on);
-            t.setAttribute('aria-selected', String(on));
-        });
-        if (simStage) simStage.setAttribute('data-active-tier', activeSimTier);
-        if (simCaption) simCaption.textContent = simDescriptions[lang][activeSimTier];
-    });
-});
-
-if (simInput) {
-    simInput.addEventListener('input', () => {
-        const val = (simInput.value || 'TU EMPRESA').toUpperCase();
-        decalTexts.forEach(el => { el.textContent = val; });
-    });
 }
 
 // ===== MOBILE MENU =====
@@ -191,7 +142,7 @@ if (menuBtn && mobileNav) {
         document.body.style.overflow = active ? 'hidden' : '';
     });
 
-    document.querySelectorAll('.mobile-link, .mobile-cta').forEach(link => {
+    document.querySelectorAll('.mobile-link, .mobile-social, .mobile-cta').forEach(link => {
         link.addEventListener('click', () => {
             menuBtn.classList.remove('active');
             mobileNav.classList.remove('active');
@@ -225,7 +176,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// ===== ON-SCROLL REVEAL, COUNTERS & PROGRESS BARS =====
+// ===== ON-SCROLL REVEAL & PROGRESS BARS =====
 function initReveal() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry, idx) => {
@@ -234,9 +185,6 @@ function initReveal() {
 
             setTimeout(() => {
                 el.classList.add('visible');
-                el.querySelectorAll('[data-count]').forEach(animateCount);
-                if (el.hasAttribute('data-count')) animateCount(el);
-
                 el.querySelectorAll('.prog-fill').forEach((bar, i) => {
                     setTimeout(() => bar.classList.add('animated'), i * 100);
                 });
@@ -247,23 +195,6 @@ function initReveal() {
     }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-}
-
-function animateCount(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = '1';
-    const target = parseInt(el.dataset.count, 10);
-    const start = performance.now();
-    const duration = 1400;
-
-    const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 4);
-        el.textContent = Math.floor(eased * target).toLocaleString('es-ES');
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = target.toLocaleString('es-ES');
-    };
-    requestAnimationFrame(tick);
 }
 
 // ===== FAQ ACCORDION =====
@@ -305,8 +236,6 @@ if (langBtn) {
                 el.textContent = val;
             }
         });
-
-        if (simCaption) simCaption.textContent = simDescriptions[lang][activeSimTier];
     });
 }
 
