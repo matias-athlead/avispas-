@@ -37,15 +37,13 @@
     <style>
         :root {
             --sand: #D8C39E;
-            --sand-soft: rgba(216, 195, 158, 0.16);
             --sand-border: rgba(216, 195, 158, 0.38);
-            --pin-red: #E03131;
+            --pin-red: #D92B2B;
+            --board-white: #F7F5F0;
+            --board-ink: #171614;
         }
 
-        /* Sustitución global del amarillo por color arena */
-        [style*="#FFD600"], .live-dot, .prog-fill, .tier-highlight .tier-tag, .donate-pulse {
-            accent-color: var(--sand);
-        }
+        /* Paleta en color arena */
         .live-dot, .prog-fill, .donate-pulse {
             background-color: var(--sand) !important;
         }
@@ -58,7 +56,7 @@
             border-color: var(--sand) !important;
         }
 
-        /* ===== HEADER LIMPIO, CENTRADO Y CON BOTONES MÁS GRANDES ===== */
+        /* ===== HEADER SIN COCHE, BUZÓN NI PILOTOS + MENOS ESPACIO ENTRE PALABRAS ===== */
         .nav-shell {
             display: flex;
             justify-content: center;
@@ -68,14 +66,16 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
-            padding: 10px 20px;
+            gap: 14px;
+            padding: 10px 18px;
             width: fit-content;
             max-width: 96vw;
         }
         .nav-brand {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 800;
+            letter-spacing: -0.01em;
+            word-spacing: -2px;
             white-space: nowrap;
         }
         .nav-brand span {
@@ -84,12 +84,14 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 6px;
         }
         .nav-links a {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
-            padding: 7px 12px;
+            letter-spacing: -0.01em;
+            word-spacing: -1px;
+            padding: 7px 10px;
             border-radius: 10px;
             white-space: nowrap;
             transition: background 0.2s ease, color 0.2s ease;
@@ -101,22 +103,22 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-shrink: 0;
         }
         .nav-socials {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding-right: 10px;
+            gap: 6px;
+            padding-right: 8px;
             border-right: 1px solid rgba(255, 255, 255, 0.14);
         }
         .nav-social-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             color: #F5F5F2;
             background: rgba(255, 255, 255, 0.06);
@@ -127,22 +129,21 @@
             background: var(--sand);
             color: #080809;
             border-color: var(--sand);
-            transform: translateY(-1px);
         }
         .lang-btn {
-            min-width: 44px;
-            height: 38px;
-            padding: 0 12px;
-            font-size: 0.85rem;
+            min-width: 42px;
+            height: 36px;
+            padding: 0 11px;
+            font-size: 0.84rem;
             font-weight: 700;
             border-radius: 10px;
             cursor: pointer;
         }
         .menu-btn {
-            width: 40px;
-            height: 38px;
+            width: 38px;
+            height: 36px;
         }
-        @media (max-width: 920px) {
+        @media (max-width: 860px) {
             .nav-links {
                 display: none;
             }
@@ -153,11 +154,11 @@
             }
             .nav-pill {
                 padding: 9px 14px;
-                gap: 12px;
+                gap: 10px;
             }
         }
 
-        /* ===== HERO: TIPOGRAFÍA ESTILO VELOCIDAD + ADAPTACIÓN MÓVIL ===== */
+        /* ===== HERO: SIN ETIQUETA UNIRAID, SIN FONDO DE DESCRIPCIÓN EN MÓVIL ===== */
         .hero {
             position: relative;
             min-height: 88vh;
@@ -175,9 +176,9 @@
         .hero-scrim {
             background: linear-gradient(
                 90deg,
-                rgba(8, 8, 9, 0.88) 0%,
-                rgba(8, 8, 9, 0.62) 52%,
-                rgba(8, 8, 9, 0.25) 100%
+                rgba(8, 8, 9, 0.86) 0%,
+                rgba(8, 8, 9, 0.56) 52%,
+                rgba(8, 8, 9, 0.2) 100%
             );
         }
         .hero-speed-word {
@@ -186,10 +187,10 @@
             font-weight: 800;
             font-style: italic;
             letter-spacing: -0.03em;
+            word-spacing: -4px;
             line-height: 0.96;
             font-size: clamp(3.1rem, 8.2vw, 6.6rem);
             text-transform: uppercase;
-            /* Estela horizontal inspirada en tipografía cinética de movimiento */
             text-shadow:
                 -6px 0 0 rgba(216, 195, 158, 0.16),
                 -13px 0 0 rgba(216, 195, 158, 0.09),
@@ -207,7 +208,7 @@
             flex-direction: column;
             align-items: flex-start;
             gap: 6px;
-            margin-top: 14px;
+            margin-top: 0;
             margin-bottom: 20px;
         }
         .hero-title .arrow {
@@ -221,25 +222,26 @@
             max-width: 540px;
             font-size: clamp(1rem, 1.5vw, 1.2rem);
             line-height: 1.55;
+            word-spacing: -0.5px;
         }
 
         @media (max-width: 768px) {
             .hero {
-                min-height: 82vh;
+                min-height: 78vh;
                 padding-top: 96px;
-                padding-bottom: 36px;
+                padding-bottom: 32px;
                 align-items: flex-start;
             }
             .hero-bg-img {
-                object-position: 62% 58%;
-                transform: scale(1.04);
+                object-position: 65% 62%;
+                transform: scale(1);
             }
             .hero-scrim {
                 background: linear-gradient(
                     180deg,
-                    rgba(8, 8, 9, 0.86) 0%,
-                    rgba(8, 8, 9, 0.52) 48%,
-                    rgba(8, 8, 9, 0.22) 100%
+                    rgba(8, 8, 9, 0.78) 0%,
+                    rgba(8, 8, 9, 0.34) 55%,
+                    rgba(8, 8, 9, 0.14) 100%
                 );
             }
             .hero-speed-word {
@@ -248,37 +250,55 @@
             .hero-desc {
                 font-size: 0.98rem;
                 max-width: 100%;
-                background: rgba(8, 8, 9, 0.55);
-                backdrop-filter: blur(8px);
-                padding: 10px 14px;
-                border-radius: 14px;
+                background: none;
+                backdrop-filter: none;
+                padding: 0;
+                border-radius: 0;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
             }
         }
 
-        /* ===== PIZARRA CON CHINCHETAS Y LÍNEA ROJA ===== */
-        .pinboard-wrap {
+        /* ===== HISTORIA DEL PROYECTO + PILOTOS (JUSTO DEBAJO DEL RELOJ) ===== */
+        .project-story-box {
+            margin-bottom: 36px;
+            padding: 24px 28px;
+            border-radius: 22px;
+            border-left: 4px solid var(--sand);
+        }
+        .project-story-box h3 {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+            color: #F5F5F2;
+        }
+        .project-story-box p {
+            margin: 0;
+            color: #C5C4BE;
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+
+        /* ===== PIZARRA BLANCA CON CHINCHETAS ROJAS, CUERDA E INSTAX ===== */
+        .white-pinboard-layout {
             display: grid;
-            grid-template-columns: 1.35fr 0.9fr;
-            gap: 26px;
+            grid-template-columns: 1.4fr 0.9fr;
+            gap: 28px;
             align-items: start;
         }
-        @media (max-width: 920px) {
-            .pinboard-wrap {
+        @media (max-width: 960px) {
+            .white-pinboard-layout {
                 grid-template-columns: 1fr;
             }
         }
-        .cork-board {
+        .white-board {
             position: relative;
+            background: var(--board-white);
+            color: var(--board-ink);
             border-radius: 24px;
-            padding: 28px 22px;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.04), transparent 55%),
-                linear-gradient(160deg, #171513 0%, #100f0e 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            min-height: 410px;
+            padding: 36px 24px 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
             overflow: hidden;
         }
-        .red-thread-svg {
+        .string-rope-svg {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -286,207 +306,263 @@
             pointer-events: none;
             z-index: 1;
         }
-        .pin-nodes-grid {
+        .instax-grid {
             position: relative;
             z-index: 2;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 24px 16px;
+            gap: 28px 18px;
+            align-items: start;
         }
-        @media (max-width: 600px) {
-            .pin-nodes-grid {
+        @media (max-width: 640px) {
+            .instax-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 18px 12px;
+                gap: 24px 14px;
             }
         }
-        .pin-card-btn {
+        /* Formato Instax: borde blanco con margen inferior más ancho */
+        .instax-pin-btn {
             position: relative;
-            background: #1c1b18;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 18px 10px 10px;
+            background: #FFFFFF;
+            color: var(--board-ink);
+            border: 1px solid rgba(23, 22, 20, 0.12);
+            border-radius: 6px;
+            padding: 14px 10px 22px;
             cursor: pointer;
+            box-shadow: 0 8px 20px rgba(23, 22, 20, 0.14);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
             text-align: center;
-            color: #F5F5F2;
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
-        .pin-card-btn:hover {
-            transform: translateY(-4px) rotate(-1deg);
-            border-color: var(--sand-border);
+        .instax-pin-btn:nth-child(odd) {
+            transform: rotate(-1.6deg);
         }
-        .pin-card-btn.active {
-            border-color: var(--pin-red);
-            box-shadow: 0 10px 26px rgba(224, 49, 49, 0.22);
-            transform: translateY(-4px) rotate(0deg);
+        .instax-pin-btn:nth-child(even) {
+            transform: rotate(1.8deg);
         }
-        /* Chincheta roja */
-        .pushpin {
+        .instax-pin-btn:hover {
+            transform: translateY(-5px) rotate(0deg) scale(1.03);
+            box-shadow: 0 14px 28px rgba(23, 22, 20, 0.22);
+        }
+        .instax-pin-btn.active {
+            transform: translateY(-6px) rotate(0deg) scale(1.04);
+            box-shadow: 0 16px 32px rgba(217, 43, 43, 0.28), 0 0 0 2px var(--pin-red);
+        }
+        .red-pushpin {
             position: absolute;
-            top: -7px;
+            top: -8px;
             left: 50%;
             transform: translateX(-50%);
-            width: 16px;
-            height: 16px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #ff6b6b, var(--pin-red) 65%, #8b1414);
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: radial-gradient(circle at 32% 28%, #ff7a7a, var(--pin-red) 62%, #7d1111);
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+            z-index: 3;
         }
-        .pin-thumb {
+        .instax-photo {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            aspect-ratio: 4 / 5;
             object-fit: cover;
-            border-radius: 9px;
-            margin-bottom: 8px;
             display: block;
+            border-radius: 2px;
+            background: #e5e2dc;
         }
-        .pin-title {
-            display: block;
-            font-weight: 700;
-            font-size: 0.88rem;
-        }
-        .pin-km {
-            display: block;
+        .instax-caption {
+            margin-top: 10px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--sand);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--board-ink);
+            display: block;
+        }
+        .instax-sub {
+            font-size: 0.7rem;
+            color: #635f58;
+            display: block;
             margin-top: 2px;
         }
 
-        /* Tarjeta de detalle al clicar una chincheta */
-        .stop-detail-card {
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        /* Tarjeta separada con descripción y más fotos de la parada */
+        .stop-separate-card {
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
-        .stop-detail-img {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            display: block;
-        }
-        .stop-detail-body {
-            padding: 20px 22px;
-        }
-        .stop-detail-meta {
+        .stop-card-badge {
             display: inline-block;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
+            font-weight: 700;
             color: var(--pin-red);
-            background: rgba(224, 49, 49, 0.14);
-            border: 1px solid rgba(224, 49, 49, 0.35);
-            padding: 3px 10px;
+            background: rgba(217, 43, 43, 0.14);
+            border: 1px solid rgba(217, 43, 43, 0.35);
+            padding: 4px 10px;
             border-radius: 999px;
             margin-bottom: 10px;
         }
-        .stop-detail-body h3 {
+        .stop-separate-card h3 {
             margin: 0 0 8px;
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: #F5F5F2;
         }
-        .stop-detail-body p {
-            margin: 0;
-            color: #B8B7B2;
-            font-size: 0.95rem;
+        .stop-separate-card p {
+            margin: 0 0 16px;
+            color: #C2C1BB;
+            font-size: 0.94rem;
             line-height: 1.55;
         }
-
-        /* ===== SUGERENCIAS SUTILES CON BUZÓN COLOR ARENA ===== */
-        .mailbox-subtle-section {
-            padding: 64px 0;
+        .stop-extra-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
         }
-        .sand-mailbox {
-            max-width: 720px;
+        .stop-extra-photos img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            transition: transform 0.25s ease;
+        }
+        .stop-extra-photos img:hover {
+            transform: scale(1.03);
+        }
+
+        /* ===== BUZÓN COLOR ARENA CON MOTION GRAPHICS ===== */
+        .mailbox-motion-section {
+            padding: 72px 0;
+        }
+        .sand-motion-box {
+            position: relative;
+            max-width: 760px;
             margin: 0 auto;
             background: var(--sand);
-            color: #14120F;
-            border-radius: 24px;
-            padding: 28px 28px 24px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            color: #161411;
+            border-radius: 26px;
+            padding: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
         }
-        .mailbox-top {
+        /* Onda de movimiento al enviar */
+        .motion-ripple {
+            position: absolute;
+            right: 36px;
+            top: 36px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 3px solid rgba(22, 20, 17, 0.45);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .sand-motion-box.pulse-sent .motion-ripple {
+            animation: rippleExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes rippleExpand {
+            0% { opacity: 0.9; transform: scale(0.5); }
+            100% { opacity: 0; transform: scale(14); }
+        }
+        .mailbox-header-mg {
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
-        .mailbox-icon-badge {
-            width: 44px;
-            height: 44px;
+        .mail-slot-anim {
+            width: 48px;
+            height: 48px;
             border-radius: 14px;
-            background: #14120F;
+            background: #161411;
             color: var(--sand);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .mailbox-top h3 {
+        .sand-motion-box.pulse-sent .mail-slot-anim {
+            transform: rotate(-10deg) scale(1.12);
+        }
+        .mailbox-header-mg h3 {
             margin: 0;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: 800;
-            color: #14120F;
+            color: #161411;
         }
-        .mailbox-top p {
-            margin: 2px 0 0;
-            font-size: 0.88rem;
-            color: rgba(20, 18, 15, 0.78);
+        .mailbox-header-mg p {
+            margin: 3px 0 0;
+            font-size: 0.9rem;
+            color: rgba(22, 20, 17, 0.78);
         }
-        .mailbox-form-row {
+        .mailbox-mg-form {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
-        .mailbox-input {
+        .mailbox-mg-input {
             flex: 1 1 260px;
-            height: 44px;
-            border-radius: 12px;
-            border: 1.5px solid rgba(20, 18, 15, 0.22);
-            background: rgba(255, 255, 255, 0.65);
-            padding: 0 14px;
+            height: 46px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(22, 20, 17, 0.25);
+            background: rgba(255, 255, 255, 0.72);
+            padding: 0 15px;
             font-family: inherit;
-            font-size: 0.92rem;
-            color: #14120F;
+            font-size: 0.94rem;
+            color: #161411;
+            transition: box-shadow 0.2s ease, background 0.2s ease;
         }
-        .mailbox-input::placeholder {
-            color: rgba(20, 18, 15, 0.55);
+        .mailbox-mg-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(22, 20, 17, 0.18);
         }
-        .mailbox-submit {
-            height: 44px;
-            padding: 0 20px;
-            border-radius: 12px;
+        .mailbox-mg-btn {
+            height: 46px;
+            padding: 0 22px;
+            border-radius: 13px;
             border: none;
-            background: #14120F;
+            background: #161411;
             color: var(--sand);
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .mailbox-submit:hover {
-            transform: translateY(-1px);
-            opacity: 0.92;
+        .mailbox-mg-btn:hover {
+            transform: translateY(-2px);
         }
-        .mailbox-notes {
+        .mailbox-mg-btn:active {
+            transform: scale(0.96);
+        }
+        .mailbox-mg-status {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #161411;
+            min-height: 1.2em;
+        }
+        .mailbox-mg-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 16px;
+            margin-top: 14px;
         }
-        .mailbox-note-chip {
-            background: rgba(20, 18, 15, 0.1);
-            color: #14120F;
-            padding: 6px 12px;
+        .mg-note-pill {
+            background: rgba(22, 20, 17, 0.11);
+            color: #161411;
+            padding: 6px 13px;
             border-radius: 999px;
             font-size: 0.82rem;
             font-weight: 600;
+            animation: popInNote 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .mailbox-confirm {
-            margin-top: 10px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: #14120F;
-            min-height: 1.2em;
+        @keyframes popInNote {
+            0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
 </head>
@@ -501,7 +577,7 @@
         </div>
     </div>
 
-    <!-- Header -->
+    <!-- Header sin coche, buzón ni pilotos + menos espacio entre palabras -->
     <header class="nav-shell" id="nav-shell">
         <nav class="nav-pill" aria-label="Navegación principal">
             <a href="#hero" class="nav-brand">AVISPAS<span>RACING</span></a>
@@ -509,10 +585,8 @@
             <div class="nav-links">
                 <a href="#mission" data-es="Misión" data-en="Mission">Misión</a>
                 <a href="#route" data-es="Ruta" data-en="Route">Ruta</a>
-                <a href="#car" data-es="El coche" data-en="The car">El coche</a>
-                <a href="#suggestions" data-es="Buzón" data-en="Mailbox">Buzón</a>
-                <a href="#team" data-es="Pilotos" data-en="Drivers">Pilotos</a>
                 <a href="#sponsors" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
+                <a href="#gallery" data-es="Galería" data-en="Gallery">Galería</a>
                 <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
             </div>
 
@@ -542,9 +616,6 @@
         <div class="mobile-nav-inner">
             <a href="#mission" class="mobile-link" data-es="Misión" data-en="Mission">Misión</a>
             <a href="#route" class="mobile-link" data-es="Ruta" data-en="Route">Ruta</a>
-            <a href="#car" class="mobile-link" data-es="El coche" data-en="The car">El coche</a>
-            <a href="#suggestions" class="mobile-link" data-es="Buzón" data-en="Mailbox">Buzón</a>
-            <a href="#team" class="mobile-link" data-es="Pilotos" data-en="Drivers">Pilotos</a>
             <a href="#sponsors" class="mobile-link" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
             <a href="#gallery" class="mobile-link" data-es="Galería" data-en="Gallery">Galería</a>
             <a href="#contact" class="mobile-link" data-es="Contacto" data-en="Contact">Contacto</a>
@@ -561,7 +632,7 @@
     </a>
 
     <main>
-        <!-- ===== HERO ===== -->
+        <!-- ===== HERO (SIN ETIQUETA UNIRAID, SIN FONDO DE DESCRIPCIÓN EN MÓVIL) ===== -->
         <section id="hero" class="hero">
             <div class="hero-media" aria-hidden="true">
                 <img src="assets/images/gofundme-1.png" alt="" class="hero-bg-img" fetchpriority="high" data-parallax="0.14">
@@ -569,11 +640,6 @@
             </div>
 
             <div class="hero-inner container">
-                <span class="pill-glass reveal">
-                    <span class="live-dot"></span>
-                    <span data-es="UniRaid · Febrero 2027" data-en="UniRaid · February 2027">UniRaid · Febrero 2027</span>
-                </span>
-
                 <h1 class="hero-title reveal">
                     <span class="hero-speed-word">Barcelona</span>
                     <span class="arrow">↓</span>
@@ -600,6 +666,53 @@
                     <div class="cd"><span id="cd-s">00</span><small data-es="seg" data-en="sec">seg</small></div>
                 </div>
                 <span class="cd-date">01 · 02 · 2027</span>
+            </div>
+        </section>
+
+        <!-- ===== PILOTOS + HISTORIA DE QUÉ ES EL PROYECTO (JUSTO DEBAJO DEL RELOJ) ===== -->
+        <section id="team" class="section section-elevated">
+            <div class="container">
+                <div class="project-story-box glass-surface reveal">
+                    <h3 data-es="¿Qué es Avispas Racing y UniRaid?" data-en="What is Avispas Racing & UniRaid?">¿Qué es Avispas Racing y UniRaid?</h3>
+                    <p data-es="Avispas Racing es nuestra aventura solidaria para participar en UniRaid, el rally universitario que cruza desde España hasta el desierto de Marruecos con coches clásicos de más de 20 años. Preparamos un Peugeot 205 para recorrer 3.000 km entre pistas, puertos del Atlas y dunas del Sahara, entregando en mano más de 40 kg de material escolar, libros y ropa a comunidades que lo necesitan." data-en="Avispas Racing is our charity expedition to compete in UniRaid, the university rally crossing from Spain to the Moroccan desert in 20+ year old classic cars. We are preparing a Peugeot 205 to cover 3,000 km across tracks, Atlas passes and Sahara dunes, delivering over 40 kg of school supplies, books and clothes directly to communities in need.">
+                        Avispas Racing es nuestra aventura solidaria para participar en UniRaid, el rally universitario que cruza desde España hasta el desierto de Marruecos con coches clásicos de más de 20 años. Preparamos un Peugeot 205 para recorrer 3.000 km entre pistas, puertos del Atlas y dunas del Sahara, entregando en mano más de 40 kg de material escolar, libros y ropa a comunidades que lo necesitan.
+                    </p>
+                </div>
+
+                <div class="story-header">
+                    <div>
+                        <span class="kicker reveal" data-es="Pilotos" data-en="Drivers">Pilotos</span>
+                        <h2 class="section-heading reveal" data-es="Dos amigos, un taller y un reto hasta el Sahara." data-en="Two friends, a garage and a challenge to the Sahara.">Dos amigos, un taller y un reto hasta el Sahara.</h2>
+                    </div>
+                </div>
+
+                <div class="team-row">
+                    <article class="team-member glass-surface reveal">
+                        <div class="member-photo">
+                            <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi, piloto de Avispas Racing" loading="lazy">
+                        </div>
+                        <div class="member-content">
+                            <h3>Manuel Broggi</h3>
+                            <span class="member-role" data-es="Piloto · Mecánica y conducción" data-en="Driver · Mechanics & driving">Piloto · Mecánica y conducción</span>
+                            <p class="member-bio" data-es="Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas." data-en="Passionate about classic mechanics and 80s/90s cars. Behind the wheel of the Peugeot 205, he leads the garage build and technical driving over rocky tracks and soft dunes.">
+                                Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="team-member glass-surface reveal">
+                        <div class="member-photo">
+                            <img src="assets/images/pilot-michail.jpg" alt="Michail Sar, copiloto de Avispas Racing" loading="lazy">
+                        </div>
+                        <div class="member-content">
+                            <h3>Michail Sar</h3>
+                            <span class="member-role" data-es="Copiloto · Navegación y logística" data-en="Co-driver · Navigation & logistics">Copiloto · Navegación y logística</span>
+                            <p class="member-bio" data-es="Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa." data-en="In charge of roadbook navigation, desert compass orientation and sponsor relations. Manages the +40 kg aid collection and documents every stage.">
+                                Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa.
+                            </p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -648,220 +761,126 @@
             </div>
         </section>
 
-        <!-- ===== RUTA TIPO PIZARRA CON CHINCHETAS Y LÍNEA ROJA ===== -->
+        <!-- ===== PIZARRA BLANCA CON CHINCHETAS ROJAS, CUERDA E INSTAX ===== -->
         <section id="route" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal" data-es="Ruta" data-en="Route">Ruta</span>
-                    <h2 class="section-heading reveal" data-es="Pizarra de paradas hasta el Sahara." data-en="Pinboard stops to the Sahara.">Pizarra de paradas hasta el Sahara.</h2>
+                    <h2 class="section-heading reveal" data-es="Paradas unidas por cuerda en la pizarra." data-en="Stops linked by string on the board.">Paradas unidas por cuerda en la pizarra.</h2>
                 </div>
 
-                <div class="pinboard-wrap reveal">
-                    <div class="cork-board" id="cork-board">
-                        <!-- Línea roja conectando las chinchetas -->
-                        <svg class="red-thread-svg" id="red-thread-svg" aria-hidden="true">
-                            <polyline id="red-thread-line" fill="none" stroke="#E03131" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <div class="white-pinboard-layout reveal">
+                    <!-- Pizarra blanca con chinchetas rojas y cuerda -->
+                    <div class="white-board" id="white-board">
+                        <svg class="string-rope-svg" id="string-rope-svg" aria-hidden="true">
+                            <polyline id="string-rope-line" fill="none" stroke="#D92B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
 
-                        <div class="pin-nodes-grid" id="pin-nodes-grid">
-                            <button type="button" class="pin-card-btn active"
-                                data-img="assets/images/car-hero.jpg"
-                                data-meta="PARADA 01 · 0 KM · DÍA 1"
-                                data-title="Barcelona"
-                                data-desc="Verificaciones técnicas en taller, carga de +40 kg de material escolar y salida rumbo al sur.">
-                                <span class="pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/car-hero.jpg" alt="Barcelona" class="pin-thumb">
-                                <span class="pin-title">Barcelona</span>
-                                <span class="pin-km">0 km</span>
+                        <div class="instax-grid" id="instax-grid">
+                            <button type="button" class="instax-pin-btn active"
+                                data-badge="PARADA 01 · 0 KM"
+                                data-title="Barcelona · Salida"
+                                data-desc="Verificaciones en el taller, revisión del Peugeot 205 y carga de más de 40 kg de material solidario antes de salir hacia el sur."
+                                data-photos='["assets/images/car-hero.jpg","assets/images/gofundme-1.png","assets/images/gofundme-6.jpg"]'>
+                                <span class="red-pushpin" aria-hidden="true"></span>
+                                <img src="assets/images/car-hero.jpg" alt="Instax Barcelona" class="instax-photo">
+                                <span class="instax-caption">Barcelona</span>
+                                <span class="instax-sub">0 km</span>
                             </button>
 
-                            <button type="button" class="pin-card-btn"
-                                data-img="assets/images/gofundme-1.png"
-                                data-meta="PARADA 02 · 1.150 KM · DÍA 2"
+                            <button type="button" class="instax-pin-btn"
+                                data-badge="PARADA 02 · 1.150 KM"
                                 data-title="Estrecho → Tánger"
-                                data-desc="Cruce en ferry hacia Marruecos y primeras pistas de tierra y piedra tras dejar el asfalto.">
-                                <span class="pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/gofundme-1.png" alt="Estrecho" class="pin-thumb">
-                                <span class="pin-title">Estrecho</span>
-                                <span class="pin-km">1.150 km</span>
+                                data-desc="Cruce en ferry hacia África, trámites de entrada y primeras pistas de tierra y piedra en Marruecos."
+                                data-photos='["assets/images/gofundme-1.png","assets/images/car-hero.jpg","assets/images/gofundme-5.jpg"]'>
+                                <span class="red-pushpin" aria-hidden="true"></span>
+                                <img src="assets/images/gofundme-1.png" alt="Instax Estrecho" class="instax-photo">
+                                <span class="instax-caption">Estrecho</span>
+                                <span class="instax-sub">1.150 km</span>
                             </button>
 
-                            <button type="button" class="pin-card-btn"
-                                data-img="assets/images/gofundme-6.jpg"
-                                data-meta="PARADA 03 · 1.850 KM · DÍA 4"
+                            <button type="button" class="instax-pin-btn"
+                                data-badge="PARADA 03 · 1.850 KM"
                                 data-title="Cordillera del Atlas"
-                                data-desc="Puertos de montaña por encima de los 2.000 metros entre nieve y frío para llevar ropa de abrigo.">
-                                <span class="pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/gofundme-6.jpg" alt="Atlas" class="pin-thumb">
-                                <span class="pin-title">Atlas</span>
-                                <span class="pin-km">1.850 km</span>
+                                data-desc="Puertos de montaña por encima de 2.000 metros con tramos fríos y pedregosos, repartiendo ropa de abrigo en aldeas de altura."
+                                data-photos='["assets/images/gofundme-6.jpg","assets/images/gofundme-1.png","assets/images/gofundme-4.jpg"]'>
+                                <span class="red-pushpin" aria-hidden="true"></span>
+                                <img src="assets/images/gofundme-6.jpg" alt="Instax Atlas" class="instax-photo">
+                                <span class="instax-caption">Atlas</span>
+                                <span class="instax-sub">1.850 km</span>
                             </button>
 
-                            <button type="button" class="pin-card-btn"
-                                data-img="assets/images/gofundme-4.jpg"
-                                data-meta="PARADA 04 · 2.500 KM · DÍA 6-8"
+                            <button type="button" class="instax-pin-btn"
+                                data-badge="PARADA 04 · 2.500 KM"
                                 data-title="Sahara · Erg Chebbi"
-                                data-desc="Navegación con roadbook y brújula por dunas y pistas del desierto entregando material en escuelas.">
-                                <span class="pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/gofundme-4.jpg" alt="Sahara" class="pin-thumb">
-                                <span class="pin-title">Sahara</span>
-                                <span class="pin-km">2.500 km</span>
+                                data-desc="Navegación con roadbook y brújula por zonas desérticas y entrega directa de material escolar y libros a niños."
+                                data-photos='["assets/images/gofundme-4.jpg","assets/images/gofundme-3.jpg","assets/images/gofundme-5.jpg"]'>
+                                <span class="red-pushpin" aria-hidden="true"></span>
+                                <img src="assets/images/gofundme-4.jpg" alt="Instax Sahara" class="instax-photo">
+                                <span class="instax-caption">Sahara</span>
+                                <span class="instax-sub">2.500 km</span>
                             </button>
 
-                            <button type="button" class="pin-card-btn"
-                                data-img="assets/images/gofundme-5.jpg"
-                                data-meta="PARADA 05 · 3.000 KM · DÍA 10"
-                                data-title="Marrakech"
-                                data-desc="Meta final tras completar el recorrido solidario junto a cientos de equipos.">
-                                <span class="pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/gofundme-5.jpg" alt="Marrakech" class="pin-thumb">
-                                <span class="pin-title">Marrakech</span>
-                                <span class="pin-km">3.000 km</span>
+                            <button type="button" class="instax-pin-btn"
+                                data-badge="PARADA 05 · 3.000 KM"
+                                data-title="Marrakech · Meta"
+                                data-desc="Llegada final tras completar el recorrido por el desierto y compartir el cierre del raid con todos los equipos."
+                                data-photos='["assets/images/gofundme-5.jpg","assets/images/gofundme-3.jpg","assets/images/car-hero.jpg"]'>
+                                <span class="red-pushpin" aria-hidden="true"></span>
+                                <img src="assets/images/gofundme-5.jpg" alt="Instax Marrakech" class="instax-photo">
+                                <span class="instax-caption">Marrakech</span>
+                                <span class="instax-sub">3.000 km</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Tarjeta con la descripción de la parada clicada -->
-                    <article class="stop-detail-card glass-surface" id="stop-detail-card">
-                        <img id="detail-img" src="assets/images/car-hero.jpg" alt="Detalle de la parada" class="stop-detail-img">
-                        <div class="stop-detail-body">
-                            <span class="stop-detail-meta" id="detail-meta">PARADA 01 · 0 KM · DÍA 1</span>
-                            <h3 id="detail-title">Barcelona</h3>
-                            <p id="detail-desc">Verificaciones técnicas en taller, carga de +40 kg de material escolar y salida rumbo al sur.</p>
+                    <!-- Tarjeta aparte con la descripción y más fotos de la parada -->
+                    <aside class="stop-separate-card glass-surface" id="stop-separate-card" aria-live="polite">
+                        <span class="stop-card-badge" id="card-stop-badge">PARADA 01 · 0 KM</span>
+                        <h3 id="card-stop-title">Barcelona · Salida</h3>
+                        <p id="card-stop-desc">Verificaciones en el taller, revisión del Peugeot 205 y carga de más de 40 kg de material solidario antes de salir hacia el sur.</p>
+                        <div class="stop-extra-photos" id="card-stop-photos">
+                            <img src="assets/images/car-hero.jpg" alt="Foto 1 de la parada">
+                            <img src="assets/images/gofundme-1.png" alt="Foto 2 de la parada">
+                            <img src="assets/images/gofundme-6.jpg" alt="Foto 3 de la parada">
                         </div>
-                    </article>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- ===== EL COCHE ===== -->
-        <section id="car" class="section">
+        <!-- ===== BUZÓN COLOR ARENA CON MOTION GRAPHICS ===== -->
+        <section id="suggestions" class="mailbox-motion-section">
             <div class="container">
-                <div class="car-layout">
-                    <div class="car-visual reveal">
-                        <div class="car-frame glass-surface">
-                            <img src="assets/images/car-hero.jpg" alt="Peugeot 205 blanco número 60 de Avispas Racing en taller" loading="lazy">
-                            <div class="car-badge">#60</div>
-                        </div>
-                    </div>
+                <div class="sand-motion-box reveal" id="sand-motion-box">
+                    <span class="motion-ripple" aria-hidden="true"></span>
 
-                    <div class="car-info reveal">
-                        <span class="kicker" data-es="El coche" data-en="The car">El coche</span>
-                        <h2 class="section-heading">Peugeot 205 Raid</h2>
-                        <p class="car-lead" data-es="Un clásico de más de 20 años reforzado para sobrevivir al desierto. Ligero, sin electrónica compleja y reparable en plena pista." data-en="A 20+ year old classic reinforced to survive the desert. Lightweight, zero complex electronics and trail-repairable.">
-                            Un clásico de más de 20 años reforzado para sobrevivir al desierto. Ligero, sin electrónica compleja y reparable en plena pista.
-                        </p>
-
-                        <div class="car-progress-list">
-                            <div class="prog-item">
-                                <div class="prog-top">
-                                    <span data-es="Mecánica y refrigeración" data-en="Mechanics & cooling">Mecánica y refrigeración</span>
-                                    <span class="prog-pct">35%</span>
-                                </div>
-                                <div class="prog-bar"><div class="prog-fill" style="--w:35%"></div></div>
-                            </div>
-                            <div class="prog-item">
-                                <div class="prog-top">
-                                    <span data-es="Suspensión y cubrecarter" data-en="Suspension & skid plate">Suspensión y cubrecarter</span>
-                                    <span class="prog-pct">20%</span>
-                                </div>
-                                <div class="prog-bar"><div class="prog-fill" style="--w:20%"></div></div>
-                            </div>
-                            <div class="prog-item">
-                                <div class="prog-top">
-                                    <span data-es="Equipamiento rally y baca" data-en="Rally gear & roof rack">Equipamiento rally y baca</span>
-                                    <span class="prog-pct">15%</span>
-                                </div>
-                                <div class="prog-bar"><div class="prog-fill" style="--w:15%"></div></div>
-                            </div>
-                            <div class="prog-item">
-                                <div class="prog-top">
-                                    <span data-es="Rotulación de sponsors" data-en="Sponsor livery">Rotulación de sponsors</span>
-                                    <span class="prog-pct">10%</span>
-                                </div>
-                                <div class="prog-bar"><div class="prog-fill" style="--w:10%"></div></div>
-                            </div>
-                        </div>
-
-                        <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="ig-link">
-                            <span data-es="Seguir montaje en @avispasracing" data-en="Follow build on @avispasracing">Seguir montaje en @avispasracing</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== BUZÓN DE SUGERENCIAS SUTIL COLOR ARENA ===== -->
-        <section id="suggestions" class="mailbox-subtle-section">
-            <div class="container">
-                <div class="sand-mailbox reveal">
-                    <div class="mailbox-top">
-                        <div class="mailbox-icon-badge" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h9"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M19 16v6"/><path d="M16 19h6"/></svg>
+                    <div class="mailbox-header-mg">
+                        <div class="mail-slot-anim" id="mail-slot-anim" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h9"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M19 16v6"/><path d="M16 19h6"/></svg>
                         </div>
                         <div>
-                            <h3 data-es="Buzón de ideas para el coche o el viaje" data-en="Suggestion mailbox for the car or trip">Buzón de ideas para el coche o el viaje</h3>
-                            <p data-es="¿Qué crees que deberíamos añadir al 205 o llevar al desierto?" data-en="What should we add to the 205 or pack for the desert?">¿Qué crees que deberíamos añadir al 205 o llevar al desierto?</p>
+                            <h3 data-es="Buzón de sugerencias" data-en="Suggestion mailbox">Buzón de sugerencias</h3>
+                            <p data-es="Propón algo para añadir al coche o llevar al viaje" data-en="Suggest something to add to the car or pack for the trip">Propón algo para añadir al coche o llevar al viaje</p>
                         </div>
                     </div>
 
-                    <form class="mailbox-form-row" id="sand-mailbox-form">
-                        <input type="text" id="sand-mailbox-input" class="mailbox-input" placeholder="Ej: compresor de aire, balones, linternas..." required maxlength="80">
-                        <button type="submit" class="mailbox-submit" data-es="Echar al buzón" data-en="Drop in mailbox">Echar al buzón</button>
+                    <form class="mailbox-mg-form" id="mailbox-mg-form">
+                        <input type="text" id="mailbox-mg-input" class="mailbox-mg-input" placeholder="Ej: compresor 12V, cuadernos, linternas..." required maxlength="85">
+                        <button type="submit" class="mailbox-mg-btn">
+                            <span data-es="Enviar" data-en="Send">Enviar</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+                        </button>
                     </form>
 
-                    <div class="mailbox-confirm" id="sand-mailbox-confirm" role="status"></div>
-                    <div class="mailbox-notes" id="sand-mailbox-notes"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== PILOTS & STORY ===== -->
-        <section id="team" class="section section-elevated">
-            <div class="container">
-                <div class="story-header">
-                    <div>
-                        <span class="kicker reveal" data-es="Pilotos" data-en="Drivers">Pilotos</span>
-                        <h2 class="section-heading reveal" data-es="Dos amigos, un taller y un reto hasta el Sahara." data-en="Two friends, a garage and a challenge to the Sahara.">Dos amigos, un taller y un reto hasta el Sahara.</h2>
-                    </div>
-                    <p class="story-copy glass-surface reveal" data-es="Todo empezó entre llaves inglesas y mapas de Marruecos: queríamos vivir la aventura del rally clásico con un propósito real. Rescatamos un Peugeot 205 de más de veinte años para cruzar el Estrecho en febrero de 2027 y entregar +40 kg de material escolar y ropa en las aldeas del desierto." data-en="It started between wrenches and maps of Morocco: we wanted the classic rally adventure with a real purpose. We rescued a 20+ year old Peugeot 205 to cross the Strait in February 2027 and deliver +40 kg of school supplies and clothes to desert villages.">
-                        Todo empezó entre llaves inglesas y mapas de Marruecos: queríamos vivir la aventura del rally clásico con un propósito real. Rescatamos un Peugeot 205 de más de veinte años para cruzar el Estrecho en febrero de 2027 y entregar +40 kg de material escolar y ropa en las aldeas del desierto.
-                    </p>
-                </div>
-
-                <div class="team-row">
-                    <article class="team-member glass-surface reveal">
-                        <div class="member-photo">
-                            <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi, piloto de Avispas Racing" loading="lazy">
-                        </div>
-                        <div class="member-content">
-                            <h3>Manuel Broggi</h3>
-                            <span class="member-role" data-es="Piloto · Mecánica y conducción" data-en="Driver · Mechanics & driving">Piloto · Mecánica y conducción</span>
-                            <p class="member-bio" data-es="Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas." data-en="Passionate about classic mechanics and 80s/90s cars. Behind the wheel of the Peugeot 205, he leads the garage build and technical driving over rocky tracks and soft dunes.">
-                                Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas.
-                            </p>
-                        </div>
-                    </article>
-
-                    <article class="team-member glass-surface reveal">
-                        <div class="member-photo">
-                            <img src="assets/images/pilot-michail.jpg" alt="Michail Sar, copiloto de Avispas Racing" loading="lazy">
-                        </div>
-                        <div class="member-content">
-                            <h3>Michail Sar</h3>
-                            <span class="member-role" data-es="Copiloto · Navegación y logística" data-en="Co-driver · Navigation & logistics">Copiloto · Navegación y logística</span>
-                            <p class="member-bio" data-es="Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa." data-en="In charge of roadbook navigation, desert compass orientation and sponsor relations. Manages the +40 kg aid collection and documents every stage.">
-                                Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa.
-                            </p>
-                        </div>
-                    </article>
+                    <div class="mailbox-mg-status" id="mailbox-mg-status" role="status"></div>
+                    <div class="mailbox-mg-tags" id="mailbox-mg-tags"></div>
                 </div>
             </div>
         </section>
 
         <!-- ===== SPONSORS ===== -->
-        <section id="sponsors" class="section">
+        <section id="sponsors" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal" data-es="Patrocinio" data-en="Sponsorship">Patrocinio</span>
@@ -928,8 +947,8 @@
             </div>
         </section>
 
-        <!-- ===== VISUAL JOURNAL / GOFUNDME GALLERY ===== -->
-        <section id="gallery" class="section section-elevated">
+        <!-- ===== GALLERY ===== -->
+        <section id="gallery" class="section">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal" data-es="Galería" data-en="Gallery">Galería</span>
@@ -957,62 +976,14 @@
             </div>
         </section>
 
-        <!-- ===== FAQ ===== -->
-        <section id="faq" class="section">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="kicker reveal">FAQ</span>
-                    <h2 class="section-heading reveal" data-es="Preguntas frecuentes." data-en="Frequently asked.">Preguntas frecuentes.</h2>
-                </div>
-                <div class="faq-list">
-                    <div class="faq-item reveal">
-                        <button class="faq-q" aria-expanded="false">
-                            <span data-es="¿Qué es UniRaid?" data-en="What is UniRaid?">¿Qué es UniRaid?</span>
-                            <span class="faq-toggle">+</span>
-                        </button>
-                        <div class="faq-a">
-                            <p data-es="El rally solidario universitario más grande de Europa. Cientos de equipos con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para entregar material humanitario." data-en="Europe's largest university charity rally. Hundreds of teams in 20+ year old cars travel thousands of kilometers to the Moroccan desert to deliver humanitarian supplies.">El rally solidario universitario más grande de Europa. Cientos de equipos con coches de más de 20 años recorren miles de kilómetros hasta el desierto de Marruecos para entregar material humanitario.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item reveal">
-                        <button class="faq-q" aria-expanded="false">
-                            <span data-es="¿Cuándo es la expedición?" data-en="When is the expedition?">¿Cuándo es la expedición?</span>
-                            <span class="faq-toggle">+</span>
-                        </button>
-                        <div class="faq-a">
-                            <p data-es="En febrero de 2027. La travesía completa dura unos 10 días desde la salida hasta el regreso." data-en="In February 2027. The complete crossing lasts around 10 days from departure to return.">En febrero de 2027. La travesía completa dura unos 10 días desde la salida hasta el regreso.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item reveal">
-                        <button class="faq-q" aria-expanded="false">
-                            <span data-es="¿En qué se invierten los 4.000 €?" data-en="How are the €4,000 invested?">¿En qué se invierten los 4.000 €?</span>
-                            <span class="faq-toggle">+</span>
-                        </button>
-                        <div class="faq-a">
-                            <p data-es="Inscripción oficial, billetes de ferry, combustible, seguros, puesta a punto del Peugeot 205 y compra de material solidario. Todo se documenta con transparencia." data-en="Official registration, ferry tickets, fuel, insurance, Peugeot 205 preparation and humanitarian supplies. Everything is documented transparently.">Inscripción oficial, billetes de ferry, combustible, seguros, puesta a punto del Peugeot 205 y compra de material solidario. Todo se documenta con transparencia.</p>
-                        </div>
-                    </div>
-                    <div class="faq-item reveal">
-                        <button class="faq-q" aria-expanded="false">
-                            <span data-es="¿Podemos donar material físico?" data-en="Can we donate physical supplies?">¿Podemos donar material físico?</span>
-                            <span class="faq-toggle">+</span>
-                        </button>
-                        <div class="faq-a">
-                            <p data-es="Sí. Recogemos ropa en buen estado, libros, material escolar y juguetes en Barcelona y alrededores. Escríbenos para coordinarlo." data-en="Yes. We collect clothing in good condition, books, school supplies and toys around Barcelona. Write to us to coordinate.">Sí. Recogemos ropa en buen estado, libros, material escolar y juguetes en Barcelona y alrededores. Escríbenos para coordinarlo.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== CONTACT ===== -->
+        <!-- ===== CONTACT (CON OPCIÓN DE NO COLABORACIÓN · SOLO PREGUNTA) ===== -->
         <section id="contact" class="section section-elevated">
             <div class="container">
                 <div class="contact-layout">
                     <div class="contact-left reveal">
                         <span class="kicker" data-es="Contacto" data-en="Contact">Contacto</span>
-                        <h2 class="section-heading" data-es="Hablemos de patrocinio." data-en="Let's talk sponsorship.">Hablemos de patrocinio.</h2>
-                        <p data-es="Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente." data-en="If you represent a company or want to help with supplies or media, reach out directly.">Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente.</p>
+                        <h2 class="section-heading" data-es="Hablemos de patrocinio o dudas." data-en="Let's talk sponsorship or questions.">Hablemos de patrocinio o dudas.</h2>
+                        <p data-es="Si representas a una empresa, quieres colaborar o simplemente tienes una pregunta, escríbenos directamente." data-en="If you represent a company, want to collaborate or simply have a question, reach out directly.">Si representas a una empresa, quieres colaborar o simplemente tienes una pregunta, escríbenos directamente.</p>
                         <div class="contact-links">
                             <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="c-link">
                                 <span>Instagram</span>
@@ -1040,17 +1011,17 @@
                                 <input type="email" id="f-email" name="email" required autocomplete="email">
                             </div>
                             <div class="field">
-                                <label for="f-type" data-es="Tipo de colaboración" data-en="Collaboration type">Tipo de colaboración</label>
+                                <label for="f-type" data-es="Tipo de contacto" data-en="Contact type">Tipo de contacto</label>
                                 <select id="f-type" name="type">
+                                    <option value="no-collab-question" data-es="No colaboración · Solo pregunta" data-en="No collaboration · Question only">No colaboración · Solo pregunta</option>
                                     <option value="sponsor-bronze" data-es="Sponsor Bronce (100–300€)" data-en="Bronze Sponsor (100–300€)">Sponsor Bronce (100–300€)</option>
-                                    <option value="sponsor-gold" data-es="Sponsor Oro (500–1.000€)" data-en="Gold Sponsor (500–1,000€)">Sponsor Oro (500–1.000€)</option>
+                                    <option value="sponsor-gold" data-es="Sponsor Oro (500–1.000€)" data-en="Gold Sponsor (500–1,000€)">Sponsor Oro (500–1,000€)</option>
                                     <option value="sponsor-platinum" data-es="Sponsor Platino (1.000€+)" data-en="Platinum Sponsor (1,000€+)">Sponsor Platino (1.000€+)</option>
                                     <option value="material" data-es="Donación de material" data-en="Material donation">Donación de material</option>
-                                    <option value="other" data-es="Otra colaboración" data-en="Other">Otra colaboración</option>
                                 </select>
                             </div>
                             <div class="field">
-                                <label for="f-msg" data-es="Mensaje" data-en="Message">Mensaje</label>
+                                <label for="f-msg" data-es="Mensaje o pregunta" data-en="Message or question">Mensaje o pregunta</label>
                                 <textarea id="f-msg" name="message" rows="4" required></textarea>
                             </div>
                             <button type="submit" class="btn-glass-primary btn-full">
@@ -1088,75 +1059,84 @@
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            /* Pizarra con chinchetas unidas por línea roja */
-            const board = document.getElementById('cork-board');
-            const pins = Array.from(document.querySelectorAll('#pin-nodes-grid .pin-card-btn'));
-            const threadLine = document.getElementById('red-thread-line');
-            const detailImg = document.getElementById('detail-img');
-            const detailMeta = document.getElementById('detail-meta');
-            const detailTitle = document.getElementById('detail-title');
-            const detailDesc = document.getElementById('detail-desc');
+            /* Cuerda roja uniendo las chinchetas Instax en la pizarra blanca */
+            const board = document.getElementById('white-board');
+            const ropeLine = document.getElementById('string-rope-line');
+            const pins = Array.from(document.querySelectorAll('#instax-grid .instax-pin-btn'));
+            const cardBadge = document.getElementById('card-stop-badge');
+            const cardTitle = document.getElementById('card-stop-title');
+            const cardDesc = document.getElementById('card-stop-desc');
+            const cardPhotos = document.getElementById('card-stop-photos');
 
-            function updateRedThread() {
-                if (!board || !threadLine || pins.length === 0) return;
-                const boardRect = board.getBoundingClientRect();
-                const points = pins.map(pin => {
-                    const pinHead = pin.querySelector('.pushpin');
-                    const rect = (pinHead || pin).getBoundingClientRect();
-                    const x = rect.left - boardRect.left + rect.width / 2;
-                    const y = rect.top - boardRect.top + rect.height / 2;
-                    return `${x.toFixed(1)},${y.toFixed(1)}`;
+            function drawRope() {
+                if (!board || !ropeLine || pins.length === 0) return;
+                const bRect = board.getBoundingClientRect();
+                const pts = pins.map(btn => {
+                    const pin = btn.querySelector('.red-pushpin');
+                    const r = (pin || btn).getBoundingClientRect();
+                    return `${(r.left - bRect.left + r.width / 2).toFixed(1)},${(r.top - bRect.top + r.height / 2).toFixed(1)}`;
                 });
-                threadLine.setAttribute('points', points.join(' '));
+                ropeLine.setAttribute('points', pts.join(' '));
             }
 
-            pins.forEach(pin => {
-                pin.addEventListener('click', () => {
+            pins.forEach(btn => {
+                btn.addEventListener('click', () => {
                     pins.forEach(p => p.classList.remove('active'));
-                    pin.classList.add('active');
-                    detailImg.src = pin.dataset.img;
-                    detailImg.alt = pin.dataset.title;
-                    detailMeta.textContent = pin.dataset.meta;
-                    detailTitle.textContent = pin.dataset.title;
-                    detailDesc.textContent = pin.dataset.desc;
+                    btn.classList.add('active');
+                    cardBadge.textContent = btn.dataset.badge;
+                    cardTitle.textContent = btn.dataset.title;
+                    cardDesc.textContent = btn.dataset.desc;
+
+                    const photos = JSON.parse(btn.dataset.photos || '[]');
+                    if (photos.length && cardPhotos) {
+                        cardPhotos.innerHTML = photos.map((src, i) =>
+                            `<img src="${src}" alt="${btn.dataset.title} foto ${i + 1}" loading="lazy">`
+                        ).join('');
+                    }
                 });
             });
 
-            window.addEventListener('resize', updateRedThread);
-            setTimeout(updateRedThread, 250);
+            window.addEventListener('resize', drawRope);
+            setTimeout(drawRope, 250);
 
-            /* Buzón sutil color arena */
-            const boxForm = document.getElementById('sand-mailbox-form');
-            const boxInput = document.getElementById('sand-mailbox-input');
-            const boxConfirm = document.getElementById('sand-mailbox-confirm');
-            const boxNotes = document.getElementById('sand-mailbox-notes');
-            const NOTES_KEY = 'avispas_sand_mailbox_v1';
+            /* Buzón color arena con motion graphics */
+            const boxEl = document.getElementById('sand-motion-box');
+            const formEl = document.getElementById('mailbox-mg-form');
+            const inputEl = document.getElementById('mailbox-mg-input');
+            const statusEl = document.getElementById('mailbox-mg-status');
+            const tagsEl = document.getElementById('mailbox-mg-tags');
+            const KEY = 'avispas_mg_mailbox_v1';
 
-            let notes = JSON.parse(localStorage.getItem(NOTES_KEY) || 'null') || [
-                'Compresor portátil 12V',
-                'Balones de fútbol',
-                'Linternas frontales'
+            let items = JSON.parse(localStorage.getItem(KEY) || 'null') || [
+                'Compresor 12V',
+                'Balones y cuadernos',
+                'Cinta americana'
             ];
 
-            function renderNotes() {
-                boxNotes.innerHTML = notes.slice(-6).map(n => {
-                    const safe = n.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-                    return `<span class="mailbox-note-chip">${safe}</span>`;
+            function renderTags() {
+                tagsEl.innerHTML = items.slice(-6).map(txt => {
+                    const safe = txt.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                    return `<span class="mg-note-pill">${safe}</span>`;
                 }).join('');
             }
 
-            boxForm.addEventListener('submit', e => {
+            formEl.addEventListener('submit', e => {
                 e.preventDefault();
-                const val = boxInput.value.trim();
+                const val = inputEl.value.trim();
                 if (!val) return;
-                notes.push(val);
-                localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
-                boxInput.value = '';
-                boxConfirm.textContent = 'Anotado en el buzón del equipo.';
-                renderNotes();
+                items.push(val);
+                localStorage.setItem(KEY, JSON.stringify(items));
+                inputEl.value = '';
+                statusEl.textContent = '¡Enviado al buzón!';
+
+                boxEl.classList.remove('pulse-sent');
+                void boxEl.offsetWidth;
+                boxEl.classList.add('pulse-sent');
+
+                renderTags();
             });
 
-            renderNotes();
+            renderTags();
         });
     </script>
 </body>
