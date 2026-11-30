@@ -534,3 +534,56 @@ img { display: block; max-width: 100%; height: auto; }
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== LOGO AVISPAS RACING (logo horizontal, versión oscura) ===== */
+.brand-lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-lockup .brand-emblem { width: 34px; height: 34px; flex: none; }
+.nav-brand .brand-word { font-family: 'Archivo Black', var(--font-sans); font-weight: 400; color: var(--text); letter-spacing: 0.02em; word-spacing: 0; }
+.nav-brand .brand-word span { color: #F5B800; margin-left: 6px; }
+.brand-lockup-lg .brand-emblem { width: 56px; height: 56px; }
+.brand-lockup-lg .brand-word { font-size: 1.25rem; }
+
+.hero-logo { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); margin-bottom: clamp(18px, 3vw, 28px); }
+.hero-logo-emblem { width: clamp(76px, 11vw, 128px); height: clamp(76px, 11vw, 128px); flex: none; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+.hero-logo-type { display: flex; flex-direction: column; gap: 6px; }
+.hl-avispas { font-family: 'Archivo Black', var(--font-sans); font-size: clamp(2.4rem, 7vw, 5rem); line-height: .9; letter-spacing: .02em; color: #F5B800; }
+.hl-racing-row { display: flex; align-items: center; gap: 14px; }
+.hl-racing { font-family: var(--font-sans); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.9rem); line-height: 1; letter-spacing: .5em; color: #F4EBDA; }
+.hl-stripes { width: clamp(56px, 8vw, 110px); height: clamp(12px, 1.6vw, 20px); background: repeating-linear-gradient(90deg, #F4EBDA 0 10px, #141414 10px 20px); border: 2px solid #F4EBDA; box-sizing: border-box; }
+.hero-kicker { display: inline-block; font-family: var(--font-mono); font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sand, #D8C39E); margin-bottom: 14px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero-cta-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); color: var(--text); font-weight: 700; text-decoration: none; transition: background .2s, border-color .2s; }
+.hero-cta-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
+.hero-cta-ghost:focus-visible, .brand-lockup:focus-visible { outline: 2px solid var(--sand, #D8C39E); outline-offset: 3px; }
+
+/* ===== SOLIDARIDAD ===== */
+.section-lead { max-width: 62ch; margin-top: 16px; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.6; color: var(--text-muted); }
+.impact-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 clamp(32px, 5vw, 48px); }
+.impact-stat { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: 20px; background: rgba(216, 195, 158, .08); border: 1px solid rgba(216, 195, 158, .3); }
+.impact-stat strong { font-family: 'Archivo Black', var(--font-sans); font-weight: 400; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; color: var(--sand, #D8C39E); }
+.impact-stat span { color: var(--text); font-size: .95rem; line-height: 1.45; }
+
+/* ===== ALCANCE PATROCINADORES ===== */
+.reach-banner { display: flex; align-items: center; gap: 22px; padding: 22px 26px; margin: 0 0 32px; border-radius: 22px; }
+.reach-item { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.reach-item strong { font-size: 1.15rem; color: var(--sand, #D8C39E); }
+.reach-item span { color: var(--text-muted); font-size: .95rem; line-height: 1.45; }
+.reach-plus { font-family: 'Archivo Black', var(--font-sans); font-size: 2rem; color: var(--text-dim); }
+
+/* ===== GALERÍA ===== */
+.gallery-credit { margin-top: 16px; font-size: .8rem; color: var(--text-muted); }
+
+@media (max-width: 720px) {
+    .impact-strip { grid-template-columns: 1fr; }
+    .reach-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .reach-plus { display: none; }
+    .brand-lockup .brand-emblem { width: 30px; height: 30px; }
+}
+@media (max-width: 520px) {
+    .nav-brand .brand-word { font-size: .86rem; }
+    .nav-brand .brand-word span { margin-left: 4px; }
+    .brand-lockup { gap: 7px; }
+}
+@media (max-width: 400px) {
+    .nav-brand .brand-word { display: none; }
+}

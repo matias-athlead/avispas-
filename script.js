@@ -155,7 +155,7 @@ if (menuBtn && mobileNav) {
 
 // ===== COUNTDOWN TO FEB 2027 =====
 function updateCountdown() {
-    const target = new Date('2027-02-01T08:00:00').getTime();
+    const target = new Date('2027-02-06T08:00:00').getTime();
     const diff = Math.max(0, target - Date.now());
 
     const d = Math.floor(diff / 86400000);
