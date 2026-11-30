@@ -239,44 +239,64 @@ if (langBtn) {
     });
 }
 
-// ===== CONTACT FORM =====
+// ===== CONTACT FORM → Google Apps Script (Sheets + email) =====
 const form = document.getElementById('contact-form');
-const formOk = document.getElementById('form-ok');
 
 if (form) {
+    const endpoint = (form.dataset.endpoint || '').trim();
+    const okBox = document.getElementById('form-ok');
+    const errBox = document.getElementById('form-error');
+    const invalidBox = document.getElementById('form-invalid');
+    const errMail = document.getElementById('form-error-mail');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnLabel = btn.querySelector('span');
+    const isEn = () => document.documentElement.getAttribute('lang') === 'en';
+    const show = (el) => [okBox, errBox, invalidBox].forEach(b => { if (b) b.hidden = b !== el; });
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const data = new FormData(form);
-        const btn = form.querySelector('button[type="submit"]');
-        const prev = btn.innerHTML;
-        btn.disabled = true;
-
-        try {
-            const res = await fetch(form.action, {
-                method: 'POST',
-                body: data,
-                headers: { 'Accept': 'application/json' }
-            });
-            if (res.ok) {
-                form.reset();
-                if (formOk) formOk.classList.add('visible');
-                setTimeout(() => formOk && formOk.classList.remove('visible'), 5000);
-            } else {
-                fallbackMail(data);
-            }
-        } catch {
-            fallbackMail(data);
+        if (!form.checkValidity()) {
+            show(invalidBox);
+            form.reportValidity();
+            return;
         }
 
-        btn.innerHTML = prev;
+        const data = new FormData(form);
+        data.append('lang', isEn() ? 'en' : 'es');
+        data.append('page', location.href);
+
+        const prevLabel = btnLabel.textContent;
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+        btnLabel.textContent = isEn() ? 'Sending…' : 'Enviando…';
+        show(null);
+
+        let ok = false;
+        if (endpoint) {
+            try {
+                // Petición "simple" (sin cabeceras propias) para que Apps Script no exija preflight CORS.
+                const res = await fetch(endpoint, { method: 'POST', body: new URLSearchParams(data) });
+                const json = await res.json().catch(() => ({}));
+                ok = res.ok && json.ok === true;
+            } catch { ok = false; }
+        }
+
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btnLabel.textContent = prevLabel;
+
+        if (ok) {
+            form.reset();
+            show(okBox);
+            okBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+            if (errMail) errMail.href = mailtoFrom(data);
+            show(errBox);
+        }
     });
 }
 
-function fallbackMail(data) {
-    const name = encodeURIComponent(data.get('name') || '');
-    const email = encodeURIComponent(data.get('email') || '');
-    const type = encodeURIComponent(data.get('type') || '');
-    const msg = encodeURIComponent(data.get('message') || '');
-    window.location.href = `mailto:broggimanuel@gmail.com?subject=Avispas%20Racing%20-%20${type}&body=Nombre:%20${name}%0AEmail:%20${email}%0A%0A${msg}`;
+function mailtoFrom(data) {
+    const enc = (k) => encodeURIComponent(data.get(k) || '');
+    return `mailto:broggimanuel@gmail.com?subject=Avispas%20Racing%20-%20${enc('type')}&body=Nombre:%20${enc('name')}%0AEmail:%20${enc('email')}%0A%0A${enc('message')}`;
 }

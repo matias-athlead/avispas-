@@ -489,8 +489,6 @@ img { display: block; max-width: 100%; height: auto; }
 .field input, .field select, .field textarea { width: 100%; padding: 13px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; color: var(--text); font-family: var(--font-sans); font-size: 0.95rem; outline: none; transition: border-color 0.25s; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--yellow); }
 .field select option { background: #141418; color: var(--text); }
-.form-ok { display: none; font-size: 0.88rem; font-weight: 600; color: #34D399; }
-.form-ok.visible { display: block; }
 
 /* ===== FOOTER ===== */
 .footer { padding: 44px 0 96px; }
@@ -614,3 +612,18 @@ img { display: block; max-width: 100%; height: auto; }
     .cause-actions { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .cause-action { transition: none; } .cause-action:hover { transform: none; } }
+
+/* ===== FORMULARIO: estados ===== */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status:empty { display: none; }
+.form-ok, .form-error, .form-invalid { border-radius: 16px; padding: 16px 18px; font-size: .93rem; line-height: 1.5; }
+.form-ok { display: flex; gap: 12px; align-items: flex-start; background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .45); color: #A7F3D0; animation: formIn .35s ease-out; }
+.form-ok svg { flex: none; color: #34D399; margin-top: 1px; }
+.form-ok strong, .form-error strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+.form-ok[hidden], .form-error[hidden], .form-invalid[hidden] { display: none !important; }
+.form-error { background: rgba(248, 113, 113, .1); border: 1px solid rgba(248, 113, 113, .45); color: #FECACA; }
+.form-error a { color: var(--sand, #D8C39E); font-weight: 700; margin-left: 4px; text-decoration: underline; }
+.form-invalid { background: rgba(251, 191, 36, .1); border: 1px solid rgba(251, 191, 36, .4); color: #FDE68A; }
+.contact-form button[aria-busy="true"] { opacity: .7; cursor: progress; }
+@keyframes formIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .form-ok { animation: none; } }

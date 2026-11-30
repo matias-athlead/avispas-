@@ -31,18 +31,17 @@ Página web oficial del equipo Avispas Racing para el UniRaid 2027. Un rally sol
 
 1. Clona el repo
 2. Conecta con Vercel desde el dashboard
-3. Configura tu Formspree ID en `index.html` (busca `YOUR_FORM_ID`)
+3. Configura la URL del Apps Script en `data-endpoint` del formulario (ver abajo)
 4. ¡Deploy!
 
 ## 📧 Formulario de Contacto
 
-El formulario usa [Formspree](https://formspree.io). Para activarlo:
-1. Crea una cuenta en formspree.io
-2. Crea un nuevo formulario
-3. Copia el Form ID
-4. Reemplaza `YOUR_FORM_ID` en el action del formulario en `index.html`
+El formulario envía a un **Google Apps Script** (`google-apps-script/contact-form.gs`) que:
+- guarda cada mensaje como fila en la hoja **Contactos** de Google Sheets,
+- avisa por email al dueño de la hoja (responder al email contesta al remitente).
 
-Si Formspree no está configurado, el formulario hace fallback automático a `mailto:`.
+Para activarlo, pega la URL `/exec` del Apps Script en `data-endpoint` del `<form id="contact-form">` en `index.html`.
+Si falla, la web muestra un aviso con un enlace `mailto:` de respaldo.
 
 ## 📂 Estructura
 

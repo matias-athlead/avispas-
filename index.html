@@ -1140,7 +1140,12 @@
                     </div>
 
                     <div class="contact-right glass-surface reveal">
-                        <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <form class="contact-form" id="contact-form" method="POST" novalidate
+                            data-endpoint="">
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="f-website">Website</label>
+                                <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+                            </div>
                             <div class="field">
                                 <label for="f-name" data-es="Nombre / Empresa" data-en="Name / Company">Nombre / Empresa</label>
                                 <input type="text" id="f-name" name="name" required autocomplete="organization">
@@ -1167,7 +1172,21 @@
                                 <span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                             </button>
-                            <div class="form-ok" id="form-ok" data-es="Mensaje enviado. Te responderemos pronto." data-en="Message sent. We'll get back to you soon.">Mensaje enviado. Te responderemos pronto.</div>
+                            <div class="form-status" id="form-status" role="status" aria-live="polite">
+                                <div class="form-ok" id="form-ok" hidden>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+                                    <div>
+                                        <strong data-es="¡Mensaje enviado correctamente!" data-en="Message sent successfully!">¡Mensaje enviado correctamente!</strong>
+                                        <span data-es="Gracias por escribirnos. Te responderemos lo antes posible." data-en="Thanks for reaching out. We'll get back to you as soon as possible.">Gracias por escribirnos. Te responderemos lo antes posible.</span>
+                                    </div>
+                                </div>
+                                <div class="form-error" id="form-error" hidden>
+                                    <strong data-es="No se pudo enviar el mensaje." data-en="The message couldn't be sent.">No se pudo enviar el mensaje.</strong>
+                                    <span data-es="Inténtalo de nuevo o escríbenos por email:" data-en="Please try again or email us:">Inténtalo de nuevo o escríbenos por email:</span>
+                                    <a href="#" id="form-error-mail" data-es="Abrir email" data-en="Open email">Abrir email</a>
+                                </div>
+                                <div class="form-invalid" id="form-invalid" hidden data-es="Revisa los campos: nombre, un email válido y el mensaje son obligatorios." data-en="Please check the fields: name, a valid email and a message are required.">Revisa los campos: nombre, un email válido y el mensaje son obligatorios.</div>
+                            </div>
                         </form>
                     </div>
                 </div>
