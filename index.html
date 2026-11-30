@@ -31,8 +31,234 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
+    <!-- Leaflet CSS para Mapa Interactivo Real -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23080809'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='54' fill='%23FFD600'>A</text></svg>">
+
+    <!-- Estilos integrados para los nuevos elementos (Header Icons + Mapa Interactivo Cinemático) -->
+    <style>
+        /* Iconos de redes en Header */
+        .nav-socials {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-right: 6px;
+            margin-right: 4px;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .nav-social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            color: rgba(245, 245, 242, 0.78);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-social-icon:hover {
+            color: #080809;
+            background: #FFD600;
+            border-color: #FFD600;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 640px) {
+            .nav-socials {
+                display: none;
+            }
+        }
+
+        /* Mapa Real Interactivo + Visor Cinemático */
+        .route-cinematic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 28px;
+            align-items: start;
+        }
+        @media (max-width: 960px) {
+            .route-cinematic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .route-telemetry-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #A1A19C;
+        }
+        .telemetry-stats {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .telemetry-stats strong {
+            color: #FFD600;
+            font-weight: 600;
+        }
+        .autoplay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 214, 0, 0.12);
+            color: #FFD600;
+            border: 1px solid rgba(255, 214, 0, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .autoplay-btn:hover, .autoplay-btn.playing {
+            background: #FFD600;
+            color: #080809;
+        }
+        .route-viewer-cinematic {
+            overflow: hidden;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cinema-photo-stage {
+            position: relative;
+            height: 290px;
+            overflow: hidden;
+            background: #0d0d0f;
+        }
+        .cinema-photo-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 6s ease-out, opacity 0.45s ease;
+            transform: scale(1.04);
+        }
+        .cinema-photo-stage.ken-burns img {
+            transform: scale(1.12);
+        }
+        .cinema-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.25) 55%, rgba(8, 8, 9, 0.35) 100%);
+            pointer-events: none;
+        }
+        .cinema-hud-top {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+        .cinema-gps {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            background: rgba(8, 8, 9, 0.72);
+            backdrop-filter: blur(10px);
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #F5F5F2;
+        }
+        .cinema-hud-bottom {
+            position: absolute;
+            bottom: 14px;
+            left: 16px;
+            right: 16px;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+        }
+        .cinema-loc-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #F5F5F2;
+            display: block;
+        }
+        .cinema-terrain-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: #FFD600;
+            text-transform: uppercase;
+        }
+        .real-map-container {
+            position: relative;
+            height: 270px;
+            width: 100%;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #real-route-map {
+            width: 100%;
+            height: 100%;
+            background: #0b0b0d;
+        }
+        /* Marcadores personalizados en el mapa */
+        .radar-marker {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            border: 2px solid #080809;
+            transition: all 0.3s ease;
+        }
+        .radar-marker.active {
+            width: 22px;
+            height: 22px;
+            background: #FFD600;
+            box-shadow: 0 0 0 6px rgba(255, 214, 0, 0.28), 0 0 18px #FFD600;
+        }
+        .leaflet-control-attribution {
+            background: rgba(8, 8, 9, 0.7) !important;
+            color: #666 !important;
+            font-size: 9px !important;
+        }
+        .leaflet-control-attribution a {
+            color: #888 !important;
+        }
+        /* Redes en tarjetas de pilotos y footer */
+        .member-socials {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .member-social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #F5F5F2;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .member-social-pill:hover {
+            border-color: #FFD600;
+            color: #FFD600;
+        }
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+    </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
     <script type="application/ld+json">
@@ -72,7 +298,7 @@
         </div>
     </div>
 
-    <!-- Floating Apple iOS 27 Liquid Glass Pill Header (auto-hides on scroll down) -->
+    <!-- Floating Apple iOS 27 Liquid Glass Pill Header (con iconos de redes integrados) -->
     <header class="nav-shell" id="nav-shell">
         <nav class="nav-pill" aria-label="Navegación principal">
             <a href="#hero" class="nav-brand">AVISPAS<span>RACING</span></a>
@@ -87,6 +313,19 @@
             </div>
 
             <div class="nav-actions">
+                <!-- Iconos de redes sociales en Header -->
+                <div class="nav-socials" aria-label="Redes sociales">
+                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="nav-social-icon" aria-label="Instagram @avispasracing" title="Instagram">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                    </a>
+                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="nav-social-icon" aria-label="GoFundMe Oficial" title="GoFundMe">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
+                    </a>
+                    <a href="mailto:avispasracing@gmail.com" class="nav-social-icon" aria-label="Enviar Email" title="Email">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                    </a>
+                </div>
+
                 <button class="lang-btn" id="lang-btn" aria-label="Cambiar idioma">EN</button>
                 <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false">
                     <span></span><span></span>
@@ -105,7 +344,16 @@
             <a href="#sponsors" class="mobile-link" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
             <a href="#gallery" class="mobile-link" data-es="Galería" data-en="Gallery">Galería</a>
             <a href="#contact" class="mobile-link" data-es="Contacto" data-en="Contact">Contacto</a>
-            <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="mobile-social">@avispasracing · Instagram</a>
+            <div style="display:flex; gap:12px; margin-top:8px;">
+                <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="mobile-social" style="display:inline-flex;align-items:center;gap:6px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                    Instagram
+                </a>
+                <a href="mailto:avispasracing@gmail.com" class="mobile-social" style="display:inline-flex;align-items:center;gap:6px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                    Email
+                </a>
+            </div>
             <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="mobile-cta" data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</a>
         </div>
     </div>
@@ -118,7 +366,7 @@
     </a>
 
     <main>
-        <!-- ===== HERO ===== -->
+        <!-- ===== HERO (SIN BOTONES NI ENLACES SOCIALES) ===== -->
         <section id="hero" class="hero">
             <div class="hero-media" aria-hidden="true">
                 <img src="assets/images/gofundme-1.png" alt="" class="hero-bg-img" fetchpriority="high" data-parallax="0.16">
@@ -138,27 +386,6 @@
                 <p class="hero-desc reveal" data-es="Dos pilotos, un Peugeot 205 de más de 20 años y 3.000 km por el desierto del Sahara repartiendo +40 kg de material escolar y ropa." data-en="Two drivers, a 20+ year old Peugeot 205, and 3,000 km across the Sahara desert delivering +40 kg of school supplies and clothing.">
                     Dos pilotos, un Peugeot 205 de más de 20 años y 3.000 km por el desierto del Sahara repartiendo +40 kg de material escolar y ropa.
                 </p>
-
-                <div class="hero-actions reveal">
-                    <a href="#sponsors" class="btn-glass-primary" data-es="Patrocinar equipo" data-en="Sponsor team">Patrocinar equipo</a>
-                    <a href="#route" class="btn-glass-secondary" data-es="Ver la ruta" data-en="Explore route">Ver la ruta</a>
-                </div>
-
-                <!-- Clear Social Links -->
-                <div class="hero-socials reveal">
-                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="social-pill glass-surface">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-                        <span>Instagram · @avispasracing</span>
-                    </a>
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="social-pill glass-surface">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
-                        <span>GoFundMe · Campaña oficial</span>
-                    </a>
-                    <a href="mailto:avispasracing@gmail.com" class="social-pill glass-surface">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                        <span>avispasracing@gmail.com</span>
-                    </a>
-                </div>
             </div>
         </section>
 
@@ -224,85 +451,152 @@
             </div>
         </section>
 
-        <!-- ===== INTERACTIVE SCROLL ROUTE ===== -->
+        <!-- ===== INTERACTIVE CINEMATIC ROUTE & REAL MAP ===== -->
         <section id="route" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
-                    <span class="kicker reveal" data-es="Ruta" data-en="Route">Ruta</span>
+                    <span class="kicker reveal" data-es="Ruta Expedición" data-en="Expedition Route">Ruta Expedición</span>
                     <h2 class="section-heading reveal" data-es="3.000 km paso a paso hasta el Sahara." data-en="3,000 km step by step to the Sahara.">3.000 km paso a paso hasta el Sahara.</h2>
                 </div>
 
-                <div class="route-interactive">
+                <!-- Barra de Telemetría y Modo Película -->
+                <div class="route-telemetry-bar glass-surface reveal">
+                    <div class="telemetry-stats">
+                        <span>DISTANCIA: <strong id="tel-dist">0 / 3.000 KM</strong></span>
+                        <span>ALTITUD: <strong id="tel-alt">12 M</strong></span>
+                        <span>TERRENO: <strong id="tel-terrain">ASFALTO · SALIDA</strong></span>
+                    </div>
+                    <button type="button" id="route-autoplay-btn" class="autoplay-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span data-es="Modo Película (Auto-Ruta)" data-en="Cinema Mode (Auto-Route)">Modo Película (Auto-Ruta)</span>
+                    </button>
+                </div>
+
+                <div class="route-cinematic-grid">
+                    <!-- Lista de etapas con fotos y coordenadas específicas -->
                     <div class="route-stages" id="route-stages">
-                        <button type="button" class="stage-card glass-surface active" data-stage="0" data-img="assets/images/car-hero.jpg" data-km="0 KM · DÍA 1" data-loc="Barcelona, España">
+                        <button type="button" class="stage-card glass-surface active"
+                            data-stage="0"
+                            data-img="assets/images/car-hero.jpg"
+                            data-km="0 KM · DÍA 1"
+                            data-dist="0 / 3.000 KM"
+                            data-loc="Barcelona, España"
+                            data-coords="41.3874° N, 2.1686° E"
+                            data-lat="41.3874"
+                            data-lng="2.1686"
+                            data-zoom="7"
+                            data-alt="12 M"
+                            data-terrain="ASFALTO · VERIFICACIONES">
                             <span class="stage-idx">01</span>
                             <div class="stage-text">
                                 <span class="stage-meta">0 KM · BARCELONA</span>
-                                <h3 data-es="Verificaciones y salida" data-en="Checks & departure">Verificaciones y salida</h3>
-                                <p data-es="Cargamos el Peugeot 205 con más de 40 kg de material solidario y ponemos rumbo al sur." data-en="We load the Peugeot 205 with 40+ kg of humanitarian supplies and head south.">Cargamos el Peugeot 205 con más de 40 kg de material solidario y ponemos rumbo al sur.</p>
+                                <h3 data-es="Verificaciones y salida oficial" data-en="Checks & official departure">Verificaciones y salida oficial</h3>
+                                <p data-es="Cargamos el Peugeot 205 #60 en el taller de Barcelona con +40 kg de material escolar y ponemos rumbo al sur." data-en="We load the Peugeot 205 #60 in Barcelona with 40+ kg of school supplies and head south.">Cargamos el Peugeot 205 #60 en el taller de Barcelona con +40 kg de material escolar y ponemos rumbo al sur.</p>
                             </div>
                         </button>
 
-                        <button type="button" class="stage-card glass-surface" data-stage="1" data-img="assets/images/gofundme-1.png" data-km="1.150 KM · DÍA 2" data-loc="Estrecho → Tánger">
+                        <button type="button" class="stage-card glass-surface"
+                            data-stage="1"
+                            data-img="assets/images/gofundme-1.png"
+                            data-km="1.150 KM · DÍA 2"
+                            data-dist="1.150 / 3.000 KM"
+                            data-loc="Estrecho de Gibraltar → Tánger"
+                            data-coords="35.7595° N, 5.8340° W"
+                            data-lat="35.7595"
+                            data-lng="-5.8340"
+                            data-zoom="7"
+                            data-alt="0 M (NIVEL DEL MAR)"
+                            data-terrain="FERRY & PISTA COSTERA">
                             <span class="stage-idx">02</span>
                             <div class="stage-text">
                                 <span class="stage-meta">1.150 KM · ESTRECHO</span>
-                                <h3 data-es="Cruce a África en ferry" data-en="Ferry crossing to Africa">Cruce a África en ferry</h3>
-                                <p data-es="Desembarcamos en Marruecos y dejamos el asfalto para encarar las primeras pistas de tierra." data-en="Disembarking in Morocco and leaving tarmac behind for the first gravel tracks.">Desembarcamos en Marruecos y dejamos el asfalto para encarar las primeras pistas de tierra.</p>
+                                <h3 data-es="Cruce a África y primeras pistas" data-en="Crossing to Africa & first tracks">Cruce a África y primeras pistas</h3>
+                                <p data-es="Cruzamos el Estrecho en ferry hacia Tánger y dejamos la carretera para estrenar las pistas pedregosas." data-en="Crossing the Strait by ferry to Tangier and leaving tarmac behind for rocky tracks.">Cruzamos el Estrecho en ferry hacia Tánger y dejamos la carretera para estrenar las pistas pedregosas.</p>
                             </div>
                         </button>
 
-                        <button type="button" class="stage-card glass-surface" data-stage="2" data-img="assets/images/gofundme-6.jpg" data-km="1.850 KM · DÍA 4" data-loc="Cordillera del Atlas">
+                        <button type="button" class="stage-card glass-surface"
+                            data-stage="2"
+                            data-img="assets/images/gofundme-6.jpg"
+                            data-km="1.850 KM · DÍA 4"
+                            data-dist="1.850 / 3.000 KM"
+                            data-loc="Cordillera del Medio y Alto Atlas"
+                            data-coords="32.5333° N, 4.9000° W"
+                            data-lat="32.5333"
+                            data-lng="-4.9000"
+                            data-zoom="7"
+                            data-alt="2.260 M"
+                            data-terrain="ALTA MONTAÑA · NIEVE Y ROCA">
                             <span class="stage-idx">03</span>
                             <div class="stage-text">
-                                <span class="stage-meta">1.850 KM · ATLAS</span>
-                                <h3 data-es="Puertos de montaña" data-en="Mountain passes">Puertos de montaña</h3>
-                                <p data-es="Subimos pasos a más de 2.000 metros con nieve y piedra suelta, entregando ayuda en aldeas de altura." data-en="Climbing 2,000m+ passes with snow and loose rock, delivering aid to highland villages.">Subimos pasos a más de 2.000 metros con nieve y piedra suelta, entregando ayuda en aldeas de altura.</p>
+                                <span class="stage-meta">1.850 KM · CORDILLERA ATLAS</span>
+                                <h3 data-es="Puertos nevados del Atlas" data-en="Snowy Atlas passes">Puertos nevados del Atlas</h3>
+                                <p data-es="Ascendemos pasos a más de 2.200 metros entre nieve y roca suelta, llevando ropa de abrigo a aldeas aisladas." data-en="Climbing 2,200m+ passes with snow and loose rock, delivering warm clothes to isolated villages.">Ascendemos pasos a más de 2.200 metros entre nieve y roca suelta, llevando ropa de abrigo a aldeas aisladas.</p>
                             </div>
                         </button>
 
-                        <button type="button" class="stage-card glass-surface" data-stage="3" data-img="assets/images/gofundme-3.jpg" data-km="2.500 KM · DÍA 6-8" data-loc="Erg Chebbi · Sahara">
+                        <button type="button" class="stage-card glass-surface"
+                            data-stage="3"
+                            data-img="assets/images/gofundme-4.jpg"
+                            data-km="2.500 KM · DÍA 6-8"
+                            data-dist="2.500 / 3.000 KM"
+                            data-loc="Dunas de Erg Chebbi · Merzouga"
+                            data-coords="31.1494° N, 3.9721° W"
+                            data-lat="31.1494"
+                            data-lng="-3.9721"
+                            data-zoom="8"
+                            data-alt="720 M"
+                            data-terrain="DUNAS · ARENA PROFUNDA">
                             <span class="stage-idx">04</span>
                             <div class="stage-text">
-                                <span class="stage-meta">2.500 KM · SAHARA</span>
-                                <h3 data-es="Dunas y reparto solidario" data-en="Dunes & aid distribution">Dunas y reparto solidario</h3>
-                                <p data-es="Navegación con roadbook y brújula por arena profunda. Repartimos el material en escuelas rurales." data-en="Roadbook and compass navigation through deep sand. Delivering supplies to rural schools.">Navegación con roadbook y brújula por arena profunda. Repartimos el material en escuelas rurales.</p>
+                                <span class="stage-meta">2.500 KM · DESIERTO DEL SAHARA</span>
+                                <h3 data-es="Dunas y entrega en escuelas" data-en="Dunes & school deliveries">Dunas y entrega en escuelas</h3>
+                                <p data-es="Navegación con brújula y roadbook entre dunas. Entregamos mochilas y material escolar mano a mano." data-en="Compass and roadbook navigation across dunes. Handing over backpacks and school supplies in person.">Navegación con brújula y roadbook entre dunas. Entregamos mochilas y material escolar mano a mano.</p>
                             </div>
                         </button>
 
-                        <button type="button" class="stage-card glass-surface" data-stage="4" data-img="assets/images/gofundme-5.jpg" data-km="3.000 KM · DÍA 10" data-loc="Marrakech, Marruecos">
+                        <button type="button" class="stage-card glass-surface"
+                            data-stage="4"
+                            data-img="assets/images/gofundme-5.jpg"
+                            data-km="3.000 KM · DÍA 10"
+                            data-dist="3.000 / 3.000 KM"
+                            data-loc="Marrakech, Marruecos"
+                            data-coords="31.6295° N, 7.9811° W"
+                            data-lat="31.6295"
+                            data-lng="-7.9811"
+                            data-zoom="7"
+                            data-alt="466 M"
+                            data-terrain="META · PODIO FINAL">
                             <span class="stage-idx">05</span>
                             <div class="stage-text">
                                 <span class="stage-meta">3.000 KM · MARRAKECH</span>
-                                <h3 data-es="Meta final" data-en="Finish line">Meta final</h3>
-                                <p data-es="Llegada a Marrakech tras completar las etapas del desierto junto a más de 500 equipos." data-en="Arrival in Marrakech after completing the desert stages alongside 500+ teams.">Llegada a Marrakech tras completar las etapas del desierto junto a más de 500 equipos.</p>
+                                <h3 data-es="Meta final en Marrakech" data-en="Finish line in Marrakech">Meta final en Marrakech</h3>
+                                <p data-es="Cruzar el arco de meta tras 10 días de expedición junto a más de 500 equipos solidarios." data-en="Crossing the finish arch after 10 days of expedition alongside 500+ charity teams.">Cruzar el arco de meta tras 10 días de expedición junto a más de 500 equipos solidarios.</p>
                             </div>
                         </button>
                     </div>
 
+                    <!-- Visor Cinemático + Mapa Satélite/Topográfico Real -->
                     <div class="route-sticky">
-                        <div class="route-viewer glass-surface">
-                            <div class="route-viewer-img-wrap">
+                        <div class="route-viewer-cinematic glass-surface">
+                            <div class="cinema-photo-stage ken-burns" id="cinema-photo-stage">
                                 <img id="route-stage-img" src="assets/images/car-hero.jpg" alt="Etapa activa de la ruta UniRaid 2027">
-                                <div class="route-viewer-overlay">
+                                <div class="cinema-scrim"></div>
+                                <div class="cinema-hud-top">
                                     <span class="pill-glass" id="route-stage-km">0 KM · DÍA 1</span>
-                                    <span class="viewer-loc" id="route-stage-loc">Barcelona, España</span>
+                                    <span class="cinema-gps" id="route-stage-coords">41.3874° N, 2.1686° E</span>
+                                </div>
+                                <div class="cinema-hud-bottom">
+                                    <div>
+                                        <span class="cinema-terrain-tag" id="route-stage-terrain">ASFALTO · VERIFICACIONES</span>
+                                        <span class="cinema-loc-title" id="route-stage-loc">Barcelona, España</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="route-map-panel">
-                                <svg viewBox="0 0 360 110" class="route-svg" aria-label="Progreso de ruta Barcelona a Marrakech">
-                                    <path d="M 24 25 C 90 22, 118 52, 165 56 C 215 60, 252 38, 336 86" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="4 4"/>
-                                    <path id="route-scroll-path" d="M 24 25 C 90 22, 118 52, 165 56 C 215 60, 252 38, 336 86" fill="none" stroke="#FFD600" stroke-width="2.5" stroke-linecap="round"/>
-                                    <circle class="map-dot active" data-dot="0" cx="24" cy="25" r="5"/>
-                                    <circle class="map-dot" data-dot="1" cx="95" cy="36" r="4.5"/>
-                                    <circle class="map-dot" data-dot="2" cx="165" cy="56" r="4.5"/>
-                                    <circle class="map-dot" data-dot="3" cx="255" cy="52" r="4.5"/>
-                                    <circle class="map-dot" data-dot="4" cx="336" cy="86" r="5"/>
-                                    <text x="14" y="14" fill="#F5F5F2" font-family="JetBrains Mono" font-size="9">BCN</text>
-                                    <text x="150" y="76" fill="#A1A19C" font-family="JetBrains Mono" font-size="9">ATLAS</text>
-                                    <text x="292" y="102" fill="#FFD600" font-family="JetBrains Mono" font-size="9">SAHARA</text>
-                                </svg>
+                            <!-- Mapa Real Interactivo (Leaflet) -->
+                            <div class="real-map-container">
+                                <div id="real-route-map" aria-label="Mapa interactivo real Barcelona a Marrakech"></div>
                             </div>
                         </div>
                     </div>
@@ -360,6 +654,7 @@
                         </div>
 
                         <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="ig-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
                             <span data-es="Seguir montaje en @avispasracing" data-en="Follow build on @avispasracing">Seguir montaje en @avispasracing</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
                         </a>
@@ -401,7 +696,7 @@
             </div>
         </section>
 
-        <!-- ===== PILOTS & STORY (WITH PORTRAIT PHOTOS) ===== -->
+        <!-- ===== PILOTS & STORY (WITH PORTRAIT PHOTOS + SOCIALS) ===== -->
         <section id="team" class="section section-elevated">
             <div class="container">
                 <div class="story-header">
@@ -425,6 +720,12 @@
                             <p class="member-bio" data-es="Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas." data-en="Passionate about classic mechanics and 80s/90s cars. Behind the wheel of the Peugeot 205, he leads the garage build and technical driving over rocky tracks and soft dunes.">
                                 Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas.
                             </p>
+                            <div class="member-socials">
+                                <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="member-social-pill">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                                    <span>@avispasracing</span>
+                                </a>
+                            </div>
                         </div>
                     </article>
 
@@ -438,6 +739,16 @@
                             <p class="member-bio" data-es="Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa." data-en="In charge of roadbook navigation, desert compass orientation and sponsor relations. Manages the +40 kg aid collection and documents every stage.">
                                 Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa.
                             </p>
+                            <div class="member-socials">
+                                <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="member-social-pill">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                                    <span>@avispasracing</span>
+                                </a>
+                                <a href="mailto:avispasracing@gmail.com" class="member-social-pill">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                                    <span>Sponsors</span>
+                                </a>
+                            </div>
                         </div>
                     </article>
                 </div>
@@ -599,15 +910,24 @@
                         <p data-es="Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente." data-en="If you represent a company or want to help with supplies or media, reach out directly.">Si representas a una empresa o quieres colaborar con material o difusión, escríbenos directamente.</p>
                         <div class="contact-links">
                             <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="c-link">
-                                <span>Instagram</span>
+                                <span style="display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                                    Instagram
+                                </span>
                                 <span class="c-link-handle">@avispasracing</span>
                             </a>
                             <a href="mailto:avispasracing@gmail.com" class="c-link">
-                                <span>Email</span>
+                                <span style="display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                                    Email
+                                </span>
                                 <span class="c-link-handle">avispasracing@gmail.com</span>
                             </a>
                             <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="c-link">
-                                <span>GoFundMe</span>
+                                <span style="display:inline-flex;align-items:center;gap:8px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
+                                    GoFundMe
+                                </span>
                                 <span class="c-link-handle">gofund.me/cc8a4b1bc</span>
                             </a>
                         </div>
@@ -658,9 +978,18 @@
                     <p data-es="Rally solidario Barcelona → Marruecos · Febrero 2027" data-en="Charity rally Barcelona → Morocco · February 2027">Rally solidario Barcelona → Marruecos · Febrero 2027</p>
                 </div>
                 <div class="footer-links">
-                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">Instagram</a>
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">GoFundMe</a>
-                    <a href="mailto:avispasracing@gmail.com">Email</a>
+                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
+                        <span>GoFundMe</span>
+                    </a>
+                    <a href="mailto:avispasracing@gmail.com">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                        <span>Email</span>
+                    </a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -669,6 +998,165 @@
         </div>
     </footer>
 
+    <!-- Leaflet JS + Lógica Cinemática de la Ruta -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapEl = document.getElementById('real-route-map');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            const stageButtons = Array.from(document.querySelectorAll('#route-stages .stage-card'));
+            const stageImg = document.getElementById('route-stage-img');
+            const photoStage = document.getElementById('cinema-photo-stage');
+            const stageKm = document.getElementById('route-stage-km');
+            const stageLoc = document.getElementById('route-stage-loc');
+            const stageCoords = document.getElementById('route-stage-coords');
+            const stageTerrain = document.getElementById('route-stage-terrain');
+            const telDist = document.getElementById('tel-dist');
+            const telAlt = document.getElementById('tel-alt');
+            const telTerrain = document.getElementById('tel-terrain');
+            const autoplayBtn = document.getElementById('route-autoplay-btn');
+
+            // Coordenadas reales de la expedición (con waypoints intermedios por la costa española)
+            const waypoints = [
+                [41.3874, 2.1686],   // 0: Barcelona
+                [39.4699, -0.3763],  // Valencia (waypoint)
+                [36.7213, -4.4214],  // Málaga (waypoint)
+                [35.7595, -5.8340],  // 1: Estrecho / Tánger
+                [32.5333, -4.9000],  // 2: Cordillera del Atlas
+                [31.1494, -3.9721],  // 3: Erg Chebbi / Merzouga (Sahara)
+                [31.6295, -7.9811]   // 4: Marrakech
+            ];
+
+            const stageIndicesInWaypoints = [0, 3, 4, 5, 6];
+
+            // Inicializar Mapa Oscuro (CartoDB Dark Matter)
+            const map = L.map('real-route-map', {
+                center: [36.5, -3.5],
+                zoom: 5,
+                scrollWheelZoom: false,
+                zoomControl: true
+            });
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 18
+            }).addTo(map);
+
+            // Línea base completa (discontinua)
+            L.polyline(waypoints, {
+                color: 'rgba(255, 255, 255, 0.22)',
+                weight: 2.5,
+                dashArray: '6, 8'
+            }).addTo(map);
+
+            // Línea de progreso activa (amarillo racing)
+            const activePolyline = L.polyline([waypoints[0]], {
+                color: '#FFD600',
+                weight: 3.5
+            }).addTo(map);
+
+            // Marcadores interactivos por etapa
+            const markers = stageButtons.map((btn, idx) => {
+                const lat = parseFloat(btn.dataset.lat);
+                const lng = parseFloat(btn.dataset.lng);
+                const icon = L.divIcon({
+                    className: 'custom-radar-icon',
+                    html: `<div class="radar-marker ${idx === 0 ? 'active' : ''}" data-marker-idx="${idx}"></div>`,
+                    iconSize: [22, 22],
+                    iconAnchor: [11, 11]
+                });
+                const marker = L.marker([lat, lng], { icon }).addTo(map);
+                marker.on('click', () => {
+                    stopAutoplay();
+                    activateStage(idx);
+                });
+                return marker;
+            });
+
+            let currentIdx = 0;
+            let autoplayTimer = null;
+
+            function activateStage(idx) {
+                const btn = stageButtons[idx];
+                if (!btn) return;
+                currentIdx = idx;
+
+                // Estado activo en tarjetas
+                stageButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
+
+                // Actualizar foto con efecto Ken Burns reiniciado
+                photoStage.classList.remove('ken-burns');
+                stageImg.style.opacity = '0.35';
+                setTimeout(() => {
+                    stageImg.src = btn.dataset.img;
+                    stageImg.style.opacity = '1';
+                    void photoStage.offsetWidth;
+                    photoStage.classList.add('ken-burns');
+                }, 160);
+
+                // Actualizar HUD y Telemetría
+                stageKm.textContent = btn.dataset.km;
+                stageLoc.textContent = btn.dataset.loc;
+                stageCoords.textContent = btn.dataset.coords;
+                stageTerrain.textContent = btn.dataset.terrain;
+                telDist.textContent = btn.dataset.dist;
+                telAlt.textContent = btn.dataset.alt;
+                telTerrain.textContent = btn.dataset.terrain;
+
+                // Actualizar ruta recorrida en el mapa
+                const wpSliceEnd = stageIndicesInWaypoints[idx] + 1;
+                activePolyline.setLatLngs(waypoints.slice(0, wpSliceEnd));
+
+                // Actualizar marcadores pulsantes
+                document.querySelectorAll('.radar-marker').forEach((el, i) => {
+                    el.classList.toggle('active', i === idx);
+                });
+
+                // Vuelo cinemático suave en el mapa real
+                const lat = parseFloat(btn.dataset.lat);
+                const lng = parseFloat(btn.dataset.lng);
+                const zoom = parseInt(btn.dataset.zoom || '7', 10);
+                map.flyTo([lat, lng], zoom, { duration: 1.6, easeLinearity: 0.25 });
+            }
+
+            stageButtons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    stopAutoplay();
+                    activateStage(idx);
+                });
+            });
+
+            function stopAutoplay() {
+                if (autoplayTimer) {
+                    clearInterval(autoplayTimer);
+                    autoplayTimer = null;
+                    autoplayBtn.classList.remove('playing');
+                }
+            }
+
+            autoplayBtn.addEventListener('click', () => {
+                if (autoplayTimer) {
+                    stopAutoplay();
+                } else {
+                    autoplayBtn.classList.add('playing');
+                    const next = (currentIdx + 1) % stageButtons.length;
+                    activateStage(next);
+                    autoplayTimer = setInterval(() => {
+                        const n = (currentIdx + 1) % stageButtons.length;
+                        activateStage(n);
+                    }, 4200);
+                }
+            });
+
+            // Vista inicial encuadrando toda la expedición
+            setTimeout(() => {
+                map.invalidateSize();
+                map.fitBounds(L.latLngBounds(waypoints), { padding: [30, 30] });
+            }, 400);
+        });
+    </script>
 </body>
 </html>
