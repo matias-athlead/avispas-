@@ -55,7 +55,7 @@ avispas-/
 ├── assets/
 │   └── images/
 │       ├── car-hero.jpg
-│       └── car-detail.jpg
+│       └── ...
 └── README.md
 ```
 

@@ -278,5 +278,5 @@ function fallbackMail(data) {
     const email = encodeURIComponent(data.get('email') || '');
     const type = encodeURIComponent(data.get('type') || '');
     const msg = encodeURIComponent(data.get('message') || '');
-    window.location.href = `mailto:avispasracing@gmail.com?subject=Avispas%20Racing%20-%20${type}&body=Nombre:%20${name}%0AEmail:%20${email}%0A%0A${msg}`;
+    window.location.href = `mailto:broggimanuel@gmail.com?subject=Avispas%20Racing%20-%20${type}&body=Nombre:%20${name}%0AEmail:%20${email}%0A%0A${msg}`;
 }
