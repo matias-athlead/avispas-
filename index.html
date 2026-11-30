@@ -26,7 +26,7 @@
     <meta name="twitter:description" content="Rally solidario Barcelona → Marruecos en Peugeot 205. Febrero 2027.">
     <meta name="twitter:image" content="https://avispas-racing.vercel.app/assets/images/gofundme-1.png">
 
-    <!-- Manrope (Primary Typeface) + JetBrains Mono -->
+    <!-- Manrope + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,86 +37,162 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23080809'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='800' font-size='54' fill='%23FFD600'>A</text></svg>">
 
-    <!-- Estilos integrados para los nuevos elementos (Header Icons + Mapa Interactivo Cinemático) -->
     <style>
-        /* Iconos de redes en Header */
+        /* ===== 1. HEADER MÁS GRANDE E ICONOS DE REDES ===== */
+        .nav-pill {
+            padding: 12px 22px !important;
+            gap: 20px;
+        }
+        .nav-brand {
+            font-size: 1.15rem !important;
+            letter-spacing: 0.04em;
+        }
+        .nav-links {
+            gap: 22px !important;
+        }
+        .nav-links a {
+            font-size: 0.98rem !important;
+            font-weight: 600 !important;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFD600;
+        }
+        .nav-actions {
+            gap: 10px !important;
+        }
         .nav-socials {
             display: flex;
             align-items: center;
-            gap: 6px;
-            padding-right: 6px;
+            gap: 8px;
+            padding-right: 10px;
             margin-right: 4px;
-            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 1px solid rgba(255, 255, 255, 0.14);
         }
         .nav-social-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            color: rgba(245, 245, 242, 0.78);
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #F5F5F2;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .nav-social-icon:hover {
             color: #080809;
             background: #FFD600;
             border-color: #FFD600;
-            transform: translateY(-2px);
+            transform: translateY(-2px) scale(1.05);
         }
-        @media (max-width: 640px) {
+        .lang-btn {
+            height: 40px !important;
+            padding: 0 16px !important;
+            font-size: 0.88rem !important;
+            font-weight: 700 !important;
+        }
+        .menu-btn {
+            width: 42px !important;
+            height: 42px !important;
+        }
+        @media (max-width: 720px) {
             .nav-socials {
                 display: none;
             }
         }
 
-        /* Mapa Real Interactivo + Visor Cinemático */
-        .route-cinematic-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            gap: 28px;
-            align-items: start;
+        /* ===== 2. HERO: TÍTULO MÁS GRANDE Y MÁS ARRIBA ===== */
+        .hero {
+            align-items: flex-start !important;
+            padding-top: clamp(115px, 16vh, 175px) !important;
+            min-height: 92vh;
         }
-        @media (max-width: 960px) {
-            .route-cinematic-grid {
-                grid-template-columns: 1fr;
-            }
+        .hero-inner {
+            max-width: 1120px !important;
         }
-        .route-telemetry-bar {
+        .hero-title {
+            font-size: clamp(3.3rem, 8.8vw, 7rem) !important;
+            line-height: 0.98 !important;
+            letter-spacing: -0.035em !important;
+            margin-top: 16px !important;
+            margin-bottom: 22px !important;
+        }
+        .hero-desc {
+            font-size: clamp(1.08rem, 1.8vw, 1.35rem) !important;
+            max-width: 680px !important;
+        }
+
+        /* ===== 3. RUTA INTERACTIVA CON COCHE Y PARADAS VISUALES ===== */
+        .car-route-shell {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 24px;
+        }
+        /* Pista horizontal con el Peugeot 205 */
+        .road-track-box {
+            padding: 26px 28px 22px;
+            border-radius: 24px;
+            position: relative;
+        }
+        .road-header-bar {
+            display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 12px;
-            padding: 12px 18px;
-            margin-bottom: 20px;
-            border-radius: 16px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            color: #A1A19C;
+            margin-bottom: 28px;
         }
-        .telemetry-stats {
+        .road-telemetry {
             display: flex;
             gap: 18px;
             flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #A1A19C;
         }
-        .telemetry-stats strong {
+        .road-telemetry strong {
             color: #FFD600;
-            font-weight: 600;
+        }
+        .road-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .road-step-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #F5F5F2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .road-step-btn:hover {
+            background: #FFD600;
+            color: #080809;
+            border-color: #FFD600;
         }
         .autoplay-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 214, 0, 0.12);
+            background: rgba(255, 214, 0, 0.14);
             color: #FFD600;
             border: 1px solid rgba(255, 214, 0, 0.35);
-            padding: 6px 14px;
+            padding: 8px 16px;
             border-radius: 999px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.25s ease;
         }
@@ -124,39 +200,169 @@
             background: #FFD600;
             color: #080809;
         }
-        .route-viewer-cinematic {
-            overflow: hidden;
-            border-radius: 24px;
+
+        /* Línea de carretera y coche móvil */
+        .road-track-visual {
+            position: relative;
+            padding: 34px 12px 10px;
+            margin: 0 14px;
+        }
+        .road-rail {
+            position: relative;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+        }
+        .road-rail-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #FFD600, #ff9900);
+            border-radius: 999px;
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 14px rgba(255, 214, 0, 0.55);
+        }
+        /* El Coche que viaja por la barra */
+        .road-car-avatar {
+            position: absolute;
+            top: -34px;
+            left: 0%;
+            transform: translateX(-50%);
+            transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 5;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            pointer-events: none;
         }
-        .cinema-photo-stage {
+        .car-pill-badge {
+            background: #FFD600;
+            color: #080809;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.68rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(255, 214, 0, 0.45);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .road-car-avatar.driving .car-pill-badge {
+            animation: carBounce 0.35s infinite alternate ease-in-out;
+        }
+        @keyframes carBounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-3px); }
+        }
+
+        /* Puntos de parada en la carretera */
+        .road-stops-row {
+            display: flex;
+            justify-content: space-between;
             position: relative;
-            height: 290px;
+            margin-top: -11px;
+            z-index: 3;
+        }
+        .road-stop-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+            color: #A1A19C;
+            transition: color 0.25s ease, transform 0.25s ease;
+            width: 90px;
+        }
+        .road-stop-btn:hover {
+            color: #F5F5F2;
+            transform: translateY(-2px);
+        }
+        .stop-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #141417;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .road-stop-btn.passed .stop-dot {
+            border-color: #FFD600;
+            background: #FFD600;
+        }
+        .road-stop-btn.active .stop-dot {
+            width: 20px;
+            height: 20px;
+            background: #FFD600;
+            border-color: #080809;
+            box-shadow: 0 0 0 4px #FFD600, 0 0 18px rgba(255, 214, 0, 0.7);
+        }
+        .stop-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .road-stop-btn.active .stop-label {
+            color: #FFD600;
+        }
+        .stop-km {
+            font-size: 0.66rem;
+            opacity: 0.65;
+        }
+
+        /* Panel visual dual: Foto grande + Mapa Real */
+        .route-visual-stage {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 900px) {
+            .route-visual-stage {
+                grid-template-columns: 1fr;
+            }
+            .road-stop-btn {
+                width: auto;
+            }
+            .stop-label {
+                font-size: 0.65rem;
+            }
+        }
+        .cinema-photo-card {
+            position: relative;
+            height: 360px;
+            border-radius: 24px;
             overflow: hidden;
             background: #0d0d0f;
         }
-        .cinema-photo-stage img {
+        .cinema-photo-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 6s ease-out, opacity 0.45s ease;
-            transform: scale(1.04);
+            transition: transform 6s ease-out, opacity 0.35s ease;
+            transform: scale(1.03);
         }
-        .cinema-photo-stage.ken-burns img {
-            transform: scale(1.12);
+        .cinema-photo-card.ken-burns img {
+            transform: scale(1.11);
         }
         .cinema-scrim {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.25) 55%, rgba(8, 8, 9, 0.35) 100%);
+            background: linear-gradient(to top, rgba(8, 8, 9, 0.94) 0%, rgba(8, 8, 9, 0.15) 55%, rgba(8, 8, 9, 0.3) 100%);
             pointer-events: none;
         }
-        .cinema-hud-top {
+        .cinema-top-bar {
             position: absolute;
-            top: 14px;
-            left: 14px;
-            right: 14px;
+            top: 16px;
+            left: 16px;
+            right: 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -172,47 +378,40 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: #F5F5F2;
         }
-        .cinema-hud-bottom {
+        .cinema-caption {
             position: absolute;
-            bottom: 14px;
-            left: 16px;
-            right: 16px;
+            bottom: 18px;
+            left: 20px;
+            right: 20px;
             z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 12px;
         }
-        .cinema-loc-title {
-            font-size: 1.15rem;
-            font-weight: 700;
+        .cinema-caption h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
             color: #F5F5F2;
-            display: block;
+            margin: 4px 0;
         }
-        .cinema-terrain-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: #FFD600;
-            text-transform: uppercase;
+        .cinema-caption p {
+            font-size: 0.9rem;
+            color: rgba(245, 245, 242, 0.8);
+            margin: 0;
         }
-        .real-map-container {
+        .real-map-card {
+            height: 360px;
+            border-radius: 24px;
+            overflow: hidden;
             position: relative;
-            height: 270px;
-            width: 100%;
-            z-index: 1;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         #real-route-map {
             width: 100%;
             height: 100%;
             background: #0b0b0d;
         }
-        /* Marcadores personalizados en el mapa */
         .radar-marker {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.5);
             border: 2px solid #080809;
             transition: all 0.3s ease;
         }
@@ -227,9 +426,151 @@
             color: #666 !important;
             font-size: 9px !important;
         }
-        .leaflet-control-attribution a {
-            color: #888 !important;
+
+        /* ===== 4. HOTSPOTS INTERACTIVOS SOBRE EL PEUGEOT 205 ===== */
+        .car-frame {
+            position: relative;
         }
+        .car-hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 214, 0, 0.92);
+            color: #080809;
+            border: 2px solid #080809;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 0 6px rgba(255, 214, 0, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+            z-index: 4;
+        }
+        .car-hotspot:hover, .car-hotspot.active {
+            transform: scale(1.2);
+            background: #ffffff;
+        }
+        .hotspot-readout {
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+        .hotspot-readout strong {
+            color: #FFD600;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        /* ===== 5. MURO INTERACTIVO DE SUGERENCIAS (COSAS PARA EL COCHE / LLEVAR) ===== */
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 28px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sug-form-box {
+            padding: 26px;
+            border-radius: 24px;
+        }
+        .sug-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .sug-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #F5F5F2;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .sug-chip:hover {
+            border-color: #FFD600;
+            color: #FFD600;
+            background: rgba(255, 214, 0, 0.08);
+        }
+        .sug-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 460px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .sug-item {
+            padding: 16px 18px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            animation: fadeInSug 0.35s ease;
+        }
+        @keyframes fadeInSug {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sug-cat-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: #FFD600;
+            background: rgba(255, 214, 0, 0.12);
+            padding: 3px 9px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .sug-item h4 {
+            margin: 0 0 4px;
+            font-size: 1rem;
+            color: #F5F5F2;
+        }
+        .sug-item small {
+            color: #A1A19C;
+            font-size: 0.78rem;
+        }
+        .vote-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #F5F5F2;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .vote-btn:hover, .vote-btn.voted {
+            background: #FFD600;
+            color: #080809;
+            border-color: #FFD600;
+        }
+
         /* Redes en tarjetas de pilotos y footer */
         .member-socials {
             display: flex;
@@ -298,7 +639,7 @@
         </div>
     </div>
 
-    <!-- Floating Apple iOS 27 Liquid Glass Pill Header (con iconos de redes integrados) -->
+    <!-- Floating Header con botones e iconos más grandes -->
     <header class="nav-shell" id="nav-shell">
         <nav class="nav-pill" aria-label="Navegación principal">
             <a href="#hero" class="nav-brand">AVISPAS<span>RACING</span></a>
@@ -307,22 +648,22 @@
                 <a href="#mission" data-es="Misión" data-en="Mission">Misión</a>
                 <a href="#route" data-es="Ruta" data-en="Route">Ruta</a>
                 <a href="#car" data-es="El coche" data-en="The car">El coche</a>
+                <a href="#suggestions" data-es="Ideas" data-en="Ideas">Ideas</a>
                 <a href="#team" data-es="Pilotos" data-en="Drivers">Pilotos</a>
                 <a href="#sponsors" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
                 <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
             </div>
 
             <div class="nav-actions">
-                <!-- Iconos de redes sociales en Header -->
                 <div class="nav-socials" aria-label="Redes sociales">
                     <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="nav-social-icon" aria-label="Instagram @avispasracing" title="Instagram">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
                     </a>
                     <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="nav-social-icon" aria-label="GoFundMe Oficial" title="GoFundMe">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
                     </a>
                     <a href="mailto:avispasracing@gmail.com" class="nav-social-icon" aria-label="Enviar Email" title="Email">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
                     </a>
                 </div>
 
@@ -340,6 +681,7 @@
             <a href="#mission" class="mobile-link" data-es="Misión" data-en="Mission">Misión</a>
             <a href="#route" class="mobile-link" data-es="Ruta" data-en="Route">Ruta</a>
             <a href="#car" class="mobile-link" data-es="El coche" data-en="The car">El coche</a>
+            <a href="#suggestions" class="mobile-link" data-es="Sugerencias" data-en="Suggestions">Sugerencias</a>
             <a href="#team" class="mobile-link" data-es="Pilotos" data-en="Drivers">Pilotos</a>
             <a href="#sponsors" class="mobile-link" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
             <a href="#gallery" class="mobile-link" data-es="Galería" data-en="Gallery">Galería</a>
@@ -366,7 +708,7 @@
     </a>
 
     <main>
-        <!-- ===== HERO (SIN BOTONES NI ENLACES SOCIALES) ===== -->
+        <!-- ===== HERO (TÍTULO EN GRANDE ARRIBA, SIN BOTONES) ===== -->
         <section id="hero" class="hero">
             <div class="hero-media" aria-hidden="true">
                 <img src="assets/images/gofundme-1.png" alt="" class="hero-bg-img" fetchpriority="high" data-parallax="0.16">
@@ -451,160 +793,165 @@
             </div>
         </section>
 
-        <!-- ===== INTERACTIVE CINEMATIC ROUTE & REAL MAP ===== -->
+        <!-- ===== RUTA INTERACTIVA CON COCHE Y PARADAS VISUALES ===== -->
         <section id="route" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
-                    <span class="kicker reveal" data-es="Ruta Expedición" data-en="Expedition Route">Ruta Expedición</span>
-                    <h2 class="section-heading reveal" data-es="3.000 km paso a paso hasta el Sahara." data-en="3,000 km step by step to the Sahara.">3.000 km paso a paso hasta el Sahara.</h2>
+                    <span class="kicker reveal" data-es="Ruta Interactiva" data-en="Interactive Route">Ruta Interactiva</span>
+                    <h2 class="section-heading reveal" data-es="Conduce nuestro Peugeot 205 parada a parada." data-en="Drive our Peugeot 205 stop by stop.">Conduce nuestro Peugeot 205 parada a parada.</h2>
                 </div>
 
-                <!-- Barra de Telemetría y Modo Película -->
-                <div class="route-telemetry-bar glass-surface reveal">
-                    <div class="telemetry-stats">
-                        <span>DISTANCIA: <strong id="tel-dist">0 / 3.000 KM</strong></span>
-                        <span>ALTITUD: <strong id="tel-alt">12 M</strong></span>
-                        <span>TERRENO: <strong id="tel-terrain">ASFALTO · SALIDA</strong></span>
-                    </div>
-                    <button type="button" id="route-autoplay-btn" class="autoplay-btn">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        <span data-es="Modo Película (Auto-Ruta)" data-en="Cinema Mode (Auto-Route)">Modo Película (Auto-Ruta)</span>
-                    </button>
-                </div>
-
-                <div class="route-cinematic-grid">
-                    <!-- Lista de etapas con fotos y coordenadas específicas -->
-                    <div class="route-stages" id="route-stages">
-                        <button type="button" class="stage-card glass-surface active"
-                            data-stage="0"
-                            data-img="assets/images/car-hero.jpg"
-                            data-km="0 KM · DÍA 1"
-                            data-dist="0 / 3.000 KM"
-                            data-loc="Barcelona, España"
-                            data-coords="41.3874° N, 2.1686° E"
-                            data-lat="41.3874"
-                            data-lng="2.1686"
-                            data-zoom="7"
-                            data-alt="12 M"
-                            data-terrain="ASFALTO · VERIFICACIONES">
-                            <span class="stage-idx">01</span>
-                            <div class="stage-text">
-                                <span class="stage-meta">0 KM · BARCELONA</span>
-                                <h3 data-es="Verificaciones y salida oficial" data-en="Checks & official departure">Verificaciones y salida oficial</h3>
-                                <p data-es="Cargamos el Peugeot 205 #60 en el taller de Barcelona con +40 kg de material escolar y ponemos rumbo al sur." data-en="We load the Peugeot 205 #60 in Barcelona with 40+ kg of school supplies and head south.">Cargamos el Peugeot 205 #60 en el taller de Barcelona con +40 kg de material escolar y ponemos rumbo al sur.</p>
+                <div class="car-route-shell reveal">
+                    <!-- Pista Visual con Coche Animado y Paradas -->
+                    <div class="road-track-box glass-surface">
+                        <div class="road-header-bar">
+                            <div class="road-telemetry">
+                                <span>DISTANCIA: <strong id="tel-dist">0 / 3.000 KM</strong></span>
+                                <span>ALTITUD: <strong id="tel-alt">12 M</strong></span>
+                                <span>ETAPA: <strong id="tel-day">DÍA 1</strong></span>
                             </div>
-                        </button>
-
-                        <button type="button" class="stage-card glass-surface"
-                            data-stage="1"
-                            data-img="assets/images/gofundme-1.png"
-                            data-km="1.150 KM · DÍA 2"
-                            data-dist="1.150 / 3.000 KM"
-                            data-loc="Estrecho de Gibraltar → Tánger"
-                            data-coords="35.7595° N, 5.8340° W"
-                            data-lat="35.7595"
-                            data-lng="-5.8340"
-                            data-zoom="7"
-                            data-alt="0 M (NIVEL DEL MAR)"
-                            data-terrain="FERRY & PISTA COSTERA">
-                            <span class="stage-idx">02</span>
-                            <div class="stage-text">
-                                <span class="stage-meta">1.150 KM · ESTRECHO</span>
-                                <h3 data-es="Cruce a África y primeras pistas" data-en="Crossing to Africa & first tracks">Cruce a África y primeras pistas</h3>
-                                <p data-es="Cruzamos el Estrecho en ferry hacia Tánger y dejamos la carretera para estrenar las pistas pedregosas." data-en="Crossing the Strait by ferry to Tangier and leaving tarmac behind for rocky tracks.">Cruzamos el Estrecho en ferry hacia Tánger y dejamos la carretera para estrenar las pistas pedregosas.</p>
+                            <div class="road-controls">
+                                <button type="button" id="prev-stop-btn" class="road-step-btn" aria-label="Parada anterior" title="Parada anterior">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                                </button>
+                                <button type="button" id="next-stop-btn" class="road-step-btn" aria-label="Siguiente parada" title="Siguiente parada">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+                                </button>
+                                <button type="button" id="route-autoplay-btn" class="autoplay-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span data-es="Conducir ruta" data-en="Auto drive">Conducir ruta</span>
+                                </button>
                             </div>
-                        </button>
+                        </div>
 
-                        <button type="button" class="stage-card glass-surface"
-                            data-stage="2"
-                            data-img="assets/images/gofundme-6.jpg"
-                            data-km="1.850 KM · DÍA 4"
-                            data-dist="1.850 / 3.000 KM"
-                            data-loc="Cordillera del Medio y Alto Atlas"
-                            data-coords="32.5333° N, 4.9000° W"
-                            data-lat="32.5333"
-                            data-lng="-4.9000"
-                            data-zoom="7"
-                            data-alt="2.260 M"
-                            data-terrain="ALTA MONTAÑA · NIEVE Y ROCA">
-                            <span class="stage-idx">03</span>
-                            <div class="stage-text">
-                                <span class="stage-meta">1.850 KM · CORDILLERA ATLAS</span>
-                                <h3 data-es="Puertos nevados del Atlas" data-en="Snowy Atlas passes">Puertos nevados del Atlas</h3>
-                                <p data-es="Ascendemos pasos a más de 2.200 metros entre nieve y roca suelta, llevando ropa de abrigo a aldeas aisladas." data-en="Climbing 2,200m+ passes with snow and loose rock, delivering warm clothes to isolated villages.">Ascendemos pasos a más de 2.200 metros entre nieve y roca suelta, llevando ropa de abrigo a aldeas aisladas.</p>
-                            </div>
-                        </button>
-
-                        <button type="button" class="stage-card glass-surface"
-                            data-stage="3"
-                            data-img="assets/images/gofundme-4.jpg"
-                            data-km="2.500 KM · DÍA 6-8"
-                            data-dist="2.500 / 3.000 KM"
-                            data-loc="Dunas de Erg Chebbi · Merzouga"
-                            data-coords="31.1494° N, 3.9721° W"
-                            data-lat="31.1494"
-                            data-lng="-3.9721"
-                            data-zoom="8"
-                            data-alt="720 M"
-                            data-terrain="DUNAS · ARENA PROFUNDA">
-                            <span class="stage-idx">04</span>
-                            <div class="stage-text">
-                                <span class="stage-meta">2.500 KM · DESIERTO DEL SAHARA</span>
-                                <h3 data-es="Dunas y entrega en escuelas" data-en="Dunes & school deliveries">Dunas y entrega en escuelas</h3>
-                                <p data-es="Navegación con brújula y roadbook entre dunas. Entregamos mochilas y material escolar mano a mano." data-en="Compass and roadbook navigation across dunes. Handing over backpacks and school supplies in person.">Navegación con brújula y roadbook entre dunas. Entregamos mochilas y material escolar mano a mano.</p>
-                            </div>
-                        </button>
-
-                        <button type="button" class="stage-card glass-surface"
-                            data-stage="4"
-                            data-img="assets/images/gofundme-5.jpg"
-                            data-km="3.000 KM · DÍA 10"
-                            data-dist="3.000 / 3.000 KM"
-                            data-loc="Marrakech, Marruecos"
-                            data-coords="31.6295° N, 7.9811° W"
-                            data-lat="31.6295"
-                            data-lng="-7.9811"
-                            data-zoom="7"
-                            data-alt="466 M"
-                            data-terrain="META · PODIO FINAL">
-                            <span class="stage-idx">05</span>
-                            <div class="stage-text">
-                                <span class="stage-meta">3.000 KM · MARRAKECH</span>
-                                <h3 data-es="Meta final en Marrakech" data-en="Finish line in Marrakech">Meta final en Marrakech</h3>
-                                <p data-es="Cruzar el arco de meta tras 10 días de expedición junto a más de 500 equipos solidarios." data-en="Crossing the finish arch after 10 days of expedition alongside 500+ charity teams.">Cruzar el arco de meta tras 10 días de expedición junto a más de 500 equipos solidarios.</p>
-                            </div>
-                        </button>
-                    </div>
-
-                    <!-- Visor Cinemático + Mapa Satélite/Topográfico Real -->
-                    <div class="route-sticky">
-                        <div class="route-viewer-cinematic glass-surface">
-                            <div class="cinema-photo-stage ken-burns" id="cinema-photo-stage">
-                                <img id="route-stage-img" src="assets/images/car-hero.jpg" alt="Etapa activa de la ruta UniRaid 2027">
-                                <div class="cinema-scrim"></div>
-                                <div class="cinema-hud-top">
-                                    <span class="pill-glass" id="route-stage-km">0 KM · DÍA 1</span>
-                                    <span class="cinema-gps" id="route-stage-coords">41.3874° N, 2.1686° E</span>
-                                </div>
-                                <div class="cinema-hud-bottom">
-                                    <div>
-                                        <span class="cinema-terrain-tag" id="route-stage-terrain">ASFALTO · VERIFICACIONES</span>
-                                        <span class="cinema-loc-title" id="route-stage-loc">Barcelona, España</span>
-                                    </div>
+                        <div class="road-track-visual">
+                            <!-- Coche que se desliza por la carretera -->
+                            <div class="road-car-avatar" id="road-car-avatar">
+                                <div class="car-pill-badge">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+                                    <span>205 #60</span>
                                 </div>
                             </div>
 
-                            <!-- Mapa Real Interactivo (Leaflet) -->
-                            <div class="real-map-container">
-                                <div id="real-route-map" aria-label="Mapa interactivo real Barcelona a Marrakech"></div>
+                            <!-- Barra de progreso de carretera -->
+                            <div class="road-rail">
+                                <div class="road-rail-fill" id="road-rail-fill"></div>
                             </div>
+
+                            <!-- Paradas clicables -->
+                            <div class="road-stops-row" id="road-stops-row">
+                                <button type="button" class="road-stop-btn active passed"
+                                    data-idx="0"
+                                    data-pos="0%"
+                                    data-img="assets/images/car-hero.jpg"
+                                    data-day="DÍA 1"
+                                    data-dist="0 / 3.000 KM"
+                                    data-alt="12 M"
+                                    data-loc="Barcelona · Salida"
+                                    data-sub="Verificaciones técnicas y carga de +40 kg solidarios en el Peugeot 205."
+                                    data-coords="41.3874° N, 2.1686° E"
+                                    data-lat="41.3874"
+                                    data-lng="2.1686"
+                                    data-zoom="7">
+                                    <span class="stop-dot"></span>
+                                    <span class="stop-label">Barcelona<br><span class="stop-km">0 km</span></span>
+                                </button>
+
+                                <button type="button" class="road-stop-btn"
+                                    data-idx="1"
+                                    data-pos="25%"
+                                    data-img="assets/images/gofundme-1.png"
+                                    data-day="DÍA 2"
+                                    data-dist="1.150 / 3.000 KM"
+                                    data-alt="0 M"
+                                    data-loc="Estrecho → Tánger"
+                                    data-sub="Ferry a África y primeras pistas pedregosas."
+                                    data-coords="35.7595° N, 5.8340° W"
+                                    data-lat="35.7595"
+                                    data-lng="-5.8340"
+                                    data-zoom="7">
+                                    <span class="stop-dot"></span>
+                                    <span class="stop-label">Estrecho<br><span class="stop-km">1.150 km</span></span>
+                                </button>
+
+                                <button type="button" class="road-stop-btn"
+                                    data-idx="2"
+                                    data-pos="50%"
+                                    data-img="assets/images/gofundme-6.jpg"
+                                    data-day="DÍA 4"
+                                    data-dist="1.850 / 3.000 KM"
+                                    data-alt="2.260 M"
+                                    data-loc="Cordillera del Atlas"
+                                    data-sub="Puertos de montaña a +2.200 m entre nieve y roca."
+                                    data-coords="32.5333° N, 4.9000° W"
+                                    data-lat="32.5333"
+                                    data-lng="-4.9000"
+                                    data-zoom="7">
+                                    <span class="stop-dot"></span>
+                                    <span class="stop-label">Atlas<br><span class="stop-km">1.850 km</span></span>
+                                </button>
+
+                                <button type="button" class="road-stop-btn"
+                                    data-idx="3"
+                                    data-pos="75%"
+                                    data-img="assets/images/gofundme-4.jpg"
+                                    data-day="DÍA 6-8"
+                                    data-dist="2.500 / 3.000 KM"
+                                    data-alt="720 M"
+                                    data-loc="Sahara · Erg Chebbi"
+                                    data-sub="Dunas con brújula y entrega directa en escuelas."
+                                    data-coords="31.1494° N, 3.9721° W"
+                                    data-lat="31.1494"
+                                    data-lng="-3.9721"
+                                    data-zoom="8">
+                                    <span class="stop-dot"></span>
+                                    <span class="stop-label">Sahara<br><span class="stop-km">2.500 km</span></span>
+                                </button>
+
+                                <button type="button" class="road-stop-btn"
+                                    data-idx="4"
+                                    data-pos="100%"
+                                    data-img="assets/images/gofundme-5.jpg"
+                                    data-day="DÍA 10"
+                                    data-dist="3.000 / 3.000 KM"
+                                    data-alt="466 M"
+                                    data-loc="Marrakech · Meta"
+                                    data-sub="Llegada triunfal tras cruzar el desierto."
+                                    data-coords="31.6295° N, 7.9811° W"
+                                    data-lat="31.6295"
+                                    data-lng="-7.9811"
+                                    data-zoom="7">
+                                    <span class="stop-dot"></span>
+                                    <span class="stop-label">Marrakech<br><span class="stop-km">3.000 km</span></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visor Visual Dual: Fotografía Específica + Mapa Real -->
+                    <div class="route-visual-stage">
+                        <div class="cinema-photo-card glass-surface ken-burns" id="cinema-photo-card">
+                            <img id="route-stage-img" src="assets/images/car-hero.jpg" alt="Parada actual de la ruta">
+                            <div class="cinema-scrim"></div>
+                            <div class="cinema-top-bar">
+                                <span class="pill-glass" id="route-stage-day">DÍA 1 · 0 KM</span>
+                                <span class="cinema-gps" id="route-stage-coords">41.3874° N, 2.1686° E</span>
+                            </div>
+                            <div class="cinema-caption">
+                                <h3 id="route-stage-loc">Barcelona · Salida</h3>
+                                <p id="route-stage-sub">Verificaciones técnicas y carga de +40 kg solidarios en el Peugeot 205.</p>
+                            </div>
+                        </div>
+
+                        <div class="real-map-card glass-surface">
+                            <div id="real-route-map" aria-label="Mapa real interactivo"></div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== THE CAR & MECHANICAL SPECS ===== -->
+        <!-- ===== EL COCHE (SIN TARJETAS DE MECÁNICO, CON PUNTOS INTERACTIVOS SOBRE LA FOTO) ===== -->
         <section id="car" class="section">
             <div class="container">
                 <div class="car-layout">
@@ -612,14 +959,34 @@
                         <div class="car-frame glass-surface">
                             <img src="assets/images/car-hero.jpg" alt="Peugeot 205 blanco número 60 de Avispas Racing en taller con baca de techo y neumáticos todoterreno" loading="lazy">
                             <div class="car-badge">#60</div>
+
+                            <!-- Puntos interactivos sobre el Peugeot 205 -->
+                            <button type="button" class="car-hotspot active" style="top: 24%; left: 48%;"
+                                data-title="Baca solidaria + Barra LED"
+                                data-desc="Soporte superior para los +40 kg de ayuda humanitaria, planchas de desatasco y focos de largo alcance.">+</button>
+
+                            <button type="button" class="car-hotspot" style="top: 56%; left: 26%;"
+                                data-title="Motor atmosférico + Cubrecarter 5mm"
+                                data-desc="Bloque revisado con doble electroventilador manual y plancha metálica inferior contra rocas.">+</button>
+
+                            <button type="button" class="car-hotspot" style="top: 72%; left: 68%;"
+                                data-title="Suspensión elevada +4 cm y tacos"
+                                data-desc="Amortiguadores reforzados de mayor recorrido y neumáticos todoterreno con 2 ruedas de repuesto.">+</button>
+                        </div>
+
+                        <div class="hotspot-readout glass-surface" id="hotspot-readout">
+                            <div>
+                                <strong id="hs-title">Baca solidaria + Barra LED</strong>
+                                <span id="hs-desc" style="color:#A1A19C;">Soporte superior para los +40 kg de ayuda humanitaria, planchas de desatasco y focos de largo alcance.</span>
+                            </div>
                         </div>
                     </div>
 
                     <div class="car-info reveal">
                         <span class="kicker" data-es="El coche" data-en="The car">El coche</span>
                         <h2 class="section-heading">Peugeot 205 Raid</h2>
-                        <p class="car-lead" data-es="Un clásico de más de 20 años reforzado para sobrevivir al desierto. Ligero, sin electrónica compleja y reparable en plena pista." data-en="A 20+ year old classic reinforced to survive the desert. Lightweight, zero complex electronics and trail-repairable.">
-                            Un clásico de más de 20 años reforzado para sobrevivir al desierto. Ligero, sin electrónica compleja y reparable en plena pista.
+                        <p class="car-lead" data-es="Un clásico de más de 20 años reforzado para sobrevivir al desierto. Toca los puntos (+) en la foto para inspeccionar su preparación." data-en="A 20+ year old classic reinforced to survive the desert. Tap the (+) hotspots on the photo to inspect the build.">
+                            Un clásico de más de 20 años reforzado para sobrevivir al desierto. Toca los puntos (+) en la foto para inspeccionar su preparación.
                         </p>
 
                         <div class="car-progress-list">
@@ -660,44 +1027,66 @@
                         </a>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="mech-grid reveal">
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">MOTOR</span>
-                        <h3 data-es="Bloque atmosférico revisado" data-en="Overhauled NA engine">Bloque atmosférico revisado</h3>
-                        <p data-es="Distribución nueva, bomba de agua reforzada, junta de culata comprobada y encendido sellado contra el polvo." data-en="New timing belt, reinforced water pump, checked head gasket and dust-sealed ignition.">Distribución nueva, bomba de agua reforzada, junta de culata comprobada y encendido sellado contra el polvo.</p>
+        <!-- ===== ESPACIO INTERACTIVO DE SUGERENCIAS (COCHE / EQUIPAJE / IDEAS) ===== -->
+        <section id="suggestions" class="section section-elevated">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="kicker reveal" data-es="Comunidad & Copilotos" data-en="Community & Co-drivers">Comunidad & Copilotos</span>
+                    <h2 class="section-heading reveal" data-es="¿Qué le añadimos al 205 o qué llevamos al desierto?" data-en="What should we add to the 205 or pack for the desert?">¿Qué le añadimos al 205 o qué llevamos al desierto?</h2>
+                </div>
+
+                <div class="suggestions-grid reveal">
+                    <!-- Formulario rápido para proponer -->
+                    <div class="sug-form-box glass-surface">
+                        <h3 style="margin-top:0; margin-bottom:8px;" data-es="Deja tu sugerencia" data-en="Drop your suggestion">Deja tu sugerencia</h3>
+                        <p style="color:#A1A19C; font-size:0.9rem; margin-bottom:16px;" data-es="Desde piezas para el coche hasta gadgets para las dunas o material solidario. ¡Vota tus favoritas!" data-en="From car parts to dune gadgets or charity supplies. Vote for your favorites!">Desde piezas para el coche hasta gadgets para las dunas o material solidario. ¡Vota tus favoritas!</p>
+
+                        <!-- Ideas rápidas clicables -->
+                        <div class="sug-chips" id="sug-quick-chips">
+                            <button type="button" class="sug-chip" data-text="Bocina de aire tipo camión" data-cat="Coche / Mod">+ Bocina de camión</button>
+                            <button type="button" class="sug-chip" data-text="Balones de fútbol desinflados + bomba" data-cat="Solidario">+ Balones de fútbol</button>
+                            <button type="button" class="sug-chip" data-text="Compresor portátil 12V para ruedas" data-cat="Supervivencia">+ Compresor 12V</button>
+                            <button type="button" class="sug-chip" data-text="Cámara GoPro en el capó" data-cat="Coche / Mod">+ GoPro en el capó</button>
+                        </div>
+
+                        <form id="suggestion-form" class="contact-form">
+                            <div class="field">
+                                <label for="sug-cat" data-es="Categoría" data-en="Category">Categoría</label>
+                                <select id="sug-cat">
+                                    <option value="Coche / Mod">Añadir al Peugeot 205</option>
+                                    <option value="Equipaje / Dunas">Equipaje / Supervivencia desierto</option>
+                                    <option value="Solidario">Material solidario para llevar</option>
+                                    <option value="Locura / Reto">Reto o detalle divertido</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="sug-text" data-es="Tu idea o cosa para llevar" data-en="Your idea or item to pack">Tu idea o cosa para llevar</label>
+                                <input type="text" id="sug-text" placeholder="Ej: Un patito de goma en el salpicadero, planchas de arena..." required maxlength="90">
+                            </div>
+                            <div class="field">
+                                <label for="sug-author" data-es="Tu nombre o @instagram (opcional)" data-en="Your name or @instagram (optional)">Tu nombre o @instagram (opcional)</label>
+                                <input type="text" id="sug-author" placeholder="Ej: @carlos_rally" maxlength="35">
+                            </div>
+                            <button type="submit" class="btn-glass-primary btn-full">
+                                <span data-es="Añadir al tablón" data-en="Add to board">Añadir al tablón</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            </button>
+                        </form>
                     </div>
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">REFRIGERACIÓN</span>
-                        <h3 data-es="Doble electroventilador" data-en="Dual cooling fans">Doble electroventilador</h3>
-                        <p data-es="Activación manual desde cabina para cruzar dunas lentas a más de 40 °C sin sobrecalentamiento." data-en="Manual cabin override switch to tackle slow dunes at over 40 °C.">Activación manual desde cabina para cruzar dunas lentas a más de 40 °C sin sobrecalentamiento.</p>
-                    </div>
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">PROTECCIÓN</span>
-                        <h3 data-es="Cubrecarter de 5 mm" data-en="5mm skid plate">Cubrecarter de 5 mm</h3>
-                        <p data-es="Plancha metálica anclada al subchasis para proteger cárter y caja de cambios ante piedras." data-en="Metal plate bolted to the subframe protecting oil sump and gearbox from rocks.">Plancha metálica anclada al subchasis para proteger cárter y caja de cambios ante piedras.</p>
-                    </div>
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">TRACCIÓN</span>
-                        <h3 data-es="Suspensión +4 cm y tacos" data-en="+4cm lift & off-road tires">Suspensión +4 cm y tacos</h3>
-                        <p data-es="Muelles reforzados, amortiguadores de mayor recorrido y neumáticos de tierra con 2 repuestos." data-en="Reinforced springs, long-travel shocks and gravel tires with 2 spares.">Muelles reforzados, amortiguadores de mayor recorrido y neumáticos de tierra con 2 repuestos.</p>
-                    </div>
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">ADMISIÓN</span>
-                        <h3 data-es="Filtro ciclónico anti-arena" data-en="Cyclonic sand air filter">Filtro ciclónico anti-arena</h3>
-                        <p data-es="Pre-filtro elevado para evitar que el polvo fino del Sahara sature la admisión." data-en="Elevated pre-filter to keep fine Saharan dust out of the intake.">Pre-filtro elevado para evitar que el polvo fino del Sahara sature la admisión.</p>
-                    </div>
-                    <div class="mech-card glass-surface">
-                        <span class="mech-tag">EXPEDICIÓN</span>
-                        <h3 data-es="Baca solidaria + barra LED" data-en="Cargo rack + LED bar">Baca solidaria + barra LED</h3>
-                        <p data-es="Estructura en techo para transportar los +40 kg de ayuda, planchas de arena y eslingas." data-en="Roof rack carrying +40 kg of aid supplies, sand ladders and recovery straps.">Estructura en techo para transportar los +40 kg de ayuda, planchas de arena y eslingas.</p>
+
+                    <!-- Tablón en vivo con votos -->
+                    <div class="sug-feed" id="sug-feed" aria-live="polite">
+                        <!-- Se rellena dinámicamente con JS + localStorage -->
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== PILOTS & STORY (WITH PORTRAIT PHOTOS + SOCIALS) ===== -->
-        <section id="team" class="section section-elevated">
+        <!-- ===== PILOTS & STORY ===== -->
+        <section id="team" class="section">
             <div class="container">
                 <div class="story-header">
                     <div>
@@ -756,7 +1145,7 @@
         </section>
 
         <!-- ===== SPONSORS ===== -->
-        <section id="sponsors" class="section">
+        <section id="sponsors" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal" data-es="Patrocinio" data-en="Sponsorship">Patrocinio</span>
@@ -824,7 +1213,7 @@
         </section>
 
         <!-- ===== VISUAL JOURNAL / GOFUNDME GALLERY ===== -->
-        <section id="gallery" class="section section-elevated">
+        <section id="gallery" class="section">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal" data-es="Galería" data-en="Gallery">Galería</span>
@@ -853,7 +1242,7 @@
         </section>
 
         <!-- ===== FAQ ===== -->
-        <section id="faq" class="section">
+        <section id="faq" class="section section-elevated">
             <div class="container">
                 <div class="section-intro">
                     <span class="kicker reveal">FAQ</span>
@@ -901,7 +1290,7 @@
         </section>
 
         <!-- ===== CONTACT ===== -->
-        <section id="contact" class="section section-elevated">
+        <section id="contact" class="section">
             <div class="container">
                 <div class="contact-layout">
                     <div class="contact-left reveal">
@@ -998,135 +1387,155 @@
         </div>
     </footer>
 
-    <!-- Leaflet JS + Lógica Cinemática de la Ruta -->
+    <!-- Leaflet JS + Interactividad -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script src="script.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const mapEl = document.getElementById('real-route-map');
-            if (!mapEl || typeof L === 'undefined') return;
-
-            const stageButtons = Array.from(document.querySelectorAll('#route-stages .stage-card'));
+            /* =========================================================
+               1. RUTA INTERACTIVA CON COCHE ANIMADO + MAPA REAL
+               ========================================================= */
+            const stopButtons = Array.from(document.querySelectorAll('#road-stops-row .road-stop-btn'));
+            const carAvatar = document.getElementById('road-car-avatar');
+            const railFill = document.getElementById('road-rail-fill');
+            const photoCard = document.getElementById('cinema-photo-card');
             const stageImg = document.getElementById('route-stage-img');
-            const photoStage = document.getElementById('cinema-photo-stage');
-            const stageKm = document.getElementById('route-stage-km');
-            const stageLoc = document.getElementById('route-stage-loc');
+            const stageDay = document.getElementById('route-stage-day');
             const stageCoords = document.getElementById('route-stage-coords');
-            const stageTerrain = document.getElementById('route-stage-terrain');
+            const stageLoc = document.getElementById('route-stage-loc');
+            const stageSub = document.getElementById('route-stage-sub');
             const telDist = document.getElementById('tel-dist');
             const telAlt = document.getElementById('tel-alt');
-            const telTerrain = document.getElementById('tel-terrain');
+            const telDay = document.getElementById('tel-day');
+            const prevBtn = document.getElementById('prev-stop-btn');
+            const nextBtn = document.getElementById('next-stop-btn');
             const autoplayBtn = document.getElementById('route-autoplay-btn');
 
-            // Coordenadas reales de la expedición (con waypoints intermedios por la costa española)
             const waypoints = [
                 [41.3874, 2.1686],   // 0: Barcelona
-                [39.4699, -0.3763],  // Valencia (waypoint)
-                [36.7213, -4.4214],  // Málaga (waypoint)
-                [35.7595, -5.8340],  // 1: Estrecho / Tánger
-                [32.5333, -4.9000],  // 2: Cordillera del Atlas
-                [31.1494, -3.9721],  // 3: Erg Chebbi / Merzouga (Sahara)
+                [39.4699, -0.3763],  // Valencia
+                [36.7213, -4.4214],  // Málaga
+                [35.7595, -5.8340],  // 1: Estrecho
+                [32.5333, -4.9000],  // 2: Atlas
+                [31.1494, -3.9721],  // 3: Sahara
                 [31.6295, -7.9811]   // 4: Marrakech
             ];
+            const stageToWaypointIdx = [0, 3, 4, 5, 6];
 
-            const stageIndicesInWaypoints = [0, 3, 4, 5, 6];
+            let map = null;
+            let activePolyline = null;
 
-            // Inicializar Mapa Oscuro (CartoDB Dark Matter)
-            const map = L.map('real-route-map', {
-                center: [36.5, -3.5],
-                zoom: 5,
-                scrollWheelZoom: false,
-                zoomControl: true
-            });
-
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                subdomains: 'abcd',
-                maxZoom: 18
-            }).addTo(map);
-
-            // Línea base completa (discontinua)
-            L.polyline(waypoints, {
-                color: 'rgba(255, 255, 255, 0.22)',
-                weight: 2.5,
-                dashArray: '6, 8'
-            }).addTo(map);
-
-            // Línea de progreso activa (amarillo racing)
-            const activePolyline = L.polyline([waypoints[0]], {
-                color: '#FFD600',
-                weight: 3.5
-            }).addTo(map);
-
-            // Marcadores interactivos por etapa
-            const markers = stageButtons.map((btn, idx) => {
-                const lat = parseFloat(btn.dataset.lat);
-                const lng = parseFloat(btn.dataset.lng);
-                const icon = L.divIcon({
-                    className: 'custom-radar-icon',
-                    html: `<div class="radar-marker ${idx === 0 ? 'active' : ''}" data-marker-idx="${idx}"></div>`,
-                    iconSize: [22, 22],
-                    iconAnchor: [11, 11]
+            if (typeof L !== 'undefined' && document.getElementById('real-route-map')) {
+                map = L.map('real-route-map', {
+                    center: [36.5, -3.5],
+                    zoom: 5,
+                    scrollWheelZoom: false
                 });
-                const marker = L.marker([lat, lng], { icon }).addTo(map);
-                marker.on('click', () => {
-                    stopAutoplay();
-                    activateStage(idx);
-                });
-                return marker;
-            });
 
-            let currentIdx = 0;
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; OpenStreetMap &copy; CARTO',
+                    subdomains: 'abcd',
+                    maxZoom: 18
+                }).addTo(map);
+
+                L.polyline(waypoints, {
+                    color: 'rgba(255, 255, 255, 0.2)',
+                    weight: 2.5,
+                    dashArray: '6, 8'
+                }).addTo(map);
+
+                activePolyline = L.polyline([waypoints[0]], {
+                    color: '#FFD600',
+                    weight: 3.5
+                }).addTo(map);
+
+                stopButtons.forEach((btn, idx) => {
+                    const icon = L.divIcon({
+                        className: 'custom-radar-icon',
+                        html: `<div class="radar-marker ${idx === 0 ? 'active' : ''}"></div>`,
+                        iconSize: [22, 22],
+                        iconAnchor: [11, 11]
+                    });
+                    const marker = L.marker([parseFloat(btn.dataset.lat), parseFloat(btn.dataset.lng)], { icon }).addTo(map);
+                    marker.on('click', () => {
+                        stopAutoplay();
+                        goToStop(idx);
+                    });
+                });
+
+                setTimeout(() => {
+                    map.invalidateSize();
+                    map.fitBounds(L.latLngBounds(waypoints), { padding: [25, 25] });
+                }, 400);
+            }
+
+            let currentStop = 0;
             let autoplayTimer = null;
 
-            function activateStage(idx) {
-                const btn = stageButtons[idx];
+            function goToStop(idx) {
+                const btn = stopButtons[idx];
                 if (!btn) return;
-                currentIdx = idx;
+                currentStop = idx;
 
-                // Estado activo en tarjetas
-                stageButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
+                // Mover coche y barra amarilla
+                carAvatar.classList.add('driving');
+                carAvatar.style.left = btn.dataset.pos;
+                railFill.style.width = btn.dataset.pos;
+                setTimeout(() => carAvatar.classList.remove('driving'), 850);
 
-                // Actualizar foto con efecto Ken Burns reiniciado
-                photoStage.classList.remove('ken-burns');
+                // Estados de las paradas
+                stopButtons.forEach((b, i) => {
+                    b.classList.toggle('active', i === idx);
+                    b.classList.toggle('passed', i <= idx);
+                });
+
+                // Foto específica con transición
+                photoCard.classList.remove('ken-burns');
                 stageImg.style.opacity = '0.35';
                 setTimeout(() => {
                     stageImg.src = btn.dataset.img;
                     stageImg.style.opacity = '1';
-                    void photoStage.offsetWidth;
-                    photoStage.classList.add('ken-burns');
-                }, 160);
+                    void photoCard.offsetWidth;
+                    photoCard.classList.add('ken-burns');
+                }, 150);
 
-                // Actualizar HUD y Telemetría
-                stageKm.textContent = btn.dataset.km;
-                stageLoc.textContent = btn.dataset.loc;
+                // Actualizar textos y telemetría
+                stageDay.textContent = `${btn.dataset.day} · ${btn.dataset.dist.split('/')[0].trim()} KM`;
                 stageCoords.textContent = btn.dataset.coords;
-                stageTerrain.textContent = btn.dataset.terrain;
+                stageLoc.textContent = btn.dataset.loc;
+                stageSub.textContent = btn.dataset.sub;
                 telDist.textContent = btn.dataset.dist;
                 telAlt.textContent = btn.dataset.alt;
-                telTerrain.textContent = btn.dataset.terrain;
+                telDay.textContent = btn.dataset.day;
 
-                // Actualizar ruta recorrida en el mapa
-                const wpSliceEnd = stageIndicesInWaypoints[idx] + 1;
-                activePolyline.setLatLngs(waypoints.slice(0, wpSliceEnd));
-
-                // Actualizar marcadores pulsantes
-                document.querySelectorAll('.radar-marker').forEach((el, i) => {
-                    el.classList.toggle('active', i === idx);
-                });
-
-                // Vuelo cinemático suave en el mapa real
-                const lat = parseFloat(btn.dataset.lat);
-                const lng = parseFloat(btn.dataset.lng);
-                const zoom = parseInt(btn.dataset.zoom || '7', 10);
-                map.flyTo([lat, lng], zoom, { duration: 1.6, easeLinearity: 0.25 });
+                // Actualizar mapa real
+                if (map && activePolyline) {
+                    const sliceEnd = stageToWaypointIdx[idx] + 1;
+                    activePolyline.setLatLngs(waypoints.slice(0, sliceEnd));
+                    document.querySelectorAll('.radar-marker').forEach((el, i) => {
+                        el.classList.toggle('active', i === idx);
+                    });
+                    map.flyTo([parseFloat(btn.dataset.lat), parseFloat(btn.dataset.lng)], parseInt(btn.dataset.zoom, 10), {
+                        duration: 1.5
+                    });
+                }
             }
 
-            stageButtons.forEach((btn, idx) => {
+            stopButtons.forEach((btn, idx) => {
                 btn.addEventListener('click', () => {
                     stopAutoplay();
-                    activateStage(idx);
+                    goToStop(idx);
                 });
+            });
+
+            prevBtn.addEventListener('click', () => {
+                stopAutoplay();
+                goToStop((currentStop - 1 + stopButtons.length) % stopButtons.length);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                stopAutoplay();
+                goToStop((currentStop + 1) % stopButtons.length);
             });
 
             function stopAutoplay() {
@@ -1142,20 +1551,109 @@
                     stopAutoplay();
                 } else {
                     autoplayBtn.classList.add('playing');
-                    const next = (currentIdx + 1) % stageButtons.length;
-                    activateStage(next);
+                    goToStop((currentStop + 1) % stopButtons.length);
                     autoplayTimer = setInterval(() => {
-                        const n = (currentIdx + 1) % stageButtons.length;
-                        activateStage(n);
-                    }, 4200);
+                        goToStop((currentStop + 1) % stopButtons.length);
+                    }, 3800);
                 }
             });
 
-            // Vista inicial encuadrando toda la expedición
-            setTimeout(() => {
-                map.invalidateSize();
-                map.fitBounds(L.latLngBounds(waypoints), { padding: [30, 30] });
-            }, 400);
+            /* =========================================================
+               2. HOTSPOTS INTERACTIVOS SOBRE EL PEUGEOT 205
+               ========================================================= */
+            const hotspots = document.querySelectorAll('.car-hotspot');
+            const hsTitle = document.getElementById('hs-title');
+            const hsDesc = document.getElementById('hs-desc');
+
+            hotspots.forEach(hs => {
+                hs.addEventListener('click', () => {
+                    hotspots.forEach(h => h.classList.remove('active'));
+                    hs.classList.add('active');
+                    hsTitle.textContent = hs.dataset.title;
+                    hsDesc.textContent = hs.dataset.desc;
+                });
+            });
+
+            /* =========================================================
+               3. MURO INTERACTIVO DE SUGERENCIAS Y EQUIPAJE
+               ========================================================= */
+            const STORAGE_KEY = 'avispas_suggestions_v1';
+            const defaultSuggestions = [
+                { id: 1, cat: 'Coche / Mod', text: 'Bocina de aire potente para cruzar las dunas', author: '@marc_bcn', votes: 14, voted: false },
+                { id: 2, cat: 'Solidario', text: 'Balones de fútbol desinflados + inflador para los niños', author: '@laura_m', votes: 21, voted: false },
+                { id: 3, cat: 'Equipaje / Dunas', text: 'Planchas de desatasco y eslinga cinética de 8 toneladas', author: 'Equipo Taller', votes: 18, voted: false },
+                { id: 4, cat: 'Locura / Reto', text: 'Una avispa gigante pintada en el techo del 205', author: '@pau_205', votes: 11, voted: false }
+            ];
+
+            let suggestions = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultSuggestions;
+
+            const sugFeed = document.getElementById('sug-feed');
+            const sugForm = document.getElementById('suggestion-form');
+            const sugText = document.getElementById('sug-text');
+            const sugCat = document.getElementById('sug-cat');
+            const sugAuthor = document.getElementById('sug-author');
+
+            function renderSuggestions() {
+                suggestions.sort((a, b) => b.votes - a.votes);
+                sugFeed.innerHTML = suggestions.map(item => `
+                    <div class="sug-item glass-surface">
+                        <div>
+                            <span class="sug-cat-badge">${item.cat}</span>
+                            <h4>${escapeHTML(item.text)}</h4>
+                            <small>Propuesto por ${escapeHTML(item.author || 'Anónimo')}</small>
+                        </div>
+                        <button type="button" class="vote-btn ${item.voted ? 'voted' : ''}" data-id="${item.id}" aria-label="Votar sugerencia">
+                            <span>▲</span>
+                            <span>${item.votes}</span>
+                        </button>
+                    </div>
+                `).join('');
+
+                sugFeed.querySelectorAll('.vote-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.dataset.id);
+                        const target = suggestions.find(s => s.id === id);
+                        if (!target) return;
+                        target.voted = !target.voted;
+                        target.votes += target.voted ? 1 : -1;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(suggestions));
+                        renderSuggestions();
+                    });
+                });
+            }
+
+            function escapeHTML(str) {
+                return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            document.querySelectorAll('#sug-quick-chips .sug-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    sugText.value = chip.dataset.text;
+                    sugCat.value = chip.dataset.cat;
+                    sugText.focus();
+                });
+            });
+
+            sugForm.addEventListener('submit', e => {
+                e.preventDefault();
+                const text = sugText.value.trim();
+                if (!text) return;
+
+                suggestions.unshift({
+                    id: Date.now(),
+                    cat: sugCat.value,
+                    text,
+                    author: sugAuthor.value.trim() || 'Copiloto web',
+                    votes: 1,
+                    voted: true
+                });
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(suggestions));
+                sugText.value = '';
+                renderSuggestions();
+            });
+
+            renderSuggestions();
         });
     </script>
 </body>
