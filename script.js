@@ -1,222 +1,32 @@
-/* ============================================
-   AVISPAS RACING — Motion & Interactions
-   Auto-hide Pill Nav · Scroll Route · Parallax
-   ============================================ */
+/* =========================================================
+   AVISPAS RACING — interacción
+   Menú móvil · idioma ES/EN · carrusel · formulario
+   ========================================================= */
 
-document.body.style.overflow = 'hidden';
-
-window.addEventListener('load', () => {
-    const loader = document.getElementById('loader');
-    setTimeout(() => {
-        if (loader) loader.classList.add('hidden');
-        document.body.style.overflow = '';
-        initReveal();
-        initRouteDraw();
-        initInteractiveRoute();
-    }, 850);
-});
-
-// ===== SCROLL ENGINE =====
-const navShell = document.getElementById('nav-shell');
-const parallaxEls = document.querySelectorAll('[data-parallax]');
-const navAnchors = document.querySelectorAll('.nav-links a');
-const routeSection = document.getElementById('route');
-const routePath = document.getElementById('route-scroll-path');
-
-let lastScrollY = window.scrollY;
-let routeLen = 0;
-
-function initRouteDraw() {
-    if (!routePath) return;
-    routeLen = routePath.getTotalLength();
-    routePath.style.strokeDasharray = routeLen;
-    routePath.style.strokeDashoffset = routeLen;
-    updateScrollEffects();
-}
-
-let rafPending = false;
-window.addEventListener('scroll', () => {
-    if (!rafPending) {
-        requestAnimationFrame(() => {
-            updateScrollEffects();
-            rafPending = false;
-        });
-        rafPending = true;
-    }
-}, { passive: true });
-
-function updateScrollEffects() {
-    const y = window.scrollY;
-
-    // Auto-hide pill header on scroll down, show on scroll up
-    if (navShell) {
-        const delta = y - lastScrollY;
-        if (y > 140 && delta > 6) {
-            navShell.classList.add('is-hidden');
-        } else if (delta < -4 || y <= 80) {
-            navShell.classList.remove('is-hidden');
-        }
-        lastScrollY = y;
-    }
-
-    // Hero parallax
-    parallaxEls.forEach(el => {
-        const speed = parseFloat(el.dataset.parallax || '0.15');
-        if (y < window.innerHeight * 1.2) {
-            const scale = 1 + (y / window.innerHeight) * 0.08;
-            el.style.transform = `translate3d(0, ${y * speed}px, 0) scale(${scale})`;
-        }
-    });
-
-    // Scroll-drawn SVG route path
-    if (routeSection && routePath && routeLen > 0) {
-        const rect = routeSection.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const progress = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / (rect.height * 0.72)));
-        routePath.style.strokeDashoffset = routeLen * (1 - progress);
-    }
-
-    // Active section highlight
-    const pos = y + 160;
-    document.querySelectorAll('section[id]').forEach(sec => {
-        const top = sec.offsetTop;
-        const height = sec.offsetHeight;
-        const id = sec.getAttribute('id');
-        if (pos >= top && pos < top + height) {
-            navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
-        }
-    });
-}
-
-// ===== INTERACTIVE SCROLL ROUTE =====
-function initInteractiveRoute() {
-    const stageCards = document.querySelectorAll('.stage-card');
-    const stageImg = document.getElementById('route-stage-img');
-    const stageKm = document.getElementById('route-stage-km');
-    const stageLoc = document.getElementById('route-stage-loc');
-    const mapDots = document.querySelectorAll('.map-dot');
-
-    if (!stageCards.length || !stageImg) return;
-
-    const activateStage = (card) => {
-        const idx = card.dataset.stage;
-        stageCards.forEach(c => c.classList.toggle('active', c === card));
-        mapDots.forEach(d => d.classList.toggle('active', d.dataset.dot === idx));
-
-        if (stageImg.getAttribute('src') !== card.dataset.img) {
-            stageImg.style.opacity = '0.35';
-            setTimeout(() => {
-                stageImg.src = card.dataset.img;
-                stageImg.style.opacity = '1';
-            }, 140);
-        }
-        if (stageKm) stageKm.textContent = card.dataset.km || '';
-        if (stageLoc) stageLoc.textContent = card.dataset.loc || '';
-    };
-
-    stageCards.forEach(card => {
-        card.addEventListener('click', () => activateStage(card));
-    });
-
-    if (window.matchMedia('(min-width: 1025px)').matches) {
-        const stageObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) activateStage(entry.target);
-            });
-        }, { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 });
-
-        stageCards.forEach(card => stageObserver.observe(card));
-    }
-}
-
-// ===== MOBILE MENU =====
+// ===== MENÚ MÓVIL =====
 const menuBtn = document.getElementById('menu-btn');
 const mobileNav = document.getElementById('mobile-nav');
 
+function setMenu(open) {
+    if (!menuBtn || !mobileNav) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mobileNav.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+}
+
 if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-        const active = menuBtn.classList.toggle('active');
-        mobileNav.classList.toggle('active', active);
-        menuBtn.setAttribute('aria-expanded', String(active));
-        mobileNav.setAttribute('aria-hidden', String(!active));
-        document.body.style.overflow = active ? 'hidden' : '';
-    });
-
-    document.querySelectorAll('.mobile-link, .mobile-social, .mobile-cta').forEach(link => {
-        link.addEventListener('click', () => {
-            menuBtn.classList.remove('active');
-            mobileNav.classList.remove('active');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            mobileNav.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        });
-    });
-}
-
-// ===== COUNTDOWN TO FEB 2027 =====
-function updateCountdown() {
-    const target = new Date('2027-02-06T08:00:00').getTime();
-    const diff = Math.max(0, target - Date.now());
-
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-
-    const elD = document.getElementById('cd-d');
-    const elH = document.getElementById('cd-h');
-    const elM = document.getElementById('cd-m');
-    const elS = document.getElementById('cd-s');
-
-    if (elD) elD.textContent = String(d).padStart(3, '0');
-    if (elH) elH.textContent = String(h).padStart(2, '0');
-    if (elM) elM.textContent = String(m).padStart(2, '0');
-    if (elS) elS.textContent = String(s).padStart(2, '0');
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// ===== ON-SCROLL REVEAL & PROGRESS BARS =====
-function initReveal() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, idx) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-
-            setTimeout(() => {
-                el.classList.add('visible');
-                el.querySelectorAll('.prog-fill').forEach((bar, i) => {
-                    setTimeout(() => bar.classList.add('animated'), i * 100);
-                });
-            }, idx * 40);
-
-            observer.unobserve(el);
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-}
-
-// ===== FAQ ACCORDION =====
-document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const item = btn.parentElement;
-        const wasOpen = item.classList.contains('active');
-
-        document.querySelectorAll('.faq-item').forEach(i => {
-            i.classList.remove('active');
-            const q = i.querySelector('.faq-q');
-            if (q) q.setAttribute('aria-expanded', 'false');
-        });
-
-        if (!wasOpen) {
-            item.classList.add('active');
-            btn.setAttribute('aria-expanded', 'true');
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            menuBtn.focus();
         }
     });
-});
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+}
 
-// ===== LANGUAGE SWITCHER (ES / EN) =====
+// ===== IDIOMA ES / EN =====
 let lang = 'es';
 const langBtn = document.getElementById('lang-btn');
 
@@ -224,22 +34,39 @@ if (langBtn) {
     langBtn.addEventListener('click', () => {
         lang = lang === 'es' ? 'en' : 'es';
         langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+        langBtn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
         document.documentElement.setAttribute('lang', lang);
         document.documentElement.setAttribute('data-lang', lang);
 
         document.querySelectorAll('[data-es][data-en]').forEach(el => {
             const val = el.getAttribute(`data-${lang}`);
             if (!val) return;
-            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                el.placeholder = val;
-            } else {
-                el.textContent = val;
-            }
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
+            else el.textContent = val;
         });
     });
 }
 
-// ===== CONTACT FORM → Google Apps Script (Sheets + email) =====
+// ===== ENLACES QUE PRESELECCIONAN EL MOTIVO DEL FORMULARIO =====
+document.querySelectorAll('[data-prefill]').forEach(link => {
+    link.addEventListener('click', () => {
+        const select = document.getElementById('f-type');
+        if (select) select.value = link.dataset.prefill;
+    });
+});
+
+// ===== CARRUSEL DE SPONSORS: pausa / reanudar (WCAG 2.2.2) =====
+document.querySelectorAll('.sponsors-carousel').forEach(carousel => {
+    const btn = carousel.querySelector('.sponsors-pause');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(paused));
+        carousel.classList.toggle('is-paused', paused);
+    });
+});
+
+// ===== FORMULARIO → Google Apps Script (Sheets + email) =====
 const form = document.getElementById('contact-form');
 
 if (form) {
@@ -300,14 +127,3 @@ function mailtoFrom(data) {
     const enc = (k) => encodeURIComponent(data.get(k) || '');
     return `mailto:broggimanuel@gmail.com?subject=Avispas%20Racing%20-%20${enc('type')}&body=Nombre:%20${enc('name')}%0AEmail:%20${enc('email')}%0A%0A${enc('message')}`;
 }
-
-// ===== SPONSORS CAROUSEL: botón pausa/reanudar (WCAG 2.2.2) =====
-document.querySelectorAll('.sponsors-carousel').forEach(carousel => {
-    const btn = carousel.querySelector('.sponsors-pause');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-        const paused = btn.getAttribute('aria-pressed') !== 'true';
-        btn.setAttribute('aria-pressed', String(paused));
-        carousel.classList.toggle('is-paused', paused);
-    });
-});

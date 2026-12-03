@@ -3,997 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Avispas Racing — UniRaid 2027 | Rally Solidario Barcelona → Marruecos</title>
-    <meta name="description" content="Avispas Racing: equipo solidario en el UniRaid 2027. Salimos desde Barcelona en un Peugeot 205 rumbo al desierto de Marruecos con +40 kg de material escolar y ropa.">
-    <meta name="keywords" content="Avispas Racing, UniRaid 2027, rally solidario Marruecos, patrocinio rally, Peugeot 205 rally, Barcelona Marruecos, Manuel Broggi, Michail Saridis">
+    <title>Avispas Racing · Material escolar para las aldeas del sur de Marruecos</title>
+    <meta name="description" content="En febrero de 2027 salimos de Barcelona en un Peugeot 205 con más de 40 kg de material escolar, ropa de abrigo y mantas para entregarlos en mano en aldeas del sur de Marruecos, con el rally solidario UniRaid.">
+    <meta name="keywords" content="Avispas Racing, UniRaid 2027, rally solidario Marruecos, material escolar Marruecos, donar material escolar, patrocinio solidario, Barcelona Marruecos">
     <meta name="author" content="Avispas Racing">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#080809">
+    <meta name="theme-color" content="#F4EFE6">
     <link rel="canonical" href="https://avispas-racing.vercel.app/">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Avispas Racing — UniRaid 2027 | Barcelona → Marruecos">
-    <meta property="og:description" content="Dos pilotos, un Peugeot 205 y 3.000 km por el desierto del Sahara llevando +40 kg de material escolar y ropa para comunidades del sur de Marruecos. Salida: 6 de febrero de 2027.">
-    <meta property="og:image" content="https://avispas-racing.vercel.app/assets/images/ur-peugeot205-hero.jpg">
+    <meta property="og:title" content="Avispas Racing · Material escolar para el sur de Marruecos">
+    <meta property="og:description" content="Más de 40 kg de cuadernos, libros, ropa y mantas, entregados en mano en aldeas del sur de Marruecos. Salimos de Barcelona el 6 de febrero de 2027.">
+    <meta property="og:image" content="https://avispas-racing.vercel.app/assets/images/ur-kids-delivery.jpg">
     <meta property="og:url" content="https://avispas-racing.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:site_name" content="Avispas Racing">
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Avispas Racing — UniRaid 2027">
-    <meta name="twitter:description" content="Rally solidario Barcelona → Marruecos en Peugeot 205. Salida: 6 de febrero de 2027.">
-    <meta name="twitter:image" content="https://avispas-racing.vercel.app/assets/images/ur-peugeot205-hero.jpg">
+    <meta name="twitter:title" content="Avispas Racing · Material escolar para el sur de Marruecos">
+    <meta name="twitter:description" content="Más de 40 kg de material escolar, ropa y mantas, entregados en mano. Salida: 6 de febrero de 2027.">
+    <meta name="twitter:image" content="https://avispas-racing.vercel.app/assets/images/ur-kids-delivery.jpg">
 
-    <!-- Manrope + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/images/ur-kids-delivery.jpg">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" type="image/svg+xml" href="assets/logo/avispas-badge.svg">
-
-    <style>
-        :root {
-            --sand: #D8C39E;
-            --sand-border: rgba(216, 195, 158, 0.38);
-            --pin-red: #D92B2B;
-            --board-white: #F7F5F0;
-            --board-ink: #171614;
-        }
-
-        /* Paleta en color arena */
-        .live-dot, .prog-fill, .donate-pulse {
-            background-color: var(--sand) !important;
-        }
-        .title-accent, .card-num, .kicker, .prog-pct, .cd span, .tier-price {
-            color: var(--sand) !important;
-        }
-        .btn-glass-primary, .tier-btn-fill, .floating-donate {
-            background-color: var(--sand) !important;
-            color: #080809 !important;
-            border-color: var(--sand) !important;
-        }
-
-        /* ===== HEADER SIN COCHE, BUZÓN NI PILOTOS + MENOS ESPACIO ENTRE PALABRAS ===== */
-        .nav-shell {
-            display: flex;
-            justify-content: center;
-            padding: 14px 16px;
-        }
-        .nav-pill {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 10px 18px;
-            width: fit-content;
-            max-width: 96vw;
-        }
-        .nav-brand {
-            font-size: 1.02rem;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            word-spacing: -2px;
-            white-space: nowrap;
-        }
-        .nav-brand span {
-            color: var(--sand);
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .nav-links a {
-            font-size: 0.92rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            word-spacing: -1px;
-            padding: 7px 10px;
-            border-radius: 10px;
-            white-space: nowrap;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-        .nav-links a:hover {
-            background: rgba(216, 195, 158, 0.14);
-            color: var(--sand);
-        }
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-        .nav-socials {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding-right: 8px;
-            border-right: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .nav-social-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            color: #F5F5F2;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            transition: all 0.2s ease;
-        }
-        .nav-social-icon:hover {
-            background: var(--sand);
-            color: #080809;
-            border-color: var(--sand);
-        }
-        .lang-btn {
-            min-width: 42px;
-            height: 36px;
-            padding: 0 11px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        .menu-btn {
-            width: 38px;
-            height: 36px;
-        }
-        @media (max-width: 860px) {
-            .nav-links {
-                display: none;
-            }
-        }
-        @media (max-width: 520px) {
-            .nav-socials {
-                display: none;
-            }
-            .nav-pill {
-                padding: 9px 14px;
-                gap: 10px;
-            }
-        }
-
-        /* ===== HERO: SIN ETIQUETA UNIRAID, SIN FONDO DE DESCRIPCIÓN EN MÓVIL ===== */
-        .hero {
-            position: relative;
-            min-height: 88vh;
-            display: flex;
-            align-items: flex-start;
-            padding-top: clamp(104px, 14vh, 155px);
-            overflow: hidden;
-        }
-        .hero-bg-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 68% 45%;
-        }
-        .hero-scrim {
-            background: linear-gradient(
-                90deg,
-                rgba(8, 8, 9, 0.86) 0%,
-                rgba(8, 8, 9, 0.56) 52%,
-                rgba(8, 8, 9, 0.2) 100%
-            );
-        }
-        .hero-speed-word {
-            display: inline-block;
-            font-family: 'Manrope', sans-serif;
-            font-weight: 800;
-            font-style: italic;
-            letter-spacing: -0.03em;
-            word-spacing: -4px;
-            line-height: 0.96;
-            font-size: clamp(3.1rem, 8.2vw, 6.6rem);
-            text-transform: uppercase;
-            text-shadow:
-                -6px 0 0 rgba(216, 195, 158, 0.16),
-                -13px 0 0 rgba(216, 195, 158, 0.09),
-                -21px 0 2px rgba(216, 195, 158, 0.04);
-        }
-        .hero-speed-word.accent {
-            color: var(--sand);
-            text-shadow:
-                -6px 0 0 rgba(216, 195, 158, 0.28),
-                -14px 0 0 rgba(216, 195, 158, 0.15),
-                -22px 0 3px rgba(216, 195, 158, 0.07);
-        }
-        .hero-title {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-        .hero-title .arrow {
-            color: var(--sand);
-            font-style: normal;
-            font-size: 0.75em;
-            line-height: 1;
-            margin: 2px 0;
-        }
-        .hero-desc {
-            max-width: 540px;
-            font-size: clamp(1rem, 1.5vw, 1.2rem);
-            line-height: 1.55;
-            word-spacing: -0.5px;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                min-height: 78vh;
-                padding-top: 96px;
-                padding-bottom: 32px;
-                align-items: flex-start;
-            }
-            .hero-bg-img {
-                object-position: 65% 62%;
-                transform: scale(1);
-            }
-            .hero-scrim {
-                background: linear-gradient(
-                    180deg,
-                    rgba(8, 8, 9, 0.78) 0%,
-                    rgba(8, 8, 9, 0.34) 55%,
-                    rgba(8, 8, 9, 0.14) 100%
-                );
-            }
-            .hero-speed-word {
-                font-size: clamp(2.35rem, 11vw, 3.4rem);
-            }
-            .hero-desc {
-                font-size: 0.98rem;
-                max-width: 100%;
-                background: none;
-                backdrop-filter: none;
-                padding: 0;
-                border-radius: 0;
-                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-            }
-        }
-
-        /* ===== HISTORIA DEL PROYECTO + PILOTOS (JUSTO DEBAJO DEL RELOJ) ===== */
-        .project-story-box {
-            margin-bottom: 36px;
-            padding: 24px 28px;
-            border-radius: 22px;
-            border-left: 4px solid var(--sand);
-        }
-        .project-story-box h3 {
-            margin: 0 0 8px;
-            font-size: 1.25rem;
-            color: #F5F5F2;
-        }
-        .project-story-box p {
-            margin: 0;
-            color: #C5C4BE;
-            line-height: 1.65;
-            font-size: 0.98rem;
-        }
-
-        /* ===== PIZARRA BLANCA CON CHINCHETAS ROJAS, CUERDA E INSTAX ===== */
-        .white-pinboard-layout {
-            display: grid;
-            grid-template-columns: 1.4fr 0.9fr;
-            gap: 28px;
-            align-items: start;
-        }
-        @media (max-width: 960px) {
-            .white-pinboard-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-        .white-board {
-            position: relative;
-            background: var(--board-white);
-            color: var(--board-ink);
-            border-radius: 24px;
-            padding: 36px 24px 32px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
-        }
-        .string-rope-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-        .instax-grid {
-            position: relative;
-            z-index: 2;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px 18px;
-            align-items: start;
-        }
-        @media (max-width: 640px) {
-            .instax-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 24px 14px;
-            }
-        }
-        /* Formato Instax: borde blanco con margen inferior más ancho */
-        .instax-pin-btn {
-            position: relative;
-            background: #FFFFFF;
-            color: var(--board-ink);
-            border: 1px solid rgba(23, 22, 20, 0.12);
-            border-radius: 6px;
-            padding: 14px 10px 22px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(23, 22, 20, 0.14);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-            text-align: center;
-        }
-        .instax-pin-btn:nth-child(odd) {
-            transform: rotate(-1.6deg);
-        }
-        .instax-pin-btn:nth-child(even) {
-            transform: rotate(1.8deg);
-        }
-        .instax-pin-btn:hover {
-            transform: translateY(-5px) rotate(0deg) scale(1.03);
-            box-shadow: 0 14px 28px rgba(23, 22, 20, 0.22);
-        }
-        .instax-pin-btn.active {
-            transform: translateY(-6px) rotate(0deg) scale(1.04);
-            box-shadow: 0 16px 32px rgba(217, 43, 43, 0.28), 0 0 0 2px var(--pin-red);
-        }
-        .red-pushpin {
-            position: absolute;
-            top: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 32% 28%, #ff7a7a, var(--pin-red) 62%, #7d1111);
-            border: 2px solid #ffffff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
-            z-index: 3;
-        }
-        .instax-photo {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            display: block;
-            border-radius: 2px;
-            background: #e5e2dc;
-        }
-        .instax-caption {
-            margin-top: 10px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: var(--board-ink);
-            display: block;
-        }
-        .instax-sub {
-            font-size: 0.7rem;
-            color: #635f58;
-            display: block;
-            margin-top: 2px;
-        }
-
-        /* Tarjeta separada con descripción y más fotos de la parada */
-        .stop-separate-card {
-            border-radius: 24px;
-            padding: 22px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .stop-card-badge {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--pin-red);
-            background: rgba(217, 43, 43, 0.14);
-            border: 1px solid rgba(217, 43, 43, 0.35);
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-        }
-        .stop-separate-card h3 {
-            margin: 0 0 8px;
-            font-size: 1.4rem;
-            color: #F5F5F2;
-        }
-        .stop-separate-card p {
-            margin: 0 0 16px;
-            color: #C2C1BB;
-            font-size: 0.94rem;
-            line-height: 1.55;
-        }
-        .stop-extra-photos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-        .stop-extra-photos img {
-            width: 100%;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            border-radius: 10px;
-            border: 2px solid rgba(255, 255, 255, 0.14);
-            transition: transform 0.25s ease;
-        }
-        .stop-extra-photos img:hover {
-            transform: scale(1.03);
-        }
-
-        /* ===== BUZÓN COLOR ARENA CON MOTION GRAPHICS ===== */
-        .mailbox-motion-section {
-            padding: 72px 0;
-        }
-        .sand-motion-box {
-            position: relative;
-            max-width: 760px;
-            margin: 0 auto;
-            background: var(--sand);
-            color: #161411;
-            border-radius: 26px;
-            padding: 30px;
-            overflow: hidden;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-        }
-        /* Onda de movimiento al enviar */
-        .motion-ripple {
-            position: absolute;
-            right: 36px;
-            top: 36px;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 3px solid rgba(22, 20, 17, 0.45);
-            opacity: 0;
-            pointer-events: none;
-        }
-        .sand-motion-box.pulse-sent .motion-ripple {
-            animation: rippleExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes rippleExpand {
-            0% { opacity: 0.9; transform: scale(0.5); }
-            100% { opacity: 0; transform: scale(14); }
-        }
-        .mailbox-header-mg {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-        .mail-slot-anim {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: #161411;
-            color: var(--sand);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .sand-motion-box.pulse-sent .mail-slot-anim {
-            transform: rotate(-10deg) scale(1.12);
-        }
-        .mailbox-header-mg h3 {
-            margin: 0;
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #161411;
-        }
-        .mailbox-header-mg p {
-            margin: 3px 0 0;
-            font-size: 0.9rem;
-            color: rgba(22, 20, 17, 0.78);
-        }
-        .mailbox-mg-form {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .mailbox-mg-input {
-            flex: 1 1 260px;
-            height: 46px;
-            border-radius: 13px;
-            border: 1.5px solid rgba(22, 20, 17, 0.25);
-            background: rgba(255, 255, 255, 0.72);
-            padding: 0 15px;
-            font-family: inherit;
-            font-size: 0.94rem;
-            color: #161411;
-            transition: box-shadow 0.2s ease, background 0.2s ease;
-        }
-        .mailbox-mg-input:focus {
-            outline: none;
-            background: #FFFFFF;
-            box-shadow: 0 0 0 3px rgba(22, 20, 17, 0.18);
-        }
-        .mailbox-mg-btn {
-            height: 46px;
-            padding: 0 22px;
-            border-radius: 13px;
-            border: none;
-            background: #161411;
-            color: var(--sand);
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .mailbox-mg-btn:hover {
-            transform: translateY(-2px);
-        }
-        .mailbox-mg-btn:active {
-            transform: scale(0.96);
-        }
-        .mailbox-mg-status {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #161411;
-            min-height: 1.2em;
-        }
-        .mailbox-mg-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 14px;
-        }
-        .mg-note-pill {
-            background: rgba(22, 20, 17, 0.11);
-            color: #161411;
-            padding: 6px 13px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            animation: popInNote 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        @keyframes popInNote {
-            0% { opacity: 0; transform: translateY(10px) scale(0.85); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-    </style>
 </head>
 <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-            <path id="ar-arc-top" d="M44 160 A116 116 0 0 1 276 160"/>
-            <path id="ar-arc-bot" d="M26 160 A134 134 0 0 0 294 160"/>
-            <symbol id="ar-wasp" viewBox="0 0 200 200">
-                <clipPath id="ar-abd"><path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z"/></clipPath>
-                <g stroke="#141414" stroke-width="5" stroke-linecap="round" fill="none"><path d="M84 84 L56 70 M84 92 L54 104 M88 100 L64 130 M116 84 L144 70 M116 92 L146 104 M112 100 L136 130 M93 40 C88 26 80 20 70 16 M107 40 C112 26 120 20 130 16"/></g>
-                <ellipse cx="62" cy="100" rx="40" ry="15" transform="rotate(32 62 100)" fill="#fff" fill-opacity="0.92" stroke="#141414" stroke-width="5"/>
-                <ellipse cx="138" cy="100" rx="40" ry="15" transform="rotate(-32 138 100)" fill="#fff" fill-opacity="0.92" stroke="#141414" stroke-width="5"/>
-                <path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z" fill="#F5B800"/>
-                <g clip-path="url(#ar-abd)" fill="#141414"><rect x="60" y="118" width="80" height="11"/><rect x="60" y="140" width="80" height="11"/><rect x="60" y="161" width="80" height="9"/></g>
-                <path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
-                <ellipse cx="100" cy="82" rx="19" ry="17" fill="#141414"/>
-                <circle cx="100" cy="52" r="16" fill="#141414"/>
-                <circle cx="92" cy="49" r="4.5" fill="#F5B800"/><circle cx="108" cy="49" r="4.5" fill="#F5B800"/>
-            </symbol>
-            <!-- Escudo versión oscura (logo horizontal sobre negro) -->
-            <symbol id="ar-emblem" viewBox="0 0 320 320">
-                <circle cx="160" cy="160" r="154" fill="#141414" stroke="#F5B800" stroke-width="8"/>
-                <circle cx="160" cy="160" r="104" fill="none" stroke="#F5B800" stroke-width="8" stroke-dasharray="8.17 8.17"/>
-                <circle cx="160" cy="160" r="94" fill="#F4EBDA" stroke="#F5B800" stroke-width="3"/>
-                <g stroke="#141414" stroke-width="5" stroke-linecap="round"><path d="M92 150 L118 150 M86 170 L114 170 M96 190 L118 190"/></g>
-                <g transform="rotate(28 160 160)"><use href="#ar-wasp" x="88" y="84" width="148" height="148"/></g>
-                <text font-family="'Archivo Black', sans-serif" font-size="30" fill="#F5B800" letter-spacing="8"><textPath href="#ar-arc-top" startOffset="50%" text-anchor="middle">AVISPAS</textPath></text>
-                <text font-family="'Archivo Black', sans-serif" font-size="30" fill="#F5B800" letter-spacing="8"><textPath href="#ar-arc-bot" startOffset="50%" text-anchor="middle">RACING</textPath></text>
-                <circle cx="31" cy="160" r="5" fill="#F5B800"/><circle cx="289" cy="160" r="5" fill="#F5B800"/>
-            </symbol>
-            <!-- Escudo compacto para tamaños pequeños (sin texto en arco) -->
-            <symbol id="ar-emblem-mini" viewBox="0 0 320 320">
-                <circle cx="160" cy="160" r="150" fill="#141414" stroke="#F5B800" stroke-width="14"/>
-                <circle cx="160" cy="160" r="112" fill="#F4EBDA"/>
-                <g transform="rotate(28 160 160)"><use href="#ar-wasp" x="64" y="60" width="196" height="196"/></g>
-            </symbol>
-        </defs>
-    </svg>
-    <div class="grain" aria-hidden="true"></div>
+    <a class="skip-link" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 
-    <!-- Loader -->
-    <div id="loader" aria-hidden="true">
-        <div class="loader-inner">
-            <span class="loader-word">AVISPAS RACING</span>
-            <div class="loader-bar"><span></span></div>
-        </div>
-    </div>
-
-    <!-- Header sin coche, buzón ni pilotos + menos espacio entre palabras -->
-    <header class="nav-shell" id="nav-shell">
-        <nav class="nav-pill" aria-label="Navegación principal">
-            <a href="#hero" class="nav-brand brand-lockup" aria-label="Avispas Racing — inicio">
-                <svg class="brand-emblem" aria-hidden="true"><use href="#ar-emblem-mini"/></svg>
-                <span class="brand-word" aria-hidden="true">AVISPAS<span>RACING</span></span>
+    <header class="site-header" id="site-header">
+        <div class="wrap header-row">
+            <a href="#top" class="brand" aria-label="Avispas Racing">
+                <img src="assets/logo/avispas-badge.svg" alt="" width="32" height="32">
+                <span class="brand-word">AVISPAS<span>RACING</span></span>
             </a>
-
-            <div class="nav-links">
-                <a href="#cause" data-es="Solidaridad" data-en="Solidarity">Solidaridad</a>
-                <a href="#route" data-es="Ruta" data-en="Route">Ruta</a>
-                <a href="#sponsors" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
-                <a href="#gallery" data-es="Galería" data-en="Gallery">Galería</a>
-                <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
-            </div>
-
-            <div class="nav-actions">
-                <div class="nav-socials" aria-label="Redes sociales">
-                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="nav-social-icon" aria-label="Instagram" title="Instagram">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-                    </a>
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="nav-social-icon" aria-label="GoFundMe" title="GoFundMe">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
-                    </a>
-                    <a href="mailto:broggimanuel@gmail.com" class="nav-social-icon" aria-label="Email" title="Email">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-                    </a>
-                </div>
-
-                <button class="lang-btn" id="lang-btn" aria-label="Cambiar idioma">EN</button>
-                <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false">
-                    <span></span><span></span>
+            <nav class="nav" aria-label="Principal">
+                <a href="#causa" data-es="Por qué" data-en="Why">Por qué</a>
+                <a href="#que-hacemos" data-es="Qué llevamos" data-en="What we carry">Qué llevamos</a>
+                <a href="#ayudar" data-es="Cómo ayudar" data-en="How to help">Cómo ayudar</a>
+                <a href="#sponsors" data-es="Empresas" data-en="Companies">Empresas</a>
+                <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="lang-btn" id="lang-btn" aria-label="Switch to English">EN</button>
+                <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-donate" data-es="Donar" data-en="Donate">Donar</a>
+                <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">
+                    <span class="sr-only" data-es="Abrir menú" data-en="Open menu">Abrir menú</span>
+                    <span class="menu-bars" aria-hidden="true"></span>
                 </button>
             </div>
+        </div>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+            <a href="#causa" data-es="Por qué lo hacemos" data-en="Why we do it">Por qué lo hacemos</a>
+            <a href="#que-hacemos" data-es="Qué llevamos" data-en="What we carry">Qué llevamos</a>
+            <a href="#ayudar" data-es="Cómo ayudar" data-en="How to help">Cómo ayudar</a>
+            <a href="#sponsors" data-es="Empresas" data-en="Companies">Empresas</a>
+            <a href="#ruta" data-es="La ruta" data-en="The route">La ruta</a>
+            <a href="#equipo" data-es="Quiénes somos" data-en="Who we are">Quiénes somos</a>
+            <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary" data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</a>
         </nav>
     </header>
 
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-        <div class="mobile-nav-inner">
-            <a href="#cause" class="mobile-link" data-es="Solidaridad" data-en="Solidarity">Solidaridad</a>
-            <a href="#route" class="mobile-link" data-es="Ruta" data-en="Route">Ruta</a>
-            <a href="#sponsors" class="mobile-link" data-es="Sponsors" data-en="Sponsors">Sponsors</a>
-            <a href="#gallery" class="mobile-link" data-es="Galería" data-en="Gallery">Galería</a>
-            <a href="#contact" class="mobile-link" data-es="Contacto" data-en="Contact">Contacto</a>
-            <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="mobile-social">@avispasracing · Instagram</a>
-            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="mobile-cta" data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</a>
-        </div>
-    </div>
-
-    <!-- Floating Donate Pill -->
-    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="floating-donate" aria-label="Donar en GoFundMe">
-        <span class="donate-pulse" aria-hidden="true"></span>
-        <span class="donate-label" data-es="Donar" data-en="Donate">Donar</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-    </a>
-
-    <main>
-        <!-- ===== HERO (SIN ETIQUETA UNIRAID, SIN FONDO DE DESCRIPCIÓN EN MÓVIL) ===== -->
-        <section id="hero" class="hero">
-            <div class="hero-media" aria-hidden="true">
-                <img src="assets/images/ur-peugeot205-hero.jpg" alt="" class="hero-bg-img" fetchpriority="high" data-parallax="0.14">
-                <div class="hero-scrim"></div>
-            </div>
-
-            <div class="hero-inner container">
-                <div class="hero-logo reveal" role="img" aria-label="Avispas Racing">
-                    <svg class="hero-logo-emblem" aria-hidden="true"><use href="#ar-emblem"/></svg>
-                    <div class="hero-logo-type" aria-hidden="true">
-                        <span class="hl-avispas">AVISPAS</span>
-                        <span class="hl-racing-row"><span class="hl-racing">RACING</span><span class="hl-stripes"></span></span>
-                    </div>
+    <main id="main">
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="top">
+            <img class="hero-img" src="assets/images/ur-kids-delivery.jpg" alt="Una voluntaria de UniRaid reparte material a un grupo de niños en una aldea del sur de Marruecos" fetchpriority="high">
+            <div class="wrap hero-inner">
+                <h1 class="hero-title" data-es="Material escolar para las aldeas del sur de Marruecos, entregado en mano." data-en="School supplies for villages in southern Morocco, delivered by hand.">Material escolar para las aldeas del sur de Marruecos, entregado en mano.</h1>
+                <p class="hero-lead" data-es="El 6 de febrero de 2027 salimos de Barcelona en un Peugeot 205 cargado con más de 40 kg de cuadernos, libros, ropa de abrigo y mantas. Recorremos 3.000 km con el rally solidario UniRaid para dejarlo escuela por escuela." data-en="On 6 February 2027 we leave Barcelona in a Peugeot 205 loaded with more than 40 kg of notebooks, books, warm clothes and blankets. We drive 3,000 km with the UniRaid charity rally to hand it over, school by school.">El 6 de febrero de 2027 salimos de Barcelona en un Peugeot 205 cargado con más de 40 kg de cuadernos, libros, ropa de abrigo y mantas. Recorremos 3.000 km con el rally solidario UniRaid para dejarlo escuela por escuela.</p>
+                <div class="hero-actions">
+                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary" data-es="Donar en GoFundMe" data-en="Donate on GoFundMe">Donar en GoFundMe</a>
+                    <a href="#contacto" class="btn btn-light" data-prefill="material" data-es="Donar material" data-en="Donate supplies">Donar material</a>
                 </div>
-                <span class="hero-kicker reveal" data-es="Rally solidario · Salida 6 de febrero de 2027" data-en="Charity rally · Departure 6 February 2027">Rally solidario · Salida 6 de febrero de 2027</span>
-                <h1 class="hero-title reveal">
-                    <span class="hero-speed-word">Barcelona</span>
-                    <span class="arrow">↓</span>
-                    <span class="hero-speed-word accent">Marruecos</span>
-                </h1>
+                <dl class="hero-facts">
+                    <div><dt data-es="Material" data-en="Supplies">Material</dt><dd data-es="+40 kg" data-en="40+ kg">+40 kg</dd></div>
+                    <div><dt data-es="Recorrido" data-en="Distance">Recorrido</dt><dd>3.000 km</dd></div>
+                    <div><dt data-es="Salida" data-en="Departure">Salida</dt><dd data-es="6 feb 2027" data-en="6 Feb 2027">6 feb 2027</dd></div>
+                    <div><dt data-es="Objetivo" data-en="Goal">Objetivo</dt><dd>4.000 €</dd></div>
+                </dl>
+            </div>
+        </section>
 
-                <p class="hero-desc reveal" data-es="3.000 km para llevar en mano +40 kg de material escolar, ropa y mantas a niños y familias de aldeas remotas del sur de Marruecos. El rally es el camino; la solidaridad es el destino." data-en="3,000 km to hand-deliver +40 kg of school supplies, clothes and blankets to children and families in remote villages of southern Morocco. The rally is the road; solidarity is the destination.">
-                    3.000 km para llevar en mano +40 kg de material escolar, ropa y mantas a niños y familias de aldeas remotas del sur de Marruecos. El rally es el camino; la solidaridad es el destino.
-                </p>
-                <div class="hero-ctas reveal">
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn-glass-primary"><span data-es="Donar ahora" data-en="Donate now">Donar ahora</span></a>
-                    <a href="#sponsors" class="hero-cta-ghost" data-es="Patrocinar" data-en="Sponsor us">Patrocinar</a>
+        <!-- ===== POR QUÉ ===== -->
+        <section class="section" id="causa">
+            <div class="wrap split">
+                <div class="split-text">
+                    <h2 data-es="En las aldeas del sur, la escuela funciona con lo justo." data-en="In the southern villages, school runs on the bare minimum.">En las aldeas del sur, la escuela funciona con lo justo.</h2>
+                    <p data-es="Lejos de las ciudades faltan cuadernos, lápices, libros y mochilas. En invierno las noches del desierto son frías. La ayuda casi nunca llega hasta allí, porque llegar es lo difícil." data-en="Far from the cities there aren't enough notebooks, pencils, books or backpacks. In winter, desert nights are cold. Help rarely makes it out there, because getting there is the hard part.">Lejos de las ciudades faltan cuadernos, lápices, libros y mochilas. En invierno las noches del desierto son frías. La ayuda casi nunca llega hasta allí, porque llegar es lo difícil.</p>
+                    <p data-es="Nosotros tenemos un coche, una ruta que pasa por esas aldeas y mucha gente dispuesta a ayudar. Sería absurdo cruzar 3.000 km con el maletero vacío." data-en="We have a car, a route that goes through those villages and plenty of people willing to help. Driving 3,000 km with an empty boot would make no sense.">Nosotros tenemos un coche, una ruta que pasa por esas aldeas y mucha gente dispuesta a ayudar. Sería absurdo cruzar 3.000 km con el maletero vacío.</p>
+                    <p class="pull" data-es="Un cuaderno o una mochila deciden si un niño va a clase con lo necesario o sin nada." data-en="A notebook or a backpack decides whether a child goes to class with what they need or with nothing.">Un cuaderno o una mochila deciden si un niño va a clase con lo necesario o sin nada.</p>
+                </div>
+                <figure class="split-media">
+                    <img src="assets/images/solidarity-cargo.jpg" alt="Niños levantando la mano en un aula de una escuela rural de Marruecos" loading="lazy" width="1280" height="851">
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===== QUÉ HACEMOS ===== -->
+        <section class="section section-alt" id="que-hacemos">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-es="Qué llevamos y cómo llega a cada aldea." data-en="What we carry and how it reaches each village.">Qué llevamos y cómo llega a cada aldea.</h2>
+                    <p data-es="La mayor parte es material escolar. El resto, ropa de abrigo y mantas para el invierno." data-en="Most of it is school supplies. The rest is warm clothing and blankets for the winter.">La mayor parte es material escolar. El resto, ropa de abrigo y mantas para el invierno.</p>
+                </div>
+
+                <ul class="supply-list">
+                    <li data-es="Cuadernos" data-en="Notebooks">Cuadernos</li>
+                    <li data-es="Lápices y material escolar" data-en="Pencils and stationery">Lápices y material escolar</li>
+                    <li data-es="Libros" data-en="Books">Libros</li>
+                    <li data-es="Mochilas" data-en="Backpacks">Mochilas</li>
+                    <li data-es="Ropa de abrigo" data-en="Warm clothes">Ropa de abrigo</li>
+                    <li data-es="Mantas" data-en="Blankets">Mantas</li>
+                </ul>
+
+                <ol class="steps">
+                    <li class="step">
+                        <img src="assets/images/ur-donations-unload.jpg" alt="Voluntarios descargando cajas de donaciones de un camión" loading="lazy" width="1400" height="933">
+                        <h3 data-es="Recogemos en Barcelona" data-en="We collect in Barcelona">Recogemos en Barcelona</h3>
+                        <p data-es="Material donado por particulares, colegios y empresas, y lo que compramos con lo que se recauda en GoFundMe. Mínimo 40 kg." data-en="Supplies donated by individuals, schools and companies, plus what we buy with the money raised on GoFundMe. At least 40 kg.">Material donado por particulares, colegios y empresas, y lo que compramos con lo que se recauda en GoFundMe. Mínimo 40 kg.</p>
+                    </li>
+                    <li class="step">
+                        <img src="assets/images/ur-carry-box.jpg" alt="Un participante carga una caja de material sobre la cabeza junto a los coches" loading="lazy" width="1400" height="933">
+                        <h3 data-es="Lo cargamos en el 205" data-en="We load it into the 205">Lo cargamos en el 205</h3>
+                        <p data-es="Sin envíos ni intermediarios. Las cajas viajan con nosotros los 3.000 km, desde el taller hasta el desierto." data-en="No shipping, no middlemen. The boxes travel with us for all 3,000 km, from the garage to the desert.">Sin envíos ni intermediarios. Las cajas viajan con nosotros los 3.000 km, desde el taller hasta el desierto.</p>
+                    </li>
+                    <li class="step">
+                        <img src="assets/images/ur-gifts.jpg" alt="Participantes entregando balones y regalos a niños y familias" loading="lazy" width="1400" height="933">
+                        <h3 data-es="Lo entregamos en mano" data-en="We hand it over in person">Lo entregamos en mano</h3>
+                        <p data-es="En escuelas y pueblos de la ruta, junto a la organización de UniRaid, que lleva más de 35 años trabajando en estas zonas." data-en="At schools and villages along the route, together with the UniRaid organisation, which has worked in these areas for more than 35 years.">En escuelas y pueblos de la ruta, junto a la organización de UniRaid, que lleva más de 35 años trabajando en estas zonas.</p>
+                    </li>
+                </ol>
+                <p class="note" data-es="Publicamos en Instagram lo que recogemos, lo que gastamos y lo que entregamos." data-en="We post on Instagram what we collect, what we spend and what we hand over.">Publicamos en Instagram lo que recogemos, lo que gastamos y lo que entregamos.</p>
+            </div>
+        </section>
+
+        <!-- ===== CÓMO AYUDAR ===== -->
+        <section class="section section-ink" id="ayudar">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-es="Cuatro formas de ayudar, de la más rápida a la más sencilla." data-en="Four ways to help, from the quickest to the simplest.">Cuatro formas de ayudar, de la más rápida a la más sencilla.</h2>
+                </div>
+                <div class="help-grid">
+                    <a class="help-item help-main" href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">
+                        <h3 data-es="Dona en GoFundMe" data-en="Donate on GoFundMe">Dona en GoFundMe</h3>
+                        <p data-es="Cada euro va al viaje y al material. Queremos llegar a 4.000 €." data-en="Every euro goes to the trip and the supplies. Our goal is €4,000.">Cada euro va al viaje y al material. Queremos llegar a 4.000 €.</p>
+                        <span class="help-link" data-es="Ir a GoFundMe" data-en="Go to GoFundMe">Ir a GoFundMe</span>
+                    </a>
+                    <a class="help-item" href="#contacto" data-prefill="material">
+                        <h3 data-es="Dona material" data-en="Donate supplies">Dona material</h3>
+                        <p data-es="Cuadernos, libros, mochilas, ropa de abrigo o mantas. Escríbenos y pasamos a recogerlo." data-en="Notebooks, books, backpacks, warm clothes or blankets. Write to us and we'll come and pick it up.">Cuadernos, libros, mochilas, ropa de abrigo o mantas. Escríbenos y pasamos a recogerlo.</p>
+                        <span class="help-link" data-es="Escribirnos" data-en="Write to us">Escribirnos</span>
+                    </a>
+                    <a class="help-item" href="#sponsors">
+                        <h3 data-es="Patrocina como empresa" data-en="Sponsor as a company">Patrocina como empresa</h3>
+                        <p data-es="Tu aportación cubre el viaje y el material, y tu marca viaja con nosotros." data-en="Your contribution covers the trip and the supplies, and your brand travels with us.">Tu aportación cubre el viaje y el material, y tu marca viaja con nosotros.</p>
+                        <span class="help-link" data-es="Ver patrocinio" data-en="See sponsorship">Ver patrocinio</span>
+                    </a>
+                    <a class="help-item" href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">
+                        <h3 data-es="Compártelo" data-en="Share it">Compártelo</h3>
+                        <p data-es="Síguenos y enseña la campaña a quien pueda ayudar." data-en="Follow us and show the campaign to anyone who can help.">Síguenos y enseña la campaña a quien pueda ayudar.</p>
+                        <span class="help-link">@avispasracing</span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- ===== COUNTDOWN STRIP ===== -->
-        <section class="countdown-strip" aria-label="Cuenta atrás">
-            <div class="container countdown-inner">
-                <span class="cd-title" data-es="Salida · 6 feb 2027" data-en="Departure · 6 Feb 2027">Salida · 6 feb 2027</span>
-                <div class="countdown-digits">
-                    <div class="cd"><span id="cd-d">000</span><small data-es="días" data-en="days">días</small></div>
-                    <span class="cd-sep">:</span>
-                    <div class="cd"><span id="cd-h">00</span><small data-es="hrs" data-en="hrs">hrs</small></div>
-                    <span class="cd-sep">:</span>
-                    <div class="cd"><span id="cd-m">00</span><small data-es="min" data-en="min">min</small></div>
-                    <span class="cd-sep">:</span>
-                    <div class="cd"><span id="cd-s">00</span><small data-es="seg" data-en="sec">seg</small></div>
+        <!-- ===== ENTREGAS ===== -->
+        <section class="section" id="entregas">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-es="Así son las entregas." data-en="This is what the deliveries look like.">Así son las entregas.</h2>
+                    <p data-es="Fotos de ediciones anteriores de UniRaid. En febrero subiremos las nuestras." data-en="Photos from previous UniRaid editions. We'll post ours in February.">Fotos de ediciones anteriores de UniRaid. En febrero subiremos las nuestras.</p>
                 </div>
-                <span class="cd-date">06 · 02 · 2027</span>
-            </div>
-        </section>
-
-        <!-- ===== LA CAUSA: POR QUÉ LO HACEMOS ===== -->
-        <section id="cause" class="section cause-section" aria-labelledby="cause-title">
-            <div class="container">
-                <div class="cause-hero">
-                    <figure class="cause-photo reveal">
-                        <img src="assets/images/solidarity-cargo.jpg" alt="Niños de una escuela rural de Marruecos levantando la mano en clase, con mochilas donadas sobre los pupitres" loading="lazy" width="1280" height="851">
-                    </figure>
-                    <div class="cause-text">
-                        <span class="kicker reveal" data-es="La causa · Por qué lo hacemos" data-en="The cause · Why we do it">La causa · Por qué lo hacemos</span>
-                        <h2 id="cause-title" class="section-heading reveal" data-es="No corremos para ganar. Corremos para llegar." data-en="We don't race to win. We race to get there.">No corremos para ganar. Corremos para llegar.</h2>
-                        <p class="cause-lead reveal" data-es="En muchas aldeas del sur de Marruecos, lejos de las ciudades, las escuelas funcionan con lo justo: faltan cuadernos, lápices, libros y mochilas, y en invierno las noches del desierto son frías. La ayuda casi nunca llega hasta allí, porque llegar es lo difícil." data-en="In many villages of southern Morocco, far from the cities, schools get by with the bare minimum: notebooks, pencils, books and backpacks are scarce, and winter nights in the desert are cold. Aid rarely reaches them, because getting there is the hard part.">En muchas aldeas del sur de Marruecos, lejos de las ciudades, las escuelas funcionan con lo justo: faltan cuadernos, lápices, libros y mochilas, y en invierno las noches del desierto son frías. La ayuda casi nunca llega hasta allí, porque llegar es lo difícil.</p>
-                        <p class="cause-lead reveal" data-es="Nosotros tenemos un coche, una ruta que pasa justo por esas aldeas y mucha gente dispuesta a ayudar. Sería absurdo cruzar 3.000 km con el maletero vacío. Por eso Avispas Racing existe: para convertir una aventura entre amigos en algo que importe a otros." data-en="We have a car, a route that passes right through those villages, and plenty of people willing to help. Crossing 3,000 km with an empty boot would make no sense. That is why Avispas Racing exists: to turn an adventure between friends into something that matters to others.">Nosotros tenemos un coche, una ruta que pasa justo por esas aldeas y mucha gente dispuesta a ayudar. Sería absurdo cruzar 3.000 km con el maletero vacío. Por eso Avispas Racing existe: para convertir una aventura entre amigos en algo que importe a otros.</p>
-                    </div>
-                </div>
-
-                <div class="cause-reasons">
-                    <article class="cause-reason glass-surface reveal">
-                        <svg class="cause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5zM4 19.5A2 2 0 0 0 6 22h13"/></svg>
-                        <h3 data-es="Estudiar no debería depender de dónde naces" data-en="Learning shouldn't depend on where you're born">Estudiar no debería depender de dónde naces</h3>
-                        <p data-es="Un cuaderno, una mochila o un libro marcan la diferencia entre ir a clase con lo necesario o sin nada. Por eso la mayor parte de lo que llevamos es material escolar." data-en="A notebook, a backpack or a book is the difference between going to class prepared or with nothing. That is why most of what we carry is school supplies.">Un cuaderno, una mochila o un libro marcan la diferencia entre ir a clase con lo necesario o sin nada. Por eso la mayor parte de lo que llevamos es material escolar.</p>
-                    </article>
-                    <article class="cause-reason glass-surface reveal">
-                        <svg class="cause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>
-                        <h3 data-es="Ayuda que llega de verdad" data-en="Aid that actually arrives">Ayuda que llega de verdad</h3>
-                        <p data-es="Sin intermediarios ni envíos: lo cargamos en nuestro Peugeot 205 y lo entregamos en mano, junto a la organización de UniRaid, que lleva más de 35 años recorriendo estas zonas." data-en="No middlemen, no shipping: we load it into our Peugeot 205 and hand it over in person, alongside UniRaid, who have been travelling these areas for over 35 years.">Sin intermediarios ni envíos: lo cargamos en nuestro Peugeot 205 y lo entregamos en mano, junto a la organización de UniRaid, que lleva más de 35 años recorriendo estas zonas.</p>
-                    </article>
-                    <article class="cause-reason glass-surface reveal">
-                        <svg class="cause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3.5 5 7.5-2 5-9 9.5-9 9.5z"/></svg>
-                        <h3 data-es="Cada kilómetro cuenta para alguien" data-en="Every kilometre counts for someone">Cada kilómetro cuenta para alguien</h3>
-                        <p data-es="Somos dos amigos con ganas de aventura, pero si vamos a cruzar el desierto queremos que valga la pena. Rendimos cuentas de todo en Instagram: lo que recogemos, lo que gastamos y lo que entregamos." data-en="We are two friends who love adventure, but if we are crossing the desert we want it to be worth it. We report everything on Instagram: what we collect, what we spend and what we deliver.">Somos dos amigos con ganas de aventura, pero si vamos a cruzar el desierto queremos que valga la pena. Rendimos cuentas de todo en Instagram: lo que recogemos, lo que gastamos y lo que entregamos.</p>
-                    </article>
-                </div>
-
-                <div class="cause-help glass-surface reveal">
-                    <div class="cause-help-head">
-                        <h3 data-es="Cómo puedes ayudar" data-en="How you can help">Cómo puedes ayudar</h3>
-                        <p data-es="Lo que llevamos: cuadernos, lápices y material escolar, libros, mochilas, ropa de abrigo y mantas." data-en="What we carry: notebooks, pencils and school supplies, books, backpacks, warm clothes and blankets.">Lo que llevamos: cuadernos, lápices y material escolar, libros, mochilas, ropa de abrigo y mantas.</p>
-                    </div>
-                    <div class="cause-actions">
-                        <a class="cause-action" href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener"><strong data-es="Dona en GoFundMe" data-en="Donate on GoFundMe">Dona en GoFundMe</strong><span data-es="Cada euro va al viaje y al material" data-en="Every euro goes to the trip and supplies">Cada euro va al viaje y al material</span></a>
-                        <a class="cause-action" href="#contact"><strong data-es="Dona material" data-en="Donate supplies">Dona material</strong><span data-es="Escríbenos y lo recogemos" data-en="Message us and we'll collect it">Escríbenos y lo recogemos</span></a>
-                        <a class="cause-action" href="#sponsors"><strong data-es="Patrocina" data-en="Sponsor us">Patrocina</strong><span data-es="Tu marca, al servicio de la causa" data-en="Your brand, serving the cause">Tu marca, al servicio de la causa</span></a>
-                        <a class="cause-action" href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener"><strong data-es="Compártelo" data-en="Share it">Compártelo</strong><span data-es="Síguenos en @avispasracing" data-en="Follow @avispasracing">Síguenos en @avispasracing</span></a>
-                    </div>
+                <div class="gallery">
+                    <img class="g-wide" src="assets/images/gofundme-5.jpg" alt="Grupo de niños y voluntarios en una aldea del desierto" loading="lazy">
+                    <img class="g-tall" src="assets/images/ur-kids-balls.jpg" alt="Niños con balones nuevos para el recreo" loading="lazy">
+                    <img src="assets/images/gofundme-4.jpg" alt="Reparto de bolsas con material dentro de una jaima" loading="lazy">
+                    <img src="assets/images/gofundme-3.jpg" alt="Niños junto a un coche del rally cargado de material" loading="lazy">
+                    <img src="assets/images/uniraid-locals.jpg" alt="Dos personas de la zona sentadas en la arena del desierto" loading="lazy">
                 </div>
             </div>
         </section>
 
-        <!-- ===== PILOTOS + HISTORIA DE QUÉ ES EL PROYECTO (JUSTO DEBAJO DEL RELOJ) ===== -->
-        <section id="team" class="section section-elevated">
-            <div class="container">
-                <div class="project-story-box glass-surface reveal">
-                    <h3 data-es="¿Qué es Avispas Racing y UniRaid?" data-en="What is Avispas Racing & UniRaid?">¿Qué es Avispas Racing y UniRaid?</h3>
-                    <p data-es="Avispas Racing es nuestra aventura solidaria para participar en UniRaid, el rally universitario que cruza desde España hasta el desierto de Marruecos con coches clásicos de más de 20 años. Preparamos un Peugeot 205 para recorrer 3.000 km entre pistas, puertos del Atlas y dunas del Sahara, entregando en mano más de 40 kg de material escolar, libros y ropa a comunidades que lo necesitan." data-en="Avispas Racing is our charity expedition to compete in UniRaid, the university rally crossing from Spain to the Moroccan desert in 20+ year old classic cars. We are preparing a Peugeot 205 to cover 3,000 km across tracks, Atlas passes and Sahara dunes, delivering over 40 kg of school supplies, books and clothes directly to communities in need.">
-                        Avispas Racing es nuestra aventura solidaria para participar en UniRaid, el rally universitario que cruza desde España hasta el desierto de Marruecos con coches clásicos de más de 20 años. Preparamos un Peugeot 205 para recorrer 3.000 km entre pistas, puertos del Atlas y dunas del Sahara, entregando en mano más de 40 kg de material escolar, libros y ropa a comunidades que lo necesitan.
-                    </p>
+        <!-- ===== EMPRESAS / SPONSORS ===== -->
+        <section class="section section-alt" id="sponsors">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-es="Empresas que hacen posible el viaje." data-en="Companies that make the trip possible.">Empresas que hacen posible el viaje.</h2>
+                    <p data-es="Patrocinar es apoyar una causa solidaria: tu aportación cubre el viaje y el material que llevamos a las aldeas, y tu marca viaja con nosotros." data-en="Sponsoring means backing a charity cause: your contribution covers the trip and the supplies we bring to the villages, and your brand travels with us.">Patrocinar es apoyar una causa solidaria: tu aportación cubre el viaje y el material que llevamos a las aldeas, y tu marca viaja con nosotros.</p>
                 </div>
 
-                <div class="story-header">
-                    <div>
-                        <span class="kicker reveal" data-es="Pilotos" data-en="Drivers">Pilotos</span>
-                        <h2 class="section-heading reveal" data-es="Dos amigos, un taller y un reto hasta el Sahara." data-en="Two friends, a garage and a challenge to the Sahara.">Dos amigos, un taller y un reto hasta el Sahara.</h2>
-                    </div>
-                </div>
-
-                <div class="team-row">
-                    <article class="team-member glass-surface reveal">
-                        <div class="member-photo">
-                            <img src="assets/images/pilot-michail.jpg" alt="Michail Saridis, piloto de Avispas Racing" loading="lazy">
-                        </div>
-                        <div class="member-content">
-                            <h3>Michail Saridis</h3>
-                            <span class="member-role" data-es="Piloto · Mecánica y conducción" data-en="Driver · Mechanics & driving">Piloto · Mecánica y conducción</span>
-                            <p class="member-bio" data-es="Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas." data-en="Passionate about classic mechanics and 80s/90s cars. Behind the wheel of the Peugeot 205, he leads the garage build and technical driving over rocky tracks and soft dunes.">
-                                Apasionado de la mecánica clásica y los coches de los 80 y 90. Al volante del Peugeot 205, lidera la preparación en taller y la conducción técnica sobre pistas de piedra y dunas blandas.
-                            </p>
-                        </div>
-                    </article>
-
-                    <article class="team-member glass-surface reveal">
-                        <div class="member-photo">
-                            <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi, copiloto de Avispas Racing" loading="lazy">
-                        </div>
-                        <div class="member-content">
-                            <h3>Manuel Broggi</h3>
-                            <span class="member-role" data-es="Copiloto · Navegación y logística" data-en="Co-driver · Navigation & logistics">Copiloto · Navegación y logística</span>
-                            <p class="member-bio" data-es="Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa." data-en="In charge of roadbook navigation, desert compass orientation and sponsor relations. Manages the +40 kg aid collection and documents every stage.">
-                                Encargado del roadbook, orientación por brújula en el desierto y coordinación con empresas patrocinadoras. Gestiona la recogida de los +40 kg de material y documenta cada etapa.
-                            </p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== MISSION ===== -->
-        <section id="mission" class="section">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="kicker reveal" data-es="Solidaridad · Nuestra misión" data-en="Solidarity · Our mission">Solidaridad · Nuestra misión</span>
-                    <h2 class="section-heading reveal" data-es="Llevar lo que hace falta hasta donde no llega nadie." data-en="Delivering what is needed to places nobody reaches.">Llevar lo que hace falta hasta donde no llega nadie.</h2>
-                    <p class="section-lead reveal" data-es="Competimos, pero no corremos por un trofeo. Cada kilómetro de UniRaid sirve para llegar a escuelas y aldeas del sur de Marruecos a las que la ayuda casi nunca llega. Lo que se dona, se entrega en mano." data-en="We compete, but we are not racing for a trophy. Every UniRaid kilometre gets us to schools and villages in southern Morocco that aid rarely reaches. Everything donated is handed over in person.">Competimos, pero no corremos por un trofeo. Cada kilómetro de UniRaid sirve para llegar a escuelas y aldeas del sur de Marruecos a las que la ayuda casi nunca llega. Lo que se dona, se entrega en mano.</p>
-                </div>
-
-                <div class="impact-strip reveal">
-                    <div class="impact-stat"><strong>+40 kg</strong><span data-es="de material escolar, ropa y mantas" data-en="of school supplies, clothes and blankets">de material escolar, ropa y mantas</span></div>
-                    <div class="impact-stat"><strong>100%</strong><span data-es="entregado en mano, sin intermediarios" data-en="handed over in person, no middlemen">entregado en mano, sin intermediarios</span></div>
-                    <div class="impact-stat"><strong>+35</strong><span data-es="años de UniRaid ayudando en el sur de Marruecos" data-en="years of UniRaid supporting southern Morocco">años de UniRaid ayudando en el sur de Marruecos</span></div>
-                </div>
-
-                <div class="mission-editorial">
-                    <article class="mission-card glass-surface reveal">
-                        <figure class="mission-media">
-                            <img src="assets/images/ur-donations-unload.jpg" alt="Voluntarios descargando cajas de material donado en un pueblo de Marruecos" loading="lazy">
-                        </figure>
-                        <div class="mission-body">
-                            <span class="card-num">01</span>
-                            <h3 data-es="Mínimo 40 kg de material" data-en="Minimum 40 kg of supplies">Mínimo 40 kg de material</h3>
-                            <p data-es="Recogemos libros, cuadernos, material escolar, ropa de abrigo y mantas para aldeas remotas del desierto." data-en="We collect books, notebooks, school supplies, warm clothing and blankets for remote desert villages.">Recogemos libros, cuadernos, material escolar, ropa de abrigo y mantas para aldeas remotas del desierto.</p>
-                        </div>
-                    </article>
-
-                    <article class="mission-card glass-surface reveal">
-                        <figure class="mission-media">
-                            <img src="assets/images/gofundme-3.jpg" alt="Equipo de UniRaid entregando ayuda en mano a niños en pleno desierto del Sahara" loading="lazy">
-                        </figure>
-                        <div class="mission-body">
-                            <span class="card-num">02</span>
-                            <h3 data-es="Entrega directa, cara a cara" data-en="Direct, face-to-face delivery">Entrega directa, cara a cara</h3>
-                            <p data-es="Sin intermediarios. Cruzamos las dunas y entregamos cada caja en persona en cada escuela y pueblo de la ruta." data-en="No middlemen. We cross the dunes and personally hand over every box to each school and village.">Sin intermediarios. Cruzamos las dunas y entregamos cada caja en persona en cada escuela y pueblo de la ruta.</p>
-                        </div>
-                    </article>
-
-                    <article class="mission-card glass-surface reveal">
-                        <figure class="mission-media">
-                            <img src="assets/images/car-hero.jpg" alt="Nuestro Peugeot 205 número 60 en preparación en el taller" loading="lazy">
-                        </figure>
-                        <div class="mission-body">
-                            <span class="card-num">03</span>
-                            <h3 data-es="Transparencia total" data-en="Full transparency">Transparencia total</h3>
-                            <p data-es="Documentamos la preparación del Peugeot 205, cada gasto y cada kilómetro recorrido en tiempo real por Instagram." data-en="We document the Peugeot 205 build, every expense and every kilometer driven in real time on Instagram.">Documentamos la preparación del Peugeot 205, cada gasto y cada kilómetro recorrido en tiempo real por Instagram.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== PIZARRA BLANCA CON CHINCHETAS ROJAS, CUERDA E INSTAX ===== -->
-        <section id="route" class="section section-elevated">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="kicker reveal" data-es="Ruta" data-en="Route">Ruta</span>
-                    <h2 class="section-heading reveal" data-es="Paradas unidas por cuerda en la pizarra." data-en="Stops linked by string on the board.">Paradas unidas por cuerda en la pizarra.</h2>
-                </div>
-
-                <div class="white-pinboard-layout reveal">
-                    <!-- Pizarra blanca con chinchetas rojas y cuerda -->
-                    <div class="white-board" id="white-board">
-                        <svg class="string-rope-svg" id="string-rope-svg" aria-hidden="true">
-                            <polyline id="string-rope-line" fill="none" stroke="#D92B2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-
-                        <div class="instax-grid" id="instax-grid">
-                            <button type="button" class="instax-pin-btn active"
-                                data-badge="PARADA 01 · 0 KM"
-                                data-title="Barcelona · Salida"
-                                data-desc="Verificaciones en el taller, revisión del Peugeot 205 y carga de más de 40 kg de material solidario antes de salir hacia el sur."
-                                data-photos='["assets/images/ur-briefing.jpg", "assets/images/ur-start-team.jpg", "assets/images/ur-water-cheer.jpg"]'>
-                                <span class="red-pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/garage-prep.jpg" alt="Instax Barcelona" class="instax-photo">
-                                <span class="instax-caption">Barcelona</span>
-                                <span class="instax-sub">0 km</span>
-                            </button>
-
-                            <button type="button" class="instax-pin-btn"
-                                data-badge="PARADA 02 · 1.150 KM"
-                                data-title="Estrecho → Tánger"
-                                data-desc="Cruce en ferry hacia África, trámites de entrada y primeras pistas de tierra y piedra en Marruecos."
-                                data-photos='["assets/images/ur-roadbook.jpg", "assets/images/ur-push-sand.jpg", "assets/images/ur-digging.jpg"]'>
-                                <span class="red-pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/ur-first-tracks.jpg" alt="Instax Estrecho" class="instax-photo">
-                                <span class="instax-caption">Estrecho</span>
-                                <span class="instax-sub">1.150 km</span>
-                            </button>
-
-                            <button type="button" class="instax-pin-btn"
-                                data-badge="PARADA 03 · 1.850 KM"
-                                data-title="Cordillera del Atlas"
-                                data-desc="Puertos de montaña por encima de 2.000 metros con tramos fríos y pedregosos, repartiendo ropa de abrigo en aldeas de altura."
-                                data-photos='["assets/images/gofundme-6.jpg", "assets/images/uniraid-atlas.jpg", "assets/images/ur-red-dune.jpg"]'>
-                                <span class="red-pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/atlas-route.jpg" alt="Instax Atlas" class="instax-photo">
-                                <span class="instax-caption">Atlas</span>
-                                <span class="instax-sub">1.850 km</span>
-                            </button>
-
-                            <button type="button" class="instax-pin-btn"
-                                data-badge="PARADA 04 · 2.500 KM"
-                                data-title="Sahara · Erg Chebbi"
-                                data-desc="Navegación con roadbook y brújula por zonas desérticas y entrega directa de material escolar y libros a niños."
-                                data-photos='["assets/images/ur-kids-delivery.jpg", "assets/images/gofundme-4.jpg", "assets/images/ur-dune-climb.jpg"]'>
-                                <span class="red-pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/rally-dunes.jpg" alt="Instax Sahara" class="instax-photo">
-                                <span class="instax-caption">Sahara</span>
-                                <span class="instax-sub">2.500 km</span>
-                            </button>
-
-                            <button type="button" class="instax-pin-btn"
-                                data-badge="PARADA 05 · 3.000 KM"
-                                data-title="Marrakech · Meta"
-                                data-desc="Llegada final tras completar el recorrido por el desierto y compartir el cierre del raid con todos los equipos."
-                                data-photos='["assets/images/ur-campfire.jpg", "assets/images/uniraid-celebration.jpg", "assets/images/ur-finish-arch.jpg"]'>
-                                <span class="red-pushpin" aria-hidden="true"></span>
-                                <img src="assets/images/uniraid-finish.jpg" alt="Instax Marrakech" class="instax-photo">
-                                <span class="instax-caption">Marrakech</span>
-                                <span class="instax-sub">3.000 km</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta aparte con la descripción y más fotos de la parada -->
-                    <aside class="stop-separate-card glass-surface" id="stop-separate-card" aria-live="polite">
-                        <span class="stop-card-badge" id="card-stop-badge">PARADA 01 · 0 KM</span>
-                        <h3 id="card-stop-title">Barcelona · Salida</h3>
-                        <p id="card-stop-desc">Verificaciones en el taller, revisión del Peugeot 205 y carga de más de 40 kg de material solidario antes de salir hacia el sur.</p>
-                        <div class="stop-extra-photos" id="card-stop-photos">
-                            <img src="assets/images/ur-briefing.jpg" alt="Barcelona · Salida foto 1" loading="lazy">
-                            <img src="assets/images/ur-start-team.jpg" alt="Barcelona · Salida foto 2" loading="lazy">
-                            <img src="assets/images/ur-water-cheer.jpg" alt="Barcelona · Salida foto 3" loading="lazy">
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== BUZÓN COLOR ARENA CON MOTION GRAPHICS ===== -->
-        <section id="suggestions" class="mailbox-motion-section">
-            <div class="container">
-                <div class="sand-motion-box reveal" id="sand-motion-box">
-                    <span class="motion-ripple" aria-hidden="true"></span>
-
-                    <div class="mailbox-header-mg">
-                        <div class="mail-slot-anim" id="mail-slot-anim" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h9"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="M19 16v6"/><path d="M16 19h6"/></svg>
-                        </div>
-                        <div>
-                            <h3 data-es="Buzón de sugerencias" data-en="Suggestion mailbox">Buzón de sugerencias</h3>
-                            <p data-es="Propón algo para añadir al coche o llevar al viaje" data-en="Suggest something to add to the car or pack for the trip">Propón algo para añadir al coche o llevar al viaje</p>
-                        </div>
-                    </div>
-
-                    <form class="mailbox-mg-form" id="mailbox-mg-form">
-                        <input type="text" id="mailbox-mg-input" class="mailbox-mg-input" placeholder="Ej: compresor 12V, cuadernos, linternas..." required maxlength="85">
-                        <button type="submit" class="mailbox-mg-btn">
-                            <span data-es="Enviar" data-en="Send">Enviar</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
-                        </button>
-                    </form>
-
-                    <div class="mailbox-mg-status" id="mailbox-mg-status" role="status"></div>
-                    <div class="mailbox-mg-tags" id="mailbox-mg-tags"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== SPONSORS ===== -->
-        <section id="sponsors" class="section section-elevated">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="kicker reveal" data-es="Patrocinio" data-en="Sponsorship">Patrocinio</span>
-                    <h2 class="section-heading reveal" data-es="Tu empresa en nuestro coche. Tu marca en el desierto." data-en="Your company on our car. Your brand in the desert.">Tu empresa en nuestro coche. Tu marca en el desierto.</h2>
-                    <p class="section-lead reveal" data-es="Patrocinar es apoyar una causa solidaria: tu aportación cubre el viaje y el material que llevamos a las aldeas, y tu marca viaja con nosotros." data-en="Sponsoring means backing a charity cause: your contribution covers the trip and the supplies we bring to the villages, and your brand travels with us.">Patrocinar es apoyar una causa solidaria: tu aportación cubre el viaje y el material que llevamos a las aldeas, y tu marca viaja con nosotros.</p>
-                </div>
-
-                <div class="sponsors-carousel reveal">
+                <div class="sponsors-carousel">
                     <div class="sponsors-carousel-head">
                         <h3 class="sponsors-carousel-title" data-es="Sponsors oficiales" data-en="Official sponsors">Sponsors oficiales</h3>
                         <button type="button" class="sponsors-pause" aria-pressed="false" aria-controls="sponsors-track">
@@ -1004,354 +207,211 @@
                     </div>
                     <div class="sponsors-mask">
                         <div class="sponsors-track" id="sponsors-track">
-                        <ul class="sponsor-group">
-                            <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="Lycée Français de Barcelone" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/redbull.svg" alt="Red Bull" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/unicef.svg" alt="UNICEF" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/michelin.svg" alt="Michelin" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/cruzroja.jpg" alt="Cruz Roja Española" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/motul.svg" alt="Motul" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/savethechildren.svg" alt="Save the Children" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/repsol.svg" alt="Repsol" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="Caritas International" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/peugeot.png" alt="Peugeot" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/greenpeace.svg" alt="Greenpeace" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/bfgoodrich.svg" alt="BFGoodrich" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/brembo.svg" alt="Brembo" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/castrol.svg" alt="Castrol" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/sparco.png" alt="Sparco" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/bosch.svg" alt="Bosch" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/pirelli.svg" alt="Pirelli" loading="lazy" decoding="async"></li>
-                        </ul>
-                        <ul class="sponsor-group" aria-hidden="true">
-                            <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/redbull.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/unicef.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/michelin.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/cruzroja.jpg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/motul.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/savethechildren.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/repsol.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/peugeot.png" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/greenpeace.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/bfgoodrich.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/brembo.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/castrol.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/sparco.png" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/bosch.svg" alt="" loading="lazy" decoding="async"></li>
-                            <li class="sponsor-tile"><img src="assets/logos/pirelli.svg" alt="" loading="lazy" decoding="async"></li>
-                        </ul>
+                            <ul class="sponsor-group">
+                                <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="Lycée Français de Barcelone" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/redbull.svg" alt="Red Bull" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/unicef.svg" alt="UNICEF" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/michelin.svg" alt="Michelin" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/cruzroja.jpg" alt="Cruz Roja Española" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/motul.svg" alt="Motul" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/savethechildren.svg" alt="Save the Children" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/repsol.svg" alt="Repsol" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="Caritas International" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/peugeot.png" alt="Peugeot" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/greenpeace.svg" alt="Greenpeace" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/bfgoodrich.svg" alt="BFGoodrich" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/brembo.svg" alt="Brembo" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/castrol.svg" alt="Castrol" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/sparco.png" alt="Sparco" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/bosch.svg" alt="Bosch" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/pirelli.svg" alt="Pirelli" loading="lazy" decoding="async"></li>
+                            </ul>
+                            <ul class="sponsor-group" aria-hidden="true">
+                                <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/redbull.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/unicef.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/michelin.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/cruzroja.jpg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/motul.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/savethechildren.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/repsol.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/peugeot.png" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/greenpeace.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/bfgoodrich.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/brembo.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/castrol.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/sparco.png" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/bosch.svg" alt="" loading="lazy" decoding="async"></li>
+                                <li class="sponsor-tile"><img src="assets/logos/pirelli.svg" alt="" loading="lazy" decoding="async"></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
 
-                <div class="reach-banner glass-surface reveal">
-                    <div class="reach-item">
-                        <strong>@avispasracing</strong>
-                        <span data-es="Nuestro Instagram: preparación, ruta y entregas en directo" data-en="Our Instagram: build, route and deliveries live">Nuestro Instagram: preparación, ruta y entregas en directo</span>
-                    </div>
-                    <div class="reach-plus" aria-hidden="true">+</div>
-                    <div class="reach-item">
-                        <strong data-es="UniRaid · ~30.000 seguidores" data-en="UniRaid · ~30,000 followers">UniRaid · ~30.000 seguidores</strong>
-                        <span data-es="Los patrocinadores también aparecen en la cuenta oficial de UniRaid" data-en="Sponsors are also featured on the official UniRaid account">Los patrocinadores también aparecen en la cuenta oficial de UniRaid</span>
-                    </div>
-                </div>
-
-                <div class="tiers-grid">
-                    <div class="tier glass-surface reveal">
-                        <div class="tier-head">
-                            <span class="tier-name" data-es="Bronce" data-en="Bronze">Bronce</span>
-                            <span class="tier-price">100 — 300€</span>
-                        </div>
-                        <ul class="tier-list">
-                            <li data-es="Pegatina en aleta delantera/trasera" data-en="Sticker on front/rear fender">Pegatina en aleta delantera/trasera</li>
-                            <li data-es="Logo en Instagram de Avispas Racing y de UniRaid" data-en="Logo on Avispas Racing and UniRaid Instagram">Logo en Instagram de Avispas Racing y de UniRaid</li>
-                            <li data-es="Mención en stories y reels" data-en="Mention in stories & reels">Mención en stories y reels</li>
-                            <li data-es="Logo en la web oficial" data-en="Logo on official website">Logo en la web oficial</li>
+                <div class="tiers">
+                    <article class="tier">
+                        <h3 data-es="Bronce" data-en="Bronze">Bronce</h3>
+                        <p class="tier-price">100 – 300 €</p>
+                        <ul>
+                            <li data-es="Pegatina en aleta delantera o trasera" data-en="Sticker on the front or rear fender">Pegatina en aleta delantera o trasera</li>
+                            <li data-es="Logo en el Instagram de Avispas Racing y de UniRaid" data-en="Logo on the Avispas Racing and UniRaid Instagram">Logo en el Instagram de Avispas Racing y de UniRaid</li>
+                            <li data-es="Mención en stories y reels" data-en="Mention in stories and reels">Mención en stories y reels</li>
+                            <li data-es="Logo en esta web" data-en="Logo on this website">Logo en esta web</li>
                         </ul>
-                        <a href="#contact" class="tier-btn" data-es="Elegir Bronce" data-en="Choose Bronze">Elegir Bronce</a>
-                    </div>
-
-                    <div class="tier tier-highlight glass-surface reveal">
-                        <div class="tier-tag" data-es="Más elegido" data-en="Most popular">Más elegido</div>
-                        <div class="tier-head">
-                            <span class="tier-name" data-es="Oro" data-en="Gold">Oro</span>
-                            <span class="tier-price">500 — 1.000€</span>
-                        </div>
-                        <ul class="tier-list">
+                        <a href="#contacto" class="btn btn-outline" data-prefill="sponsor-bronze" data-es="Elegir Bronce" data-en="Choose Bronze">Elegir Bronce</a>
+                    </article>
+                    <article class="tier tier-strong">
+                        <h3 data-es="Oro" data-en="Gold">Oro</h3>
+                        <p class="tier-price">500 – 1.000 €</p>
+                        <ul>
                             <li data-es="Todo lo del plan Bronce" data-en="Everything in Bronze">Todo lo del plan Bronce</li>
-                            <li data-es="Vinilo grande en puerta lateral del 205" data-en="Large vinyl on side door of the 205">Vinilo grande en puerta lateral del 205</li>
+                            <li data-es="Vinilo grande en la puerta lateral del 205" data-en="Large vinyl on the side door of the 205">Vinilo grande en la puerta lateral del 205</li>
                             <li data-es="Vídeo dedicado desde el desierto" data-en="Dedicated video from the desert">Vídeo dedicado desde el desierto</li>
                             <li data-es="Contenido exclusivo para tu marca" data-en="Exclusive content for your brand">Contenido exclusivo para tu marca</li>
-                            <li data-es="Presencia en el vídeo-resumen" data-en="Presence in the recap film">Presencia en el vídeo-resumen</li>
+                            <li data-es="Presencia en el vídeo resumen" data-en="Presence in the recap film">Presencia en el vídeo resumen</li>
                         </ul>
-                        <a href="#contact" class="tier-btn tier-btn-fill" data-es="Elegir Oro" data-en="Choose Gold">Elegir Oro</a>
-                    </div>
-
-                    <div class="tier glass-surface reveal">
-                        <div class="tier-head">
-                            <span class="tier-name" data-es="Platino" data-en="Platinum">Platino</span>
-                            <span class="tier-price">1.000€+</span>
-                        </div>
-                        <ul class="tier-list">
+                        <a href="#contacto" class="btn btn-primary" data-prefill="sponsor-gold" data-es="Elegir Oro" data-en="Choose Gold">Elegir Oro</a>
+                    </article>
+                    <article class="tier">
+                        <h3 data-es="Platino" data-en="Platinum">Platino</h3>
+                        <p class="tier-price">1.000 € +</p>
+                        <ul>
                             <li data-es="Todo lo del plan Oro" data-en="Everything in Gold">Todo lo del plan Oro</li>
-                            <li data-es="Macro-logo principal en todo el capó" data-en="Main macro-logo across the hood">Macro-logo principal en todo el capó</li>
-                            <li data-es="Parasol delantero + co-branding" data-en="Windshield banner + co-branding">Parasol delantero + co-branding</li>
-                            <li data-es="Naming del equipo (Avispas x Marca)" data-en="Team naming rights">Naming del equipo (Avispas x Marca)</li>
-                            <li data-es="Derechos de uso publicitario del material" data-en="Advertising rights to footage">Derechos de uso publicitario del material</li>
+                            <li data-es="Logo principal en todo el capó" data-en="Main logo across the bonnet">Logo principal en todo el capó</li>
+                            <li data-es="Parasol delantero con tu marca" data-en="Windscreen banner with your brand">Parasol delantero con tu marca</li>
+                            <li data-es="Nombre del equipo: Avispas x tu marca" data-en="Team name: Avispas x your brand">Nombre del equipo: Avispas x tu marca</li>
+                            <li data-es="Derechos de uso publicitario del material grabado" data-en="Advertising rights to the footage">Derechos de uso publicitario del material grabado</li>
                         </ul>
-                        <a href="#contact" class="tier-btn" data-es="Elegir Platino" data-en="Choose Platinum">Elegir Platino</a>
-                    </div>
+                        <a href="#contacto" class="btn btn-outline" data-prefill="sponsor-platinum" data-es="Elegir Platino" data-en="Choose Platinum">Elegir Platino</a>
+                    </article>
                 </div>
-
-                <div class="donate-banner glass-surface reveal">
-                    <div>
-                        <h3 data-es="¿Particular? Cada euro suma." data-en="Individual? Every euro counts.">¿Particular? Cada euro suma.</h3>
-                        <p data-es="Aporta directamente en nuestra campaña oficial de GoFundMe y ayúdanos a alcanzar los 4.000 €." data-en="Contribute directly to our official GoFundMe campaign and help us reach €4,000.">Aporta directamente en nuestra campaña oficial de GoFundMe y ayúdanos a alcanzar los 4.000 €.</p>
-                    </div>
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn-glass-primary">
-                        <span data-es="Ir a GoFundMe" data-en="Go to GoFundMe">Ir a GoFundMe</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-                    </a>
-                </div>
+                <p class="note" data-es="Los patrocinadores también salen en la cuenta oficial de UniRaid, con unos 30.000 seguidores." data-en="Sponsors are also featured on the official UniRaid account, which has around 30,000 followers.">Los patrocinadores también salen en la cuenta oficial de UniRaid, con unos 30.000 seguidores.</p>
             </div>
         </section>
 
-        <!-- ===== GALLERY ===== -->
-        <section id="gallery" class="section">
-            <div class="container">
-                <div class="section-intro">
-                    <span class="kicker reveal" data-es="Galería" data-en="Gallery">Galería</span>
-                    <h2 class="section-heading reveal" data-es="Así se vive el rally desde dentro." data-en="Experiencing the rally from the inside.">Así se vive el rally desde dentro.</h2>
+        <!-- ===== RUTA (secundaria) ===== -->
+        <section class="section" id="ruta">
+            <div class="wrap split split-reverse">
+                <div class="split-text">
+                    <h2 data-es="El rally es cómo llegamos." data-en="The rally is how we get there.">El rally es cómo llegamos.</h2>
+                    <p data-es="UniRaid es un rally universitario con coches de más de 20 años que cruza de España al desierto de Marruecos. Su ruta pasa por aldeas a las que un envío normal no llega, y cada equipo lleva material para ellas." data-en="UniRaid is a university rally for cars over 20 years old that crosses from Spain to the Moroccan desert. Its route goes through villages a normal shipment never reaches, and every team carries supplies for them.">UniRaid es un rally universitario con coches de más de 20 años que cruza de España al desierto de Marruecos. Su ruta pasa por aldeas a las que un envío normal no llega, y cada equipo lleva material para ellas.</p>
+                    <ol class="route">
+                        <li><span class="route-km">0 km</span> <span data-es="Barcelona · salida" data-en="Barcelona · start">Barcelona · salida</span></li>
+                        <li><span class="route-km">1.150 km</span> <span data-es="Estrecho de Gibraltar" data-en="Strait of Gibraltar">Estrecho de Gibraltar</span></li>
+                        <li><span class="route-km">1.850 km</span> <span data-es="Montañas del Atlas" data-en="Atlas Mountains">Montañas del Atlas</span></li>
+                        <li><span class="route-km">2.500 km</span> <span data-es="Sahara · entregas en aldeas" data-en="Sahara · village deliveries">Sahara · entregas en aldeas</span></li>
+                        <li><span class="route-km">3.000 km</span> <span data-es="Marrakech · llegada" data-en="Marrakech · finish">Marrakech · llegada</span></li>
+                    </ol>
                 </div>
-
-                <div class="bento-gallery">
-                    <figure class="bento-item bento-wide glass-surface reveal">
-                        <img src="assets/images/gofundme-5.jpg" alt="Encuentro solidario con niños en una aldea del desierto marroquí" loading="lazy">
-                        <figcaption data-es="Entrega en aldeas del desierto" data-en="Deliveries in desert villages">Entrega en aldeas del desierto</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/ur-gifts.jpg" alt="Participantes de UniRaid entregando regalos a niños de un pueblo" loading="lazy">
-                        <figcaption data-es="Regalos en mano" data-en="Gifts, by hand">Regalos en mano</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/ur-kids-balls.jpg" alt="Niños marroquíes sonriendo con balones donados" loading="lazy">
-                        <figcaption data-es="Balones para el recreo" data-en="Balls for playtime">Balones para el recreo</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/ur-carry-box.jpg" alt="Voluntario cargando una caja de material donado" loading="lazy">
-                        <figcaption data-es="Cada caja, en persona" data-en="Every box, in person">Cada caja, en persona</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/uniraid-locals.jpg" alt="Habitantes de la zona junto a la pista del rally en el desierto" loading="lazy">
-                        <figcaption data-es="Gente del desierto" data-en="People of the desert">Gente del desierto</figcaption>
-                    </figure>
-                    <figure class="bento-item bento-wide glass-surface reveal">
-                        <img src="assets/images/ur-peugeot205-dunes.jpg" alt="Peugeot 205 de UniRaid en las dunas con su equipo al atardecer" loading="lazy">
-                        <figcaption data-es="Un 205 como el nuestro" data-en="A 205 just like ours">Un 205 como el nuestro</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/uniraid-dunes.jpg" alt="Coche clásico blanco cruzando las dunas durante UniRaid" loading="lazy">
-                        <figcaption data-es="Dunas del Sahara" data-en="Sahara dunes">Dunas del Sahara</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/ur-desert-camp.jpg" alt="Campamento de UniRaid entre las dunas del Sahara" loading="lazy">
-                        <figcaption data-es="Campamento en las dunas" data-en="Camp in the dunes">Campamento en las dunas</figcaption>
-                    </figure>
-                    <figure class="bento-item glass-surface reveal">
-                        <img src="assets/images/uniraid-red-car.jpg" alt="Coche clásico rojo rodando frente a las dunas" loading="lazy">
-                        <figcaption data-es="Clásicos de +20 años" data-en="20+ year old classics">Clásicos de +20 años</figcaption>
-                    </figure>
-                </div>
-                <p class="gallery-credit" data-es="Fotos de ediciones anteriores: UniRaid (uniraid.org)" data-en="Photos from past editions: UniRaid (uniraid.org)">Fotos de ediciones anteriores: UniRaid (uniraid.org)</p>
+                <figure class="split-media">
+                    <img src="assets/images/ur-peugeot205-hero.jpg" alt="Un Peugeot 205 del rally sobre una pista de piedra en Marruecos" loading="lazy" width="2000" height="1334">
+                </figure>
             </div>
         </section>
 
-        <!-- ===== CONTACT (CON OPCIÓN DE NO COLABORACIÓN · SOLO PREGUNTA) ===== -->
-        <section id="contact" class="section section-elevated">
-            <div class="container">
-                <div class="contact-layout">
-                    <div class="contact-left reveal">
-                        <span class="kicker" data-es="Contacto" data-en="Contact">Contacto</span>
-                        <h2 class="section-heading" data-es="Hablemos de patrocinio o dudas." data-en="Let's talk sponsorship or questions.">Hablemos de patrocinio o dudas.</h2>
-                        <p data-es="Si representas a una empresa, quieres colaborar o simplemente tienes una pregunta, escríbenos directamente." data-en="If you represent a company, want to collaborate or simply have a question, reach out directly.">Si representas a una empresa, quieres colaborar o simplemente tienes una pregunta, escríbenos directamente.</p>
-                        <div class="contact-links">
-                            <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener" class="c-link">
-                                <span>Instagram</span>
-                                <span class="c-link-handle">@avispasracing</span>
-                            </a>
-                            <a href="mailto:broggimanuel@gmail.com" class="c-link">
-                                <span>Email</span>
-                                <span class="c-link-handle">broggimanuel@gmail.com</span>
-                            </a>
-                            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="c-link">
-                                <span>GoFundMe</span>
-                                <span class="c-link-handle">gofund.me/cc8a4b1bc</span>
-                            </a>
+        <!-- ===== EQUIPO (secundaria) ===== -->
+        <section class="section section-alt" id="equipo">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-es="Somos dos amigos de Barcelona." data-en="We're two friends from Barcelona.">Somos dos amigos de Barcelona.</h2>
+                    <p data-es="Si vamos a cruzar el desierto, queremos que sirva para algo." data-en="If we're going to cross the desert, we want it to be worth something.">Si vamos a cruzar el desierto, queremos que sirva para algo.</p>
+                </div>
+                <div class="team">
+                    <div class="person">
+                        <img src="assets/images/pilot-michail.jpg" alt="Michail Saridis" width="128" height="128" loading="lazy">
+                        <div>
+                            <h3>Michail Saridis</h3>
+                            <p class="person-role" data-es="Piloto · mecánica y conducción" data-en="Driver · mechanics and driving">Piloto · mecánica y conducción</p>
+                            <p data-es="Prepara el Peugeot 205 en el taller y conduce en las pistas de piedra y las dunas." data-en="Gets the Peugeot 205 ready in the garage and drives it on the stone tracks and dunes.">Prepara el Peugeot 205 en el taller y conduce en las pistas de piedra y las dunas.</p>
                         </div>
                     </div>
-
-                    <div class="contact-right glass-surface reveal">
-                        <form class="contact-form" id="contact-form" method="POST" novalidate
-                            data-endpoint="https://script.google.com/macros/s/AKfycbzwGMCkq5KMqLed6conqENFdkAl3K6Ma6DIuy_ivfTaSUR0L-UIOh0OtTTGkstDqP_n/exec">
-                            <div class="hp-field" aria-hidden="true">
-                                <label for="f-website">Website</label>
-                                <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
-                            </div>
-                            <div class="field">
-                                <label for="f-name" data-es="Nombre / Empresa" data-en="Name / Company">Nombre / Empresa</label>
-                                <input type="text" id="f-name" name="name" required autocomplete="organization">
-                            </div>
-                            <div class="field">
-                                <label for="f-email">Email</label>
-                                <input type="email" id="f-email" name="email" required autocomplete="email">
-                            </div>
-                            <div class="field">
-                                <label for="f-type" data-es="Tipo de contacto" data-en="Contact type">Tipo de contacto</label>
-                                <select id="f-type" name="type">
-                                    <option value="no-collab-question" data-es="No colaboración · Solo pregunta" data-en="No collaboration · Question only">No colaboración · Solo pregunta</option>
-                                    <option value="sponsor-bronze" data-es="Sponsor Bronce (100–300€)" data-en="Bronze Sponsor (100–300€)">Sponsor Bronce (100–300€)</option>
-                                    <option value="sponsor-gold" data-es="Sponsor Oro (500–1.000€)" data-en="Gold Sponsor (500–1,000€)">Sponsor Oro (500–1,000€)</option>
-                                    <option value="sponsor-platinum" data-es="Sponsor Platino (1.000€+)" data-en="Platinum Sponsor (1,000€+)">Sponsor Platino (1.000€+)</option>
-                                    <option value="material" data-es="Donación de material" data-en="Material donation">Donación de material</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="f-msg" data-es="Mensaje o pregunta" data-en="Message or question">Mensaje o pregunta</label>
-                                <textarea id="f-msg" name="message" rows="4" required></textarea>
-                            </div>
-                            <button type="submit" class="btn-glass-primary btn-full">
-                                <span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                            </button>
-                            <div class="form-status" id="form-status" role="status" aria-live="polite">
-                                <div class="form-ok" id="form-ok" hidden>
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
-                                    <div>
-                                        <strong data-es="¡Mensaje enviado correctamente!" data-en="Message sent successfully!">¡Mensaje enviado correctamente!</strong>
-                                        <span data-es="Gracias por escribirnos. Te responderemos lo antes posible." data-en="Thanks for reaching out. We'll get back to you as soon as possible.">Gracias por escribirnos. Te responderemos lo antes posible.</span>
-                                    </div>
-                                </div>
-                                <div class="form-error" id="form-error" hidden>
-                                    <strong data-es="No se pudo enviar el mensaje." data-en="The message couldn't be sent.">No se pudo enviar el mensaje.</strong>
-                                    <span data-es="Inténtalo de nuevo o escríbenos por email:" data-en="Please try again or email us:">Inténtalo de nuevo o escríbenos por email:</span>
-                                    <a href="#" id="form-error-mail" data-es="Abrir email" data-en="Open email">Abrir email</a>
-                                </div>
-                                <div class="form-invalid" id="form-invalid" hidden data-es="Revisa los campos: nombre, un email válido y el mensaje son obligatorios." data-en="Please check the fields: name, a valid email and a message are required.">Revisa los campos: nombre, un email válido y el mensaje son obligatorios.</div>
-                            </div>
-                        </form>
+                    <div class="person">
+                        <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi" width="128" height="128" loading="lazy">
+                        <div>
+                            <h3>Manuel Broggi</h3>
+                            <p class="person-role" data-es="Copiloto · navegación y logística" data-en="Co-driver · navigation and logistics">Copiloto · navegación y logística</p>
+                            <p data-es="Lleva el roadbook, coordina a las empresas y organiza la recogida del material." data-en="Runs the roadbook, coordinates with companies and organises the supply collection.">Lleva el roadbook, coordina a las empresas y organiza la recogida del material.</p>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACTO ===== -->
+        <section class="section" id="contacto">
+            <div class="wrap split contact">
+                <div class="split-text">
+                    <h2 data-es="Escríbenos." data-en="Write to us.">Escríbenos.</h2>
+                    <p data-es="Para donar material, patrocinar o preguntar lo que quieras. Contestamos nosotros mismos." data-en="To donate supplies, sponsor us or ask anything. We answer ourselves.">Para donar material, patrocinar o preguntar lo que quieras. Contestamos nosotros mismos.</p>
+                    <ul class="contact-links">
+                        <li><a href="mailto:broggimanuel@gmail.com">broggimanuel@gmail.com</a></li>
+                        <li><a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">Instagram · @avispasracing</a></li>
+                        <li><a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">GoFundMe · gofund.me/cc8a4b1bc</a></li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" id="contact-form" method="POST" novalidate
+                    data-endpoint="https://script.google.com/macros/s/AKfycbzwGMCkq5KMqLed6conqENFdkAl3K6Ma6DIuy_ivfTaSUR0L-UIOh0OtTTGkstDqP_n/exec">
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="f-website">Website</label>
+                        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="field">
+                        <label for="f-name" data-es="Nombre o empresa" data-en="Name or company">Nombre o empresa</label>
+                        <input type="text" id="f-name" name="name" required autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="f-email">Email</label>
+                        <input type="email" id="f-email" name="email" required autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="f-type" data-es="Motivo" data-en="Reason">Motivo</label>
+                        <select id="f-type" name="type">
+                            <option value="material" data-es="Quiero donar material" data-en="I want to donate supplies">Quiero donar material</option>
+                            <option value="no-collab-question" data-es="Tengo una pregunta" data-en="I have a question">Tengo una pregunta</option>
+                            <option value="sponsor-bronze" data-es="Patrocinio Bronce (100–300 €)" data-en="Bronze sponsorship (100–300 €)">Patrocinio Bronce (100–300 €)</option>
+                            <option value="sponsor-gold" data-es="Patrocinio Oro (500–1.000 €)" data-en="Gold sponsorship (500–1,000 €)">Patrocinio Oro (500–1.000 €)</option>
+                            <option value="sponsor-platinum" data-es="Patrocinio Platino (1.000 € +)" data-en="Platinum sponsorship (1,000 € +)">Patrocinio Platino (1.000 € +)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="f-msg" data-es="Mensaje" data-en="Message">Mensaje</label>
+                        <textarea id="f-msg" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><span data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</span></button>
+                    <div class="form-status" id="form-status" role="status" aria-live="polite">
+                        <div class="form-ok" id="form-ok" hidden>
+                            <strong data-es="Mensaje enviado." data-en="Message sent.">Mensaje enviado.</strong>
+                            <span data-es="Gracias por escribirnos. Te respondemos en unos días." data-en="Thanks for writing. We'll reply within a few days.">Gracias por escribirnos. Te respondemos en unos días.</span>
+                        </div>
+                        <div class="form-error" id="form-error" hidden>
+                            <strong data-es="No se pudo enviar el mensaje." data-en="The message couldn't be sent.">No se pudo enviar el mensaje.</strong>
+                            <span data-es="Inténtalo otra vez o escríbenos por email:" data-en="Try again or email us:">Inténtalo otra vez o escríbenos por email:</span>
+                            <a href="#" id="form-error-mail" data-es="Abrir email" data-en="Open email">Abrir email</a>
+                        </div>
+                        <div class="form-invalid" id="form-invalid" hidden data-es="Faltan datos: nombre, un email válido y el mensaje son obligatorios." data-en="Some details are missing: name, a valid email and a message are required.">Faltan datos: nombre, un email válido y el mensaje son obligatorios.</div>
+                    </div>
+                </form>
             </div>
         </section>
     </main>
 
-    <!-- ===== FOOTER ===== -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-row">
-                <div class="footer-brand">
-                    <span class="nav-brand brand-lockup brand-lockup-lg" role="img" aria-label="Avispas Racing">
-                        <svg class="brand-emblem" aria-hidden="true"><use href="#ar-emblem"/></svg>
-                        <span class="brand-word" aria-hidden="true">AVISPAS<span>RACING</span></span>
-                    </span>
-                    <p data-es="Rally solidario Barcelona → Marruecos · Salida 6 de febrero de 2027" data-en="Charity rally Barcelona → Morocco · Departure 6 February 2027">Rally solidario Barcelona → Marruecos · Salida 6 de febrero de 2027</p>
-                </div>
-                <div class="footer-links">
-                    <a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">Instagram</a>
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">GoFundMe</a>
-                    <a href="mailto:broggimanuel@gmail.com">Email</a>
-                </div>
+        <div class="wrap footer-row">
+            <div>
+                <p class="brand-word">AVISPAS<span>RACING</span></p>
+                <p data-es="Material escolar para el sur de Marruecos · UniRaid 2027" data-en="School supplies for southern Morocco · UniRaid 2027">Material escolar para el sur de Marruecos · UniRaid 2027</p>
             </div>
-            <div class="footer-bottom">
-                <span>© 2026 Avispas Racing</span>
-            </div>
+            <ul class="footer-links">
+                <li><a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">GoFundMe</a></li>
+                <li><a href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="mailto:broggimanuel@gmail.com">Email</a></li>
+            </ul>
         </div>
+        <p class="wrap footer-credit" data-es="© 2026 Avispas Racing · Fotos de ediciones anteriores: UniRaid (uniraid.org) · Los logos pertenecen a sus marcas." data-en="© 2026 Avispas Racing · Photos from previous editions: UniRaid (uniraid.org) · Logos belong to their owners.">© 2026 Avispas Racing · Fotos de ediciones anteriores: UniRaid (uniraid.org) · Los logos pertenecen a sus marcas.</p>
     </footer>
 
     <script src="script.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            /* Cuerda roja uniendo las chinchetas Instax en la pizarra blanca */
-            const board = document.getElementById('white-board');
-            const ropeLine = document.getElementById('string-rope-line');
-            const pins = Array.from(document.querySelectorAll('#instax-grid .instax-pin-btn'));
-            const cardBadge = document.getElementById('card-stop-badge');
-            const cardTitle = document.getElementById('card-stop-title');
-            const cardDesc = document.getElementById('card-stop-desc');
-            const cardPhotos = document.getElementById('card-stop-photos');
-
-            function drawRope() {
-                if (!board || !ropeLine || pins.length === 0) return;
-                const bRect = board.getBoundingClientRect();
-                const pts = pins.map(btn => {
-                    const pin = btn.querySelector('.red-pushpin');
-                    const r = (pin || btn).getBoundingClientRect();
-                    return `${(r.left - bRect.left + r.width / 2).toFixed(1)},${(r.top - bRect.top + r.height / 2).toFixed(1)}`;
-                });
-                ropeLine.setAttribute('points', pts.join(' '));
-            }
-
-            pins.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pins.forEach(p => p.classList.remove('active'));
-                    btn.classList.add('active');
-                    cardBadge.textContent = btn.dataset.badge;
-                    cardTitle.textContent = btn.dataset.title;
-                    cardDesc.textContent = btn.dataset.desc;
-
-                    const photos = JSON.parse(btn.dataset.photos || '[]');
-                    if (photos.length && cardPhotos) {
-                        cardPhotos.innerHTML = photos.map((src, i) =>
-                            `<img src="${src}" alt="${btn.dataset.title} foto ${i + 1}" loading="lazy">`
-                        ).join('');
-                    }
-                });
-            });
-
-            window.addEventListener('resize', drawRope);
-            setTimeout(drawRope, 250);
-
-            /* Buzón color arena con motion graphics */
-            const boxEl = document.getElementById('sand-motion-box');
-            const formEl = document.getElementById('mailbox-mg-form');
-            const inputEl = document.getElementById('mailbox-mg-input');
-            const statusEl = document.getElementById('mailbox-mg-status');
-            const tagsEl = document.getElementById('mailbox-mg-tags');
-            const KEY = 'avispas_mg_mailbox_v1';
-
-            let items = JSON.parse(localStorage.getItem(KEY) || 'null') || [
-                'Compresor 12V',
-                'Balones y cuadernos',
-                'Cinta americana'
-            ];
-
-            function renderTags() {
-                tagsEl.innerHTML = items.slice(-6).map(txt => {
-                    const safe = txt.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-                    return `<span class="mg-note-pill">${safe}</span>`;
-                }).join('');
-            }
-
-            formEl.addEventListener('submit', e => {
-                e.preventDefault();
-                const val = inputEl.value.trim();
-                if (!val) return;
-                items.push(val);
-                localStorage.setItem(KEY, JSON.stringify(items));
-                inputEl.value = '';
-                statusEl.textContent = '¡Enviado al buzón!';
-
-                boxEl.classList.remove('pulse-sent');
-                void boxEl.offsetWidth;
-                boxEl.classList.add('pulse-sent');
-
-                renderTags();
-            });
-
-            renderTags();
-        });
-    </script>
 </body>
 </html>
