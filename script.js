@@ -225,6 +225,26 @@ document.querySelectorAll('[data-prefill]').forEach(link => {
     }
 })();
 
+// ===== INSTAGRAM: vista previa de posts (embed oficial) =====
+(() => {
+    const grid = document.getElementById('ig-grid');
+    if (!grid) return;
+    const codes = (grid.dataset.posts || '').split(',').map(c => c.trim()).filter(c => /^[A-Za-z0-9_-]+$/.test(c));
+    if (!codes.length) return;
+    codes.forEach(code => {
+        const box = document.createElement('div');
+        box.className = 'ig-post';
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.instagram.com/p/${code}/embed/`;
+        frame.title = 'Post de Instagram de Avispas Racing';
+        frame.loading = 'lazy';
+        frame.setAttribute('scrolling', 'no');
+        box.appendChild(frame);
+        grid.appendChild(box);
+    });
+    grid.hidden = false;
+})();
+
 // ===== FORMULARIO → Google Apps Script (Sheets + email) =====
 const form = document.getElementById('contact-form');
 
