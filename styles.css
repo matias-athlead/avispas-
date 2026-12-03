@@ -341,10 +341,21 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ===== COLLABORATORS INFINITE MARQUEE ===== */
 .partners-marquee {
-    padding: 20px 0;
+    padding: 22px 0 26px;
     background: var(--bg);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     overflow: hidden;
+}
+
+.partners-label {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-dim);
+    margin-bottom: 18px;
 }
 
 .marquee-mask {
@@ -357,7 +368,7 @@ img { display: block; max-width: 100%; height: auto; }
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marqueeScroll 32s linear infinite;
+    animation: marqueeScroll 30s linear infinite;
 }
 
 .marquee-track:hover {
@@ -367,8 +378,8 @@ img { display: block; max-width: 100%; height: auto; }
 .marquee-group {
     display: flex;
     align-items: center;
-    gap: clamp(32px, 5vw, 64px);
-    padding-right: clamp(32px, 5vw, 64px);
+    gap: clamp(36px, 5vw, 72px);
+    padding-right: clamp(36px, 5vw, 72px);
 }
 
 .partner-logo {
@@ -376,22 +387,28 @@ img { display: block; max-width: 100%; height: auto; }
     align-items: center;
     gap: 10px;
     color: var(--text-muted);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 0.01em;
     white-space: nowrap;
-    opacity: 0.72;
-    transition: opacity 0.25s ease, color 0.25s ease;
+    opacity: 0.78;
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.partner-logo svg {
-    color: var(--yellow);
-    flex-shrink: 0;
+.partner-logo img {
+    height: 30px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+    display: block;
+}
+
+.partner-logo img.logo-invert {
+    filter: brightness(0) invert(1);
 }
 
 .partner-logo:hover {
     opacity: 1;
-    color: var(--text);
+    transform: translateY(-1px);
 }
 
 @keyframes marqueeScroll {
