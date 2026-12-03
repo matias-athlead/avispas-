@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
         const f = Object.values(state).find(o => o && o.__typename === 'Fundraiser' && o.slug === CAMPAIGN);
         if (!f) throw new Error('fundraiser not found');
 
-        res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=3600');
+        res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=40');
         res.status(200).json({
             raised: f.currentAmount?.amount ?? 0,
             goal: f.goalAmount?.amount ?? 0,
@@ -32,7 +32,7 @@ module.exports = async (req, res) => {
             updated: new Date().toISOString()
         });
     } catch (e) {
-        res.setHeader('Cache-Control', 's-maxage=60');
+        res.setHeader('Cache-Control', 's-maxage=15');
         res.status(502).json({ error: String(e.message || e) });
     }
 };

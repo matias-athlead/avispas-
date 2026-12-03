@@ -182,21 +182,37 @@ document.querySelectorAll('[data-prefill]').forEach(link => {
         obs.disconnect();
     }, { threshold: 0.35 }).observe(panel);
 
-    // Datos en directo (función de Vercel). Si falla, se quedan los últimos conocidos.
-    const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 8000);
-    fetch('/api/gofundme', { signal: ctrl.signal })
-        .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then(d => {
-            if (!(d.goal > 0)) return;
-            data.raised = d.raised; data.goal = d.goal; data.donations = d.donations;
-            $('dz-updated').textContent = `En directo desde GoFundMe · actualizado a las ${new Date(d.updated).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}.`;
-            renderStatic();
-            if (visible) renderBar();
-        })
-        .catch(() => {
-            $('dz-updated').textContent = 'Últimos datos conocidos de GoFundMe.';
-        });
+    // Datos en directo (función de Vercel): al cargar, cada 30 s con la pestaña
+    // visible y al volver a la pestaña. Si falla, se quedan los últimos conocidos.
+    let loading = false;
+    function load() {
+        if (loading) return;
+        loading = true;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        fetch('/api/gofundme', { signal: ctrl.signal, cache: 'no-store' })
+            .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then(d => {
+                if (!(d.goal > 0)) return;
+                const changed = d.raised !== data.raised || d.goal !== data.goal;
+                const newDonor = d.donations > data.donations;
+                data.raised = d.raised; data.goal = d.goal; data.donations = d.donations;
+                $('dz-updated').textContent = `En directo desde GoFundMe · actualizado a las ${new Date(d.updated).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}.`;
+                renderStatic();
+                if (visible && changed) renderBar();
+                if (newDonor) {
+                    const c = $('dz-count');
+                    c.classList.remove('is-new'); void c.offsetWidth; c.classList.add('is-new');
+                }
+            })
+            .catch(() => {
+                $('dz-updated').textContent = 'Últimos datos conocidos de GoFundMe.';
+            })
+            .finally(() => { clearTimeout(timer); loading = false; });
+    }
+    load();
+    setInterval(() => { if (!document.hidden) load(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 
 // ===== BOTÓN FLOTANTE DE DONAR =====
@@ -223,26 +239,6 @@ document.querySelectorAll('[data-prefill]').forEach(link => {
             fab.classList.remove('is-buzz'); void fab.offsetWidth; fab.classList.add('is-buzz');
         }, 7000);
     }
-})();
-
-// ===== INSTAGRAM: vista previa de posts (embed oficial) =====
-(() => {
-    const grid = document.getElementById('ig-grid');
-    if (!grid) return;
-    const codes = (grid.dataset.posts || '').split(',').map(c => c.trim()).filter(c => /^[A-Za-z0-9_-]+$/.test(c));
-    if (!codes.length) return;
-    codes.forEach(code => {
-        const box = document.createElement('div');
-        box.className = 'ig-post';
-        const frame = document.createElement('iframe');
-        frame.src = `https://www.instagram.com/p/${code}/embed/`;
-        frame.title = 'Post de Instagram de Avispas Racing';
-        frame.loading = 'lazy';
-        frame.setAttribute('scrolling', 'no');
-        box.appendChild(frame);
-        grid.appendChild(box);
-    });
-    grid.hidden = false;
 })();
 
 // ===== FORMULARIO → Google Apps Script (Sheets + email) =====
