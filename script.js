@@ -11,7 +11,6 @@ window.addEventListener('load', () => {
         if (loader) loader.classList.add('hidden');
         document.body.style.overflow = '';
         initReveal();
-        initRouteDraw();
         initInteractiveRoute();
     }, 850);
 });
@@ -20,19 +19,8 @@ window.addEventListener('load', () => {
 const navShell = document.getElementById('nav-shell');
 const parallaxEls = document.querySelectorAll('[data-parallax]');
 const navAnchors = document.querySelectorAll('.nav-links a');
-const routeSection = document.getElementById('route');
-const routePath = document.getElementById('route-scroll-path');
 
 let lastScrollY = window.scrollY;
-let routeLen = 0;
-
-function initRouteDraw() {
-    if (!routePath) return;
-    routeLen = routePath.getTotalLength();
-    routePath.style.strokeDasharray = routeLen;
-    routePath.style.strokeDashoffset = routeLen;
-    updateScrollEffects();
-}
 
 let rafPending = false;
 window.addEventListener('scroll', () => {
@@ -68,14 +56,6 @@ function updateScrollEffects() {
         }
     });
 
-    // Scroll-drawn SVG route path
-    if (routeSection && routePath && routeLen > 0) {
-        const rect = routeSection.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const progress = Math.min(1, Math.max(0, (vh * 0.8 - rect.top) / (rect.height * 0.72)));
-        routePath.style.strokeDashoffset = routeLen * (1 - progress);
-    }
-
     // Active section highlight
     const pos = y + 160;
     document.querySelectorAll('section[id]').forEach(sec => {
@@ -88,40 +68,141 @@ function updateScrollEffects() {
     });
 }
 
-// ===== INTERACTIVE SCROLL ROUTE =====
+// ===== INTERACTIVE MOVIE-STYLE ROUTE WITH REAL LEAFLET MAP =====
 function initInteractiveRoute() {
-    const stageCards = document.querySelectorAll('.stage-card');
+    const stageCards = Array.from(document.querySelectorAll('.stage-card'));
     const stageImg = document.getElementById('route-stage-img');
     const stageKm = document.getElementById('route-stage-km');
     const stageLoc = document.getElementById('route-stage-loc');
-    const mapDots = document.querySelectorAll('.map-dot');
+    const routeCounter = document.getElementById('route-counter');
+    const playBtn = document.getElementById('route-play-btn');
+    const playIcon = document.getElementById('route-play-icon');
+    const playLabel = document.getElementById('route-play-label');
+    const mapContainer = document.getElementById('leaflet-route-map');
 
     if (!stageCards.length || !stageImg) return;
 
+    const coords = stageCards.map(c => [parseFloat(c.dataset.lat), parseFloat(c.dataset.lng)]);
+    let map = null;
+    let activeLine = null;
+    let markers = [];
+    let currentIdx = 0;
+    let playTimer = null;
+
+    if (mapContainer && typeof L !== 'undefined') {
+        map = L.map(mapContainer, {
+            zoomControl: false,
+            scrollWheelZoom: false,
+            attributionControl: true
+        }).setView(coords[0], 6);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap © CARTO'
+        }).addTo(map);
+
+        // Full dashed planned route
+        L.polyline(coords, {
+            color: 'rgba(255,255,255,0.22)',
+            weight: 2.5,
+            dashArray: '6, 8'
+        }).addTo(map);
+
+        // Active glowing route line
+        activeLine = L.polyline([coords[0]], {
+            color: '#FFD600',
+            weight: 3.5,
+            opacity: 0.95
+        }).addTo(map);
+
+        markers = coords.map((pt, i) => {
+            const m = L.circleMarker(pt, {
+                radius: i === 0 ? 8 : 5,
+                color: '#080809',
+                weight: 2,
+                fillColor: i === 0 ? '#FFD600' : '#FF7A00',
+                fillOpacity: 1
+            }).addTo(map);
+            m.on('click', () => {
+                stopPlay();
+                activateStage(stageCards[i]);
+            });
+            return m;
+        });
+    }
+
     const activateStage = (card) => {
-        const idx = card.dataset.stage;
+        const idx = parseInt(card.dataset.stage, 10);
+        currentIdx = idx;
+
         stageCards.forEach(c => c.classList.toggle('active', c === card));
-        mapDots.forEach(d => d.classList.toggle('active', d.dataset.dot === idx));
+        if (routeCounter) routeCounter.textContent = `0${idx + 1} / 0${stageCards.length}`;
 
         if (stageImg.getAttribute('src') !== card.dataset.img) {
-            stageImg.style.opacity = '0.35';
+            stageImg.style.opacity = '0.3';
             setTimeout(() => {
                 stageImg.src = card.dataset.img;
                 stageImg.style.opacity = '1';
-            }, 140);
+            }, 150);
         }
         if (stageKm) stageKm.textContent = card.dataset.km || '';
         if (stageLoc) stageLoc.textContent = card.dataset.loc || '';
+
+        if (map) {
+            const zoom = parseInt(card.dataset.zoom || '7', 10);
+            map.flyTo(coords[idx], zoom, { duration: 1.35, easeLinearity: 0.25 });
+            if (activeLine) activeLine.setLatLngs(coords.slice(0, idx + 1));
+            markers.forEach((m, i) => {
+                m.setStyle({
+                    radius: i === idx ? 8 : 5,
+                    fillColor: i <= idx ? '#FFD600' : '#55555a'
+                });
+            });
+        }
     };
 
+    const stopPlay = () => {
+        if (!playTimer) return;
+        clearInterval(playTimer);
+        playTimer = null;
+        if (playIcon) playIcon.textContent = '▶';
+        if (playLabel) {
+            playLabel.textContent = lang === 'es' ? 'Reproducir ruta' : 'Play route';
+        }
+    };
+
+    if (playBtn) {
+        playBtn.addEventListener('click', () => {
+            if (playTimer) {
+                stopPlay();
+                return;
+            }
+            if (playIcon) playIcon.textContent = '⏸';
+            if (playLabel) playLabel.textContent = lang === 'es' ? 'Pausar ruta' : 'Pause route';
+
+            const next = (currentIdx + 1) % stageCards.length;
+            activateStage(stageCards[next]);
+
+            playTimer = setInterval(() => {
+                const n = (currentIdx + 1) % stageCards.length;
+                activateStage(stageCards[n]);
+            }, 3200);
+        });
+    }
+
     stageCards.forEach(card => {
-        card.addEventListener('click', () => activateStage(card));
+        card.addEventListener('click', () => {
+            stopPlay();
+            activateStage(card);
+        });
     });
 
     if (window.matchMedia('(min-width: 1025px)').matches) {
         const stageObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) activateStage(entry.target);
+                if (entry.isIntersecting && !playTimer) {
+                    activateStage(entry.target);
+                }
             });
         }, { rootMargin: '-38% 0px -45% 0px', threshold: 0.1 });
 
