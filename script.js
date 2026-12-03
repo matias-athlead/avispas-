@@ -300,3 +300,14 @@ function mailtoFrom(data) {
     const enc = (k) => encodeURIComponent(data.get(k) || '');
     return `mailto:broggimanuel@gmail.com?subject=Avispas%20Racing%20-%20${enc('type')}&body=Nombre:%20${enc('name')}%0AEmail:%20${enc('email')}%0A%0A${enc('message')}`;
 }
+
+// ===== SPONSORS CAROUSEL: botón pausa/reanudar (WCAG 2.2.2) =====
+document.querySelectorAll('.sponsors-carousel').forEach(carousel => {
+    const btn = carousel.querySelector('.sponsors-pause');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(paused));
+        carousel.classList.toggle('is-paused', paused);
+    });
+});
