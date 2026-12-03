@@ -92,6 +92,11 @@ document.querySelectorAll('[data-prefill]').forEach(link => {
         $('dz-bar').setAttribute('aria-valuenow', String(Math.round(p)));
         document.querySelectorAll('[data-live="raised"]').forEach(el => { el.textContent = `${fmt(data.raised)} €`; });
         document.querySelectorAll('[data-live="goal"]').forEach(el => { el.textContent = `${fmt(data.goal)} €`; });
+        // Botón flotante: anillo con el % recaudado y objetivo
+        const ring = $('fab-progress');
+        if (ring) ring.style.strokeDashoffset = String(131.95 * (1 - Math.max(4, p) / 100));
+        const meta = $('fab-meta');
+        if (meta) meta.textContent = `Objetivo ${fmt(data.goal)} €`;
         renderPreview();
     }
 
@@ -192,6 +197,32 @@ document.querySelectorAll('[data-prefill]').forEach(link => {
         .catch(() => {
             $('dz-updated').textContent = 'Últimos datos conocidos de GoFundMe.';
         });
+})();
+
+// ===== BOTÓN FLOTANTE DE DONAR =====
+(() => {
+    const fab = document.getElementById('donate-fab');
+    const hero = document.getElementById('top');
+    const zone = document.getElementById('donar');
+    if (!fab || !hero || !zone) return;
+    fab.hidden = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pastHero = false, inZone = false;
+    const update = () => {
+        const show = pastHero && !inZone;
+        fab.classList.toggle('is-visible', show);
+        fab.setAttribute('aria-hidden', String(!show));
+        fab.tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }, { threshold: 0.15 }).observe(hero);
+    new IntersectionObserver(([e]) => { inZone = e.isIntersecting; update(); }, { threshold: 0.2 }).observe(zone);
+    update();
+    if (!reduce) {
+        setInterval(() => {
+            if (document.hidden || !fab.classList.contains('is-visible')) return;
+            fab.classList.remove('is-buzz'); void fab.offsetWidth; fab.classList.add('is-buzz');
+        }, 7000);
+    }
 })();
 
 // ===== FORMULARIO → Google Apps Script (Sheets + email) =====

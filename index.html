@@ -49,7 +49,7 @@
                 <a href="#contacto">Contacto</a>
             </nav>
             <div class="header-actions">
-                <a href="#donar" class="btn btn-primary btn-sm header-donate">Donar</a>
+                <a href="#donar" class="btn btn-primary btn-sm header-donate btn-shine">Donar</a>
                 <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">
                     <span class="sr-only">Abrir menú</span>
                     <span class="menu-bars" aria-hidden="true"></span>
@@ -83,7 +83,7 @@
                 <p class="hero-lead hero-lead-short">Dos amigos, un Peugeot 205 y 3.000 km. Lo entregamos en mano.</p>
                 <p class="hero-lead hero-lead-long">Dos amigos, un Peugeot 205 y 3.000 km hasta el Sahara. El 6 de febrero de 2027 salimos de Barcelona con más de 40 kg de cuadernos, libros, ropa de abrigo y mantas, y lo entregamos en mano en escuelas y aldeas del sur de Marruecos.</p>
                 <div class="hero-actions">
-                    <a href="#donar" class="btn btn-primary">Donar lo que quieras</a>
+                    <a href="#donar" class="btn btn-primary btn-shine btn-donate-hero"><img src="assets/logo/avispas-escudo.svg" alt="" width="24" height="24">Donar lo que quieras</a>
                     <a href="#contacto" class="btn btn-light" data-prefill="material">Donar material</a>
                 </div>
                 <dl class="hero-facts">
@@ -217,7 +217,7 @@
 
                     <p class="dz-impact" id="dz-impact" aria-live="polite">Con <strong>20 €</strong> la barra pasaría del 2 % al 4 %.</p>
 
-                    <a class="btn btn-primary dz-go" id="dz-go" href="https://www.gofundme.com/f/uniraid-2027-y72jq/donate?amount=20" target="_blank" rel="noopener">
+                    <a class="btn btn-primary btn-shine dz-go" id="dz-go" href="https://www.gofundme.com/f/uniraid-2027-y72jq/donate?amount=20" target="_blank" rel="noopener">
                         <span id="dz-go-label">Donar 20 € en GoFundMe</span>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                     </a>
@@ -387,23 +387,26 @@
                         <label for="f-msg">Mensaje</label>
                         <textarea id="f-msg" name="message" rows="5" required></textarea>
                     </div>
-                    <label class="consent" for="f-consent">
-                        <input type="checkbox" id="f-consent" name="consent" value="si" required>
-                        <span>He leído la <a href="/privacidad.html">política de privacidad</a> y acepto que usemos mis datos para responder a mi mensaje.</span>
-                    </label>
                     <button type="submit" class="btn btn-primary btn-full"><span>Enviar mensaje</span></button>
-                    <p class="form-legal">Responsable: Avispas Racing (Manuel Broggi). Finalidad: contestar tu mensaje. Tus datos se guardan en Google y no se ceden a nadie más. Puedes acceder a ellos, corregirlos o borrarlos escribiendo a broggimanuel@gmail.com. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p>
                     <div class="form-status" id="form-status" role="status" aria-live="polite">
                         <div class="form-ok" id="form-ok" hidden>
                             <strong>Mensaje enviado.</strong>
                             <span>Gracias por escribirnos. Te respondemos en unos días.</span>
                         </div>
-                        <div class="form-invalid" id="form-invalid" hidden>Faltan datos: nombre, un email válido, el mensaje y aceptar la política de privacidad.</div>
+                        <div class="form-invalid" id="form-invalid" hidden>Faltan datos: nombre, un email válido y el mensaje son obligatorios.</div>
                     </div>
                 </form>
             </div>
         </section>
     </main>
+
+    <a href="#donar" class="donate-fab" id="donate-fab" aria-label="Donar a Avispas Racing" hidden>
+        <span class="fab-ring" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle class="fab-track" cx="24" cy="24" r="21"/><circle class="fab-progress" id="fab-progress" cx="24" cy="24" r="21"/></svg>
+            <img src="assets/logo/avispas-escudo.svg" alt="" width="30" height="30">
+        </span>
+        <span class="fab-text"><strong>Donar</strong><small id="fab-meta">Objetivo 900 €</small></span>
+    </a>
 
     <footer class="footer">
         <div class="wrap footer-row">
@@ -417,11 +420,6 @@
                 <li><a href="mailto:broggimanuel@gmail.com">Email</a></li>
             </ul>
         </div>
-        <nav class="wrap footer-legal" aria-label="Legal">
-            <a href="/aviso-legal.html">Aviso legal y condiciones</a>
-            <a href="/privacidad.html">Privacidad</a>
-            <a href="/cookies.html">Cookies</a>
-        </nav>
         <p class="wrap footer-credit">© 2026 Avispas Racing · Fotos de ediciones anteriores: UniRaid (uniraid.org) · Los logos pertenecen a sus marcas.</p>
     </footer>
 
