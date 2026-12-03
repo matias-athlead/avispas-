@@ -43,7 +43,7 @@
                 <span class="brand-word">AVISPAS<span>RACING</span></span>
             </a>
             <nav class="nav" aria-label="Principal">
-                <a href="#causa">Por qué</a>
+                    <a href="#causa">Por qué</a>
                 <a href="#que-hacemos">Qué llevamos</a>
                 <a href="#ayudar">Cómo ayudar</a>
                 <a href="#sponsors">Empresas</a>
@@ -58,6 +58,7 @@
             </div>
         </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+            <a href="#equipo">Quiénes somos</a>
             <a href="#causa">Por qué lo hacemos</a>
             <a href="#que-hacemos">Qué llevamos</a>
             <a href="#ayudar">Cómo ayudar</a>
@@ -73,14 +74,14 @@
         <!-- ===== HERO ===== -->
         <section class="hero" id="top">
             <div class="hero-slides" aria-hidden="true">
-                <img class="hero-slide is-active" src="assets/images/ur-peugeot205-hero.jpg" alt="" fetchpriority="high">
-                <img class="hero-slide" src="assets/images/ur-kids-delivery.jpg" alt="" loading="lazy">
-                <img class="hero-slide" src="assets/images/ur-peugeot205-dunes.jpg" alt="" loading="lazy">
-                <img class="hero-slide" src="assets/images/ur-kids-team.jpg" alt="" loading="lazy">
+                <img class="hero-slide is-active" src="assets/images/ur-peugeot205-hero.jpg" alt="" fetchpriority="high" style="--m-pos: 74% 50%">
+                <img class="hero-slide" src="assets/images/ur-kids-delivery.jpg" alt="" loading="lazy" style="--m-pos: 58% 50%">
+                <img class="hero-slide" src="assets/images/ur-peugeot205-dunes.jpg" alt="" loading="lazy" style="--m-pos: 84% 50%">
+                <img class="hero-slide" src="assets/images/ur-kids-team.jpg" alt="" loading="lazy" style="--m-pos: 46% 50%">
             </div>
             <div class="wrap hero-inner">
-                <h1 class="hero-title">Material escolar para las aldeas del sur de Marruecos, entregado en mano.</h1>
-                <p class="hero-lead">El 6 de febrero de 2027 salimos de Barcelona en un Peugeot 205 cargado con más de 40 kg de cuadernos, libros, ropa de abrigo y mantas. Recorremos 3.000 km con el rally solidario UniRaid para dejarlo escuela por escuela.</p>
+                <h1 class="hero-title">Llevamos material escolar al sur de Marruecos.</h1>
+                <p class="hero-lead">Dos amigos, un Peugeot 205 y 3.000 km. Lo entregamos en mano.</p>
                 <div class="hero-actions">
                     <a href="#donar" class="btn btn-primary">Donar lo que quieras</a>
                     <a href="#contacto" class="btn btn-light" data-prefill="material">Donar material</a>
@@ -89,8 +90,40 @@
                     <div><dt>Material</dt><dd>+40 kg</dd></div>
                     <div><dt>Recorrido</dt><dd>3.000 km</dd></div>
                     <div><dt>Salida</dt><dd>6 feb 2027</dd></div>
-                    <div><dt>Recaudado</dt><dd><span data-live="raised">16 €</span> <small>de <span data-live="goal">900 €</span></small></dd></div>
+                    <div><dt>Objetivo</dt><dd data-live="goal">900 €</dd></div>
                 </dl>
+            </div>
+        </section>
+
+        <!-- ===== QUIÉNES SOMOS ===== -->
+        <section class="section team-section" id="equipo">
+            <div class="wrap team-grid">
+                <div class="team-intro">
+                    <h2>Somos Michail y Manuel, dos amigos de Barcelona.</h2>
+                    <p>En febrero de 2027 corremos el UniRaid con un Peugeot 205 de más de 20 años. No vamos a por un trofeo: usamos el viaje para llevar material escolar, ropa y mantas a aldeas del sur de Marruecos.</p>
+                    <p>Avispas Racing es el nombre del equipo. Lo organizamos todo nosotros: el coche, la recogida del material y las empresas que nos apoyan.</p>
+                </div>
+                <figure class="team-car">
+                    <img src="assets/images/car-hero.jpg" alt="Peugeot 205 preparado para el rally, en el taller" loading="lazy" width="640" height="853">
+                </figure>
+                <div class="team-people">
+                    <article class="person">
+                        <img src="assets/images/pilot-michail.jpg" alt="Michail Saridis" width="128" height="128" loading="lazy">
+                        <div>
+                            <h3>Michail Saridis</h3>
+                            <p class="person-role">Piloto · mecánica y conducción</p>
+                            <p>Le apasionan los coches clásicos de los 80 y 90. Prepara el 205 en el taller y conduce en las pistas de piedra y las dunas.</p>
+                        </div>
+                    </article>
+                    <article class="person">
+                        <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi" width="128" height="128" loading="lazy">
+                        <div>
+                            <h3>Manuel Broggi</h3>
+                            <p class="person-role">Copiloto · navegación y logística</p>
+                            <p>Lleva el roadbook y la orientación en el desierto, organiza la recogida del material y habla con las empresas.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -116,15 +149,6 @@
                     <h2>Qué llevamos y cómo llega a cada aldea.</h2>
                     <p>La mayor parte es material escolar. El resto, ropa de abrigo y mantas para el invierno.</p>
                 </div>
-
-                <ul class="supply-list">
-                    <li>Cuadernos</li>
-                    <li>Lápices y material escolar</li>
-                    <li>Libros</li>
-                    <li>Mochilas</li>
-                    <li>Ropa de abrigo</li>
-                    <li>Mantas</li>
-                </ul>
 
                 <ol class="steps">
                     <li class="step">
@@ -323,34 +347,6 @@
                     <li><img src="assets/images/rally-dunes.jpg" alt="Dunas del Sahara" loading="lazy"><span class="route-km">2.500 km</span><span>Sahara · entregas en aldeas</span></li>
                     <li><img src="assets/images/uniraid-finish.jpg" alt="Coches cruzando el arco de meta de UniRaid" loading="lazy"><span class="route-km">3.000 km</span><span>Marrakech · llegada</span></li>
                 </ol>
-            </div>
-        </section>
-
-        <!-- ===== EQUIPO (secundaria) ===== -->
-        <section class="section section-alt" id="equipo">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2>Somos dos amigos de Barcelona.</h2>
-                    <p>Si vamos a cruzar el desierto, queremos que sirva para algo.</p>
-                </div>
-                <div class="team">
-                    <div class="person">
-                        <img src="assets/images/pilot-michail.jpg" alt="Michail Saridis" width="128" height="128" loading="lazy">
-                        <div>
-                            <h3>Michail Saridis</h3>
-                            <p class="person-role">Piloto · mecánica y conducción</p>
-                            <p>Prepara el Peugeot 205 en el taller y conduce en las pistas de piedra y las dunas.</p>
-                        </div>
-                    </div>
-                    <div class="person">
-                        <img src="assets/images/pilot-manuel.jpg" alt="Manuel Broggi" width="128" height="128" loading="lazy">
-                        <div>
-                            <h3>Manuel Broggi</h3>
-                            <p class="person-role">Copiloto · navegación y logística</p>
-                            <p>Lleva el roadbook, coordina a las empresas y organiza la recogida del material.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 

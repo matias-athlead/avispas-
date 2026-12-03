@@ -186,13 +186,6 @@ p { margin: 0; text-wrap: pretty; }
 .split-media:hover img { transform: scale(1.025); }
 
 /* Qué llevamos */
-.supply-list {
-    display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 clamp(40px, 5vw, 64px);
-}
-.supply-list li {
-    padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--paper); font-weight: 600; font-size: 0.975rem;
-}
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); list-style: none; padding: 0; margin: 0; }
 .step img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: 20px; }
 .step p { margin-top: 8px; color: var(--ink-2); }
@@ -262,14 +255,29 @@ p { margin: 0; text-wrap: pretty; }
 
 .route-km { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* Equipo */
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Quiénes somos */
+.team-section { background: var(--paper-2); }
+.team-grid {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px clamp(32px, 5vw, 72px);
+    grid-template-areas: "intro car" "people car"; align-items: start;
+}
+.team-intro { grid-area: intro; }
+.team-intro h2 { font-size: clamp(2.2rem, 4.8vw, 3.75rem); }
+.team-intro p { margin-top: 18px; font-size: 1.125rem; color: var(--ink-2); max-width: 58ch; }
+.team-car { grid-area: car; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; }
+.team-car img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.team-car:hover img { transform: scale(1.025); }
+.team-people { grid-area: people; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .person {
-    display: flex; gap: 20px; align-items: flex-start; padding: 24px;
+    display: flex; flex-direction: column; gap: 16px; padding: 24px;
     background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
 }
-.person img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
-.person-role { margin: 2px 0 10px; font-weight: 600; color: var(--ink-2); font-size: 0.925rem; }
+.person img {
+    width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex: none;
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--wasp);
+}
+.person h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+.person-role { margin: 2px 0 10px; font-weight: 700; color: var(--ink-2); font-size: 0.925rem; }
 .person p:last-child { color: var(--ink-2); }
 
 /* Contacto */
@@ -326,7 +334,8 @@ p { margin: 0; text-wrap: pretty; }
     .split { grid-template-columns: 1fr; }
     .split-reverse .split-media { order: 0; }
     .steps { grid-template-columns: 1fr; }
-    .team { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "car" "people"; }
+    .team-car { aspect-ratio: 4 / 3; }
     .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; }
     .gallery .g-wide { grid-column: span 2; grid-row: span 1; }
     .route-photos { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
@@ -336,13 +345,14 @@ p { margin: 0; text-wrap: pretty; }
     body { font-size: 16px; }
     .header-donate { display: none; }
     .hero-facts { grid-template-columns: 1fr 1fr; row-gap: 16px; }
-    .hero-actions .btn { flex: 1 1 100%; }
+    .hero-actions .btn { flex: 1 1 auto; padding: 0 16px; }
     .help-grid { grid-template-columns: 1fr; }
     .help-item, .help-item + .help-item { padding: 24px 0; border-left: 0; }
     .sponsor-tile { width: 136px; height: 74px; padding: 12px 14px; }
     .sponsor-tile img { max-height: 42px; }
-    .person { padding: 20px; gap: 16px; }
-    .person img { width: 64px; height: 64px; }
+    .team-people { grid-template-columns: 1fr; }
+    .person { flex-direction: row; align-items: flex-start; padding: 20px; }
+    .person img { width: 76px; height: 76px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -458,4 +468,24 @@ p { margin: 0; text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
     .dz-fill, .dz-preview { animation: none; }
     .dz-live-dot { animation: none; }
+}
+
+/* ===== HERO EN MÓVIL: foto arriba entera, texto debajo ===== */
+@media (max-width: 900px) {
+    .hero-slide { object-position: var(--m-pos, center); }
+}
+@media (max-width: 640px) {
+    .hero { display: block; min-height: 0; padding: 0 0 40px; }
+    .hero-slides { position: relative; inset: auto; margin-top: var(--header-h); height: 56svh; min-height: 320px; z-index: 0; }
+    .hero-slides::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(25, 23, 20, 0) 0%, rgba(25, 23, 20, 0) 78%, var(--night) 100%);
+    }
+    .hero::after { display: none; }
+    .hero-inner { position: relative; z-index: 1; margin-top: -28px; }
+    .hero-title { font-size: clamp(2.1rem, 9.5vw, 2.6rem); max-width: none; }
+    .hero-lead { margin-top: 14px; }
+    .hero-actions { margin-top: 22px; }
+    .hero-facts { margin-top: 28px; padding-top: 16px; }
+    .hero-facts dd { font-size: 1.3rem; }
 }
