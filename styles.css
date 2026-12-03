@@ -255,30 +255,22 @@ p { margin: 0; text-wrap: pretty; }
 
 .route-km { font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* Quiénes somos */
-.team-section { background: var(--paper-2); }
-.team-grid {
-    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px clamp(32px, 5vw, 72px);
-    grid-template-areas: "intro car" "people car"; align-items: start;
-}
-.team-intro { grid-area: intro; }
-.team-intro h2 { font-size: clamp(2.2rem, 4.8vw, 3.75rem); }
-.team-intro p { margin-top: 18px; font-size: 1.125rem; color: var(--ink-2); max-width: 58ch; }
-.team-car { grid-area: car; margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; }
-.team-car img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.team-car:hover img { transform: scale(1.025); }
-.team-people { grid-area: people; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* Quiénes somos (mismo patrón split que "Por qué") */
+.team-split { align-items: start; }
+.team-split .split-media { aspect-ratio: 4 / 5; position: sticky; top: calc(var(--header-h) + 24px); }
+.team-split .split-media img { object-position: center 65%; }
+.team-people { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px !important; }
 .person {
-    display: flex; flex-direction: column; gap: 16px; padding: 24px;
-    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    display: flex; flex-direction: column; gap: 14px; padding: 22px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
 }
 .person img {
-    width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex: none;
-    box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--wasp);
+    width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none;
+    box-shadow: 0 0 0 4px var(--white), 0 0 0 7px var(--wasp);
 }
-.person h3 { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
-.person-role { margin: 2px 0 10px; font-weight: 700; color: var(--ink-2); font-size: 0.925rem; }
-.person p:last-child { color: var(--ink-2); }
+.person h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; }
+.person-role { margin: 2px 0 8px; font-weight: 700; color: var(--ink-2); font-size: 0.9rem; }
+.split-text .person p:last-child { color: var(--ink-2); font-size: 0.975rem; }
 
 /* Contacto */
 .contact { align-items: start; }
@@ -334,8 +326,7 @@ p { margin: 0; text-wrap: pretty; }
     .split { grid-template-columns: 1fr; }
     .split-reverse .split-media { order: 0; }
     .steps { grid-template-columns: 1fr; }
-    .team-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "car" "people"; }
-    .team-car { aspect-ratio: 4 / 3; }
+    .team-split .split-media { position: static; aspect-ratio: 4 / 3; }
     .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; }
     .gallery .g-wide { grid-column: span 2; grid-row: span 1; }
     .route-photos { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
@@ -351,8 +342,8 @@ p { margin: 0; text-wrap: pretty; }
     .sponsor-tile { width: 136px; height: 74px; padding: 12px 14px; }
     .sponsor-tile img { max-height: 42px; }
     .team-people { grid-template-columns: 1fr; }
-    .person { flex-direction: row; align-items: flex-start; padding: 20px; }
-    .person img { width: 76px; height: 76px; }
+    .person { flex-direction: row; align-items: flex-start; padding: 18px; }
+    .person img { width: 72px; height: 72px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -366,7 +357,6 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ===== DONAR ===== */
 .hero-facts small { font-family: var(--sans); font-size: 0.85rem; color: var(--on-night-2); }
-.donate { background: var(--paper); }
 .donate-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 
 .dz-panel {
@@ -488,4 +478,11 @@ p { margin: 0; text-wrap: pretty; }
     .hero-actions { margin-top: 22px; }
     .hero-facts { margin-top: 28px; padding-top: 16px; }
     .hero-facts dd { font-size: 1.3rem; }
+}
+
+/* Hero: texto largo en ordenador, corto en móvil */
+.hero-lead-short { display: none; }
+@media (max-width: 640px) {
+    .hero-lead-short { display: block; }
+    .hero-lead-long { display: none; }
 }
