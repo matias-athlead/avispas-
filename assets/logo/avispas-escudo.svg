@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+<clipPath id="a"><path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z"/></clipPath>
+<symbol id="w" viewBox="0 0 200 200">
+<g stroke="#141414" stroke-width="5" stroke-linecap="round" fill="none"><path d="M84 84 L56 70 M84 92 L54 104 M88 100 L64 130 M116 84 L144 70 M116 92 L146 104 M112 100 L136 130 M93 40 C88 26 80 20 70 16 M107 40 C112 26 120 20 130 16"/></g>
+<ellipse cx="62" cy="100" rx="40" ry="15" transform="rotate(32 62 100)" fill="#FFFFFF" fill-opacity="0.92" stroke="#141414" stroke-width="5"/>
+<ellipse cx="138" cy="100" rx="40" ry="15" transform="rotate(-32 138 100)" fill="#FFFFFF" fill-opacity="0.92" stroke="#141414" stroke-width="5"/>
+<path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z" fill="#F5B800"/>
+<g clip-path="url(#a)" fill="#141414"><rect x="60" y="118" width="80" height="11"/><rect x="60" y="140" width="80" height="11"/><rect x="60" y="161" width="80" height="9"/></g>
+<path d="M100 100 C130 102 134 142 100 184 C66 142 70 102 100 100 Z" fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round"/>
+<path d="M100 182 L100 196" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="100" cy="82" rx="19" ry="17" fill="#141414"/>
+<circle cx="100" cy="52" r="16" fill="#141414"/>
+<circle cx="92" cy="49" r="4.5" fill="#F5B800"/>
+<circle cx="108" cy="49" r="4.5" fill="#F5B800"/>
+</symbol>
+</defs>
+<circle cx="160" cy="160" r="154" fill="#141414" stroke="#F5B800" stroke-width="8"/>
+<circle cx="160" cy="160" r="104" fill="none" stroke="#F4EBDA" stroke-width="8" stroke-dasharray="8.17 8.17"/>
+<circle cx="160" cy="160" r="96" fill="#141414" stroke="#F4EBDA" stroke-width="2"/>
+<circle cx="160" cy="160" r="88" fill="#F5B800"/>
+<g stroke="#141414" stroke-width="5" stroke-linecap="round"><path d="M92 150 L118 150 M86 170 L114 170 M96 190 L118 190"/></g>
+<g transform="rotate(28 160 160)"><use href="#w" x="88" y="84" width="148" height="148"/></g>
+<circle cx="31" cy="160" r="5" fill="#F5B800"/>
+<circle cx="289" cy="160" r="5" fill="#F5B800"/>
+</svg>

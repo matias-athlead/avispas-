@@ -8,7 +8,7 @@ Página web oficial del equipo Avispas Racing para el UniRaid 2027. Un rally sol
 
 - **HTML5** puro (sin frameworks)
 - **CSS3** editorial (papel cálido, serif Newsreader + Manrope), responsive
-- **JavaScript** vanilla: menú, idioma ES/EN, carrusel y formulario
+- **JavaScript** vanilla: menú, pase de fotos del hero y formulario
 - **Deploy**: GitHub + Vercel
 
 ## 📱 Features
@@ -16,8 +16,7 @@ Página web oficial del equipo Avispas Racing para el UniRaid 2027. Un rally sol
 - ✅ Responsive (móvil, tablet, iPad, desktop)
 - ✅ Enfoque solidario: qué llevamos, por qué y cómo ayudar
 - ✅ Carrusel de sponsors con pausa accesible
-- ✅ Selector de idioma ES/EN
-- ✅ Secciones: Portada, Por qué, Qué llevamos, Cómo ayudar, Entregas, Empresas, Ruta, Equipo, Contacto
+- ✅ Secciones: Portada con pase de fotos, Por qué, Qué llevamos, Cómo ayudar, Entregas, Empresas, Ruta, Equipo, Contacto
 - ✅ Paquetes de sponsorship (Bronce, Oro, Platino)
 - ✅ Formulario de contacto funcional
 - ✅ Motion graphics (parallax, tilt cards, magnetic buttons, cursor glow)

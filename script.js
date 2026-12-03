@@ -1,6 +1,6 @@
 /* =========================================================
    AVISPAS RACING — interacción
-   Menú móvil · idioma ES/EN · carrusel · formulario
+   Menú móvil · pase de fotos del hero · formulario
    ========================================================= */
 
 // ===== MENÚ MÓVIL =====
@@ -26,43 +26,24 @@ if (menuBtn && mobileNav) {
     window.matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 }
 
-// ===== IDIOMA ES / EN =====
-let lang = 'es';
-const langBtn = document.getElementById('lang-btn');
-
-if (langBtn) {
-    langBtn.addEventListener('click', () => {
-        lang = lang === 'es' ? 'en' : 'es';
-        langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
-        langBtn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
-        document.documentElement.setAttribute('lang', lang);
-        document.documentElement.setAttribute('data-lang', lang);
-
-        document.querySelectorAll('[data-es][data-en]').forEach(el => {
-            const val = el.getAttribute(`data-${lang}`);
-            if (!val) return;
-            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = val;
-            else el.textContent = val;
-        });
-    });
-}
+// ===== HERO: pase automático de fotos =====
+(() => {
+    const slides = document.querySelectorAll('.hero-slide');
+    if (slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+        if (document.hidden) return;
+        slides[i].classList.remove('is-active');
+        i = (i + 1) % slides.length;
+        slides[i].classList.add('is-active');
+    }, 6000);
+})();
 
 // ===== ENLACES QUE PRESELECCIONAN EL MOTIVO DEL FORMULARIO =====
 document.querySelectorAll('[data-prefill]').forEach(link => {
     link.addEventListener('click', () => {
         const select = document.getElementById('f-type');
         if (select) select.value = link.dataset.prefill;
-    });
-});
-
-// ===== CARRUSEL DE SPONSORS: pausa / reanudar (WCAG 2.2.2) =====
-document.querySelectorAll('.sponsors-carousel').forEach(carousel => {
-    const btn = carousel.querySelector('.sponsors-pause');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-        const paused = btn.getAttribute('aria-pressed') !== 'true';
-        btn.setAttribute('aria-pressed', String(paused));
-        carousel.classList.toggle('is-paused', paused);
     });
 });
 
@@ -77,7 +58,6 @@ if (form) {
     const errMail = document.getElementById('form-error-mail');
     const btn = form.querySelector('button[type="submit"]');
     const btnLabel = btn.querySelector('span');
-    const isEn = () => document.documentElement.getAttribute('lang') === 'en';
     const show = (el) => [okBox, errBox, invalidBox].forEach(b => { if (b) b.hidden = b !== el; });
 
     form.addEventListener('submit', async (e) => {
@@ -89,13 +69,13 @@ if (form) {
         }
 
         const data = new FormData(form);
-        data.append('lang', isEn() ? 'en' : 'es');
+        data.append('lang', 'es');
         data.append('page', location.href);
 
         const prevLabel = btnLabel.textContent;
         btn.disabled = true;
         btn.setAttribute('aria-busy', 'true');
-        btnLabel.textContent = isEn() ? 'Sending…' : 'Enviando…';
+        btnLabel.textContent = 'Enviando…';
         show(null);
 
         let ok = false;
