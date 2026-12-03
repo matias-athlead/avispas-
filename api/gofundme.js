@@ -8,8 +8,12 @@ module.exports = async (req, res) => {
         return res.status(405).json({ error: 'method not allowed' });
     }
     try {
-        const r = await fetch(URL, {
+        // Parámetro único + no-cache: GoFundMe cachea su página hasta 15 min en su CDN.
+        const r = await fetch(`${URL}?_=${Date.now()}`, {
+            cache: 'no-store',
             headers: {
+                'Cache-Control': 'no-cache',
+                'Pragma': 'no-cache',
                 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
                 'Accept': 'text/html',
                 'Accept-Language': 'es-ES,es;q=0.9'
