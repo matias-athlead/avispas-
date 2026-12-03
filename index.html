@@ -23,9 +23,8 @@
     <meta name="twitter:description" content="Más de 40 kg de material escolar, ropa y mantas, entregados en mano. Salida: 6 de febrero de 2027.">
     <meta name="twitter:image" content="https://avispas-racing.vercel.app/assets/images/ur-peugeot205-hero.jpg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="assets/images/ur-peugeot205-hero.jpg">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -74,10 +73,10 @@
         <!-- ===== HERO ===== -->
         <section class="hero" id="top">
             <div class="hero-slides" aria-hidden="true">
-                <img class="hero-slide is-active" src="assets/images/ur-peugeot205-hero.jpg" alt="" fetchpriority="high" style="--m-pos: 74% 50%">
-                <img class="hero-slide" src="assets/images/ur-kids-delivery.jpg" alt="" loading="lazy" style="--m-pos: 58% 50%">
-                <img class="hero-slide" src="assets/images/ur-peugeot205-dunes.jpg" alt="" loading="lazy" style="--m-pos: 84% 50%">
-                <img class="hero-slide" src="assets/images/ur-kids-team.jpg" alt="" loading="lazy" style="--m-pos: 46% 50%">
+                <img class="hero-slide is-active" src="assets/images/ur-peugeot205-hero.jpg" alt="" fetchpriority="high">
+                <img class="hero-slide" src="assets/images/ur-kids-delivery.jpg" alt="" loading="lazy">
+                <img class="hero-slide" src="assets/images/ur-peugeot205-dunes.jpg" alt="" loading="lazy">
+                <img class="hero-slide" src="assets/images/ur-kids-team.jpg" alt="" loading="lazy">
             </div>
             <div class="wrap hero-inner">
                 <h1 class="hero-title">Llevamos material escolar al sur de Marruecos.</h1>
@@ -300,29 +299,23 @@
                                 <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="Lycée Français de Barcelone" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/apelfb.png" alt="APE del Lycée Français de Barcelone" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/esade.svg" alt="Esade" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile sponsor-text">Esade Motor</li>
+                                <li class="sponsor-tile sponsor-tile-dark"><img src="assets/logos/esademotor.jpg" alt="Esade Motor" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/uniraid.png" alt="UniRaid" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="Caritas International" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/rcpb.png" alt="Real Club de Polo de Barcelona" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/hoyvoy.png" alt="Autoescuela hoy-voy" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/tiobigotes.svg" alt="Tío Bigotes" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/almaenpena.png" alt="Alma en Pena" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/thekilite.png" alt="The Kilite" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/brantz.jpg" alt="Brantz Rallymeters" loading="lazy" decoding="async"></li>
                             </ul>
                             <ul class="sponsor-group" aria-hidden="true">
                                 <li class="sponsor-tile"><img src="assets/logos/lfb.jpg" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/apelfb.png" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/esade.svg" alt="" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile sponsor-text">Esade Motor</li>
+                                <li class="sponsor-tile sponsor-tile-dark"><img src="assets/logos/esademotor.jpg" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/uniraid.png" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/caritas.svg" alt="" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/rcpb.png" alt="" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/hoyvoy.png" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/tiobigotes.svg" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/almaenpena.png" alt="" loading="lazy" decoding="async"></li>
                                 <li class="sponsor-tile"><img src="assets/logos/thekilite.png" alt="" loading="lazy" decoding="async"></li>
-                                <li class="sponsor-tile"><img src="assets/logos/brantz.jpg" alt="" loading="lazy" decoding="async"></li>
                             </ul>
                         </div>
                     </div>
@@ -394,18 +387,18 @@
                         <label for="f-msg">Mensaje</label>
                         <textarea id="f-msg" name="message" rows="5" required></textarea>
                     </div>
+                    <label class="consent" for="f-consent">
+                        <input type="checkbox" id="f-consent" name="consent" value="si" required>
+                        <span>He leído la <a href="/privacidad.html">política de privacidad</a> y acepto que usemos mis datos para responder a mi mensaje.</span>
+                    </label>
                     <button type="submit" class="btn btn-primary btn-full"><span>Enviar mensaje</span></button>
+                    <p class="form-legal">Responsable: Avispas Racing (Manuel Broggi). Finalidad: contestar tu mensaje. Tus datos se guardan en Google y no se ceden a nadie más. Puedes acceder a ellos, corregirlos o borrarlos escribiendo a broggimanuel@gmail.com. Más información en la <a href="/privacidad.html">política de privacidad</a>.</p>
                     <div class="form-status" id="form-status" role="status" aria-live="polite">
                         <div class="form-ok" id="form-ok" hidden>
                             <strong>Mensaje enviado.</strong>
                             <span>Gracias por escribirnos. Te respondemos en unos días.</span>
                         </div>
-                        <div class="form-error" id="form-error" hidden>
-                            <strong>No se pudo enviar el mensaje.</strong>
-                            <span>Inténtalo otra vez o escríbenos por email:</span>
-                            <a href="#" id="form-error-mail">Abrir email</a>
-                        </div>
-                        <div class="form-invalid" id="form-invalid" hidden>Faltan datos: nombre, un email válido y el mensaje son obligatorios.</div>
+                        <div class="form-invalid" id="form-invalid" hidden>Faltan datos: nombre, un email válido, el mensaje y aceptar la política de privacidad.</div>
                     </div>
                 </form>
             </div>
@@ -424,6 +417,11 @@
                 <li><a href="mailto:broggimanuel@gmail.com">Email</a></li>
             </ul>
         </div>
+        <nav class="wrap footer-legal" aria-label="Legal">
+            <a href="/aviso-legal.html">Aviso legal y condiciones</a>
+            <a href="/privacidad.html">Privacidad</a>
+            <a href="/cookies.html">Cookies</a>
+        </nav>
         <p class="wrap footer-credit">© 2026 Avispas Racing · Fotos de ediciones anteriores: UniRaid (uniraid.org) · Los logos pertenecen a sus marcas.</p>
     </footer>
 

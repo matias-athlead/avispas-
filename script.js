@@ -200,12 +200,10 @@ const form = document.getElementById('contact-form');
 if (form) {
     const endpoint = (form.dataset.endpoint || '').trim();
     const okBox = document.getElementById('form-ok');
-    const errBox = document.getElementById('form-error');
     const invalidBox = document.getElementById('form-invalid');
-    const errMail = document.getElementById('form-error-mail');
     const btn = form.querySelector('button[type="submit"]');
     const btnLabel = btn.querySelector('span');
-    const show = (el) => [okBox, errBox, invalidBox].forEach(b => { if (b) b.hidden = b !== el; });
+    const show = (el) => [okBox, invalidBox].forEach(b => { if (b) b.hidden = b !== el; });
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -244,8 +242,8 @@ if (form) {
             show(okBox);
             okBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
-            if (errMail) errMail.href = mailtoFrom(data);
-            show(errBox);
+            // Sin conexión con Google: abrimos el email de la persona con el mensaje ya escrito.
+            window.location.href = mailtoFrom(data);
         }
     });
 }
