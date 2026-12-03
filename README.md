@@ -15,8 +15,9 @@ Página web oficial del equipo Avispas Racing para el UniRaid 2027. Un rally sol
 
 - ✅ Responsive (móvil, tablet, iPad, desktop)
 - ✅ Enfoque solidario: qué llevamos, por qué y cómo ayudar
-- ✅ Carrusel de sponsors con pausa accesible
-- ✅ Secciones: Portada con pase de fotos, Por qué, Qué llevamos, Cómo ayudar, Entregas, Empresas, Ruta, Equipo, Contacto
+- ✅ Zona de donar: contador en directo (función /api/gofundme), importe libre
+- ✅ Carrusel de sponsors
+- ✅ Secciones: Portada con pase de fotos, Por qué, Qué llevamos, Donar (contador en directo de GoFundMe), Cómo ayudar, Entregas, Empresas, Ruta, Equipo, Contacto
 - ✅ Paquetes de sponsorship (Bronce, Oro, Platino)
 - ✅ Formulario de contacto funcional
 - ✅ Motion graphics (parallax, tilt cards, magnetic buttons, cursor glow)

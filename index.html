@@ -50,7 +50,7 @@
                 <a href="#contacto">Contacto</a>
             </nav>
             <div class="header-actions">
-                <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-donate">Donar</a>
+                <a href="#donar" class="btn btn-primary btn-sm header-donate">Donar</a>
                 <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav">
                     <span class="sr-only">Abrir menú</span>
                     <span class="menu-bars" aria-hidden="true"></span>
@@ -65,7 +65,7 @@
             <a href="#ruta">La ruta</a>
             <a href="#equipo">Quiénes somos</a>
             <a href="#contacto">Contacto</a>
-            <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary">Donar en GoFundMe</a>
+            <a href="#donar" class="btn btn-primary">Donar</a>
         </nav>
     </header>
 
@@ -82,14 +82,14 @@
                 <h1 class="hero-title">Material escolar para las aldeas del sur de Marruecos, entregado en mano.</h1>
                 <p class="hero-lead">El 6 de febrero de 2027 salimos de Barcelona en un Peugeot 205 cargado con más de 40 kg de cuadernos, libros, ropa de abrigo y mantas. Recorremos 3.000 km con el rally solidario UniRaid para dejarlo escuela por escuela.</p>
                 <div class="hero-actions">
-                    <a href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener" class="btn btn-primary">Donar en GoFundMe</a>
+                    <a href="#donar" class="btn btn-primary">Donar lo que quieras</a>
                     <a href="#contacto" class="btn btn-light" data-prefill="material">Donar material</a>
                 </div>
                 <dl class="hero-facts">
                     <div><dt>Material</dt><dd>+40 kg</dd></div>
                     <div><dt>Recorrido</dt><dd>3.000 km</dd></div>
                     <div><dt>Salida</dt><dd>6 feb 2027</dd></div>
-                    <div><dt>Objetivo</dt><dd>4.000 €</dd></div>
+                    <div><dt>Recaudado</dt><dd><span data-live="raised">16 €</span> <small>de <span data-live="goal">900 €</span></small></dd></div>
                 </dl>
             </div>
         </section>
@@ -147,6 +147,62 @@
             </div>
         </section>
 
+        <!-- ===== DONAR ===== -->
+        <section class="section donate" id="donar">
+            <div class="wrap donate-grid">
+                <div class="dz-panel" id="dz-panel" data-raised="16" data-goal="900" data-donations="1">
+                    <p class="dz-label"><span class="dz-live-dot" aria-hidden="true"></span> Recaudado en GoFundMe</p>
+                    <p class="dz-amount" aria-live="polite"><span id="dz-raised">16</span> €</p>
+                    <p class="dz-goal">de <span id="dz-goal">900</span> € de objetivo · <strong><span id="dz-pct">2</span> %</strong></p>
+
+                    <div class="dz-bar" role="progressbar" aria-label="Progreso de la recaudación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="2" id="dz-bar">
+                        <div class="dz-fill" id="dz-fill"></div>
+                        <div class="dz-preview" id="dz-preview"></div>
+                        <img class="dz-marker" id="dz-marker" src="assets/logo/avispas-escudo.svg" alt="" width="40" height="40">
+                    </div>
+                    <div class="dz-scale" aria-hidden="true"><span>0 €</span><span id="dz-goal-scale">900 €</span></div>
+
+                    <dl class="dz-stats">
+                        <div><dt>Donaciones</dt><dd id="dz-count">1</dd></div>
+                        <div><dt>Faltan para el objetivo</dt><dd><span id="dz-left">884</span> €</dd></div>
+                        <div><dt>Días para salir</dt><dd id="dz-days">65</dd></div>
+                    </dl>
+                    <p class="dz-updated" id="dz-updated">Datos de GoFundMe.</p>
+                </div>
+
+                <div class="dz-form">
+                    <h2>Dona lo que quieras.</h2>
+                    <p class="dz-intro">Elige una cantidad o escribe la tuya. Te llevamos a GoFundMe con el importe ya puesto y allí terminas el pago.</p>
+
+                    <fieldset class="dz-amounts">
+                        <legend class="sr-only">Cantidad a donar</legend>
+                        <label class="dz-chip"><input type="radio" name="dz-amount" value="5"><span>5 €</span></label>
+                        <label class="dz-chip"><input type="radio" name="dz-amount" value="10"><span>10 €</span></label>
+                        <label class="dz-chip"><input type="radio" name="dz-amount" value="20" checked><span>20 €</span></label>
+                        <label class="dz-chip"><input type="radio" name="dz-amount" value="50"><span>50 €</span></label>
+                        <label class="dz-chip"><input type="radio" name="dz-amount" value="100"><span>100 €</span></label>
+                    </fieldset>
+
+                    <div class="dz-custom">
+                        <label for="dz-other">Otra cantidad</label>
+                        <div class="dz-input">
+                            <input type="number" id="dz-other" inputmode="decimal" min="1" max="100000" step="1" placeholder="Escribe la cantidad">
+                            <span aria-hidden="true">€</span>
+                        </div>
+                    </div>
+
+                    <p class="dz-impact" id="dz-impact" aria-live="polite">Con <strong>20 €</strong> la barra pasaría del 2 % al 4 %.</p>
+
+                    <a class="btn btn-primary dz-go" id="dz-go" href="https://www.gofundme.com/f/uniraid-2027-y72jq/donate?amount=20" target="_blank" rel="noopener">
+                        <span id="dz-go-label">Donar 20 € en GoFundMe</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                    </a>
+                    <p class="dz-small">El pago se hace en GoFundMe. Nosotros no vemos tus datos de pago.</p>
+                    <p class="dz-small"><a href="#contacto" data-prefill="material">¿Prefieres donar material? Escríbenos</a></p>
+                </div>
+            </div>
+        </section>
+
         <!-- ===== CÓMO AYUDAR ===== -->
         <section class="section section-ink" id="ayudar">
             <div class="wrap">
@@ -154,10 +210,10 @@
                     <h2>Cuatro formas de ayudar, de la más rápida a la más sencilla.</h2>
                 </div>
                 <div class="help-grid">
-                    <a class="help-item help-main" href="https://gofund.me/cc8a4b1bc" target="_blank" rel="noopener">
-                        <h3>Dona en GoFundMe</h3>
-                        <p>Cada euro va al viaje y al material. Queremos llegar a 4.000 €.</p>
-                        <span class="help-link">Ir a GoFundMe</span>
+                    <a class="help-item help-main" href="#donar">
+                        <h3>Dona lo que quieras</h3>
+                        <p>Desde 1 €, por GoFundMe. Cada euro va al viaje y al material.</p>
+                        <span class="help-link">Ver el contador</span>
                     </a>
                     <a class="help-item" href="#contacto" data-prefill="material">
                         <h3>Dona material</h3>
@@ -167,7 +223,7 @@
                     <a class="help-item" href="#sponsors">
                         <h3>Patrocina como empresa</h3>
                         <p>Tu aportación cubre el viaje y el material, y tu marca viaja con nosotros.</p>
-                        <span class="help-link">Ver patrocinio</span>
+                        <span class="help-link">Ver empresas</span>
                     </a>
                     <a class="help-item" href="https://www.instagram.com/avispasracing" target="_blank" rel="noopener">
                         <h3>Compártelo</h3>
@@ -243,44 +299,13 @@
                     </div>
                 </div>
 
-                <div class="tiers">
-                    <article class="tier">
-                        <h3>Bronce</h3>
-                        <p class="tier-price">100 – 300 €</p>
-                        <ul>
-                            <li>Pegatina en aleta delantera o trasera</li>
-                            <li>Logo en el Instagram de Avispas Racing y de UniRaid</li>
-                            <li>Mención en stories y reels</li>
-                            <li>Logo en esta web</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn-outline" data-prefill="sponsor-bronze">Elegir Bronce</a>
-                    </article>
-                    <article class="tier tier-strong">
-                        <h3>Oro</h3>
-                        <p class="tier-price">500 – 1.000 €</p>
-                        <ul>
-                            <li>Todo lo del plan Bronce</li>
-                            <li>Vinilo grande en la puerta lateral del 205</li>
-                            <li>Vídeo dedicado desde el desierto</li>
-                            <li>Contenido exclusivo para tu marca</li>
-                            <li>Presencia en el vídeo resumen</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn-primary" data-prefill="sponsor-gold">Elegir Oro</a>
-                    </article>
-                    <article class="tier">
-                        <h3>Platino</h3>
-                        <p class="tier-price">1.000 € +</p>
-                        <ul>
-                            <li>Todo lo del plan Oro</li>
-                            <li>Logo principal en todo el capó</li>
-                            <li>Parasol delantero con tu marca</li>
-                            <li>Nombre del equipo: Avispas x tu marca</li>
-                            <li>Derechos de uso publicitario del material grabado</li>
-                        </ul>
-                        <a href="#contacto" class="btn btn-outline" data-prefill="sponsor-platinum">Elegir Platino</a>
-                    </article>
+                <div class="sponsor-cta">
+                    <div>
+                        <h3>¿Tu empresa quiere estar aquí?</h3>
+                        <p>Tu aportación cubre el viaje y el material. Tu logo va en el 205, en esta web y en la cuenta de UniRaid, con unos 30.000 seguidores.</p>
+                    </div>
+                    <a href="#contacto" class="btn btn-outline" data-prefill="sponsor">Hablar con nosotros</a>
                 </div>
-                <p class="note">Los patrocinadores también salen en la cuenta oficial de UniRaid, con unos 30.000 seguidores.</p>
             </div>
         </section>
 
@@ -361,9 +386,7 @@
                         <select id="f-type" name="type">
                             <option value="material">Quiero donar material</option>
                             <option value="no-collab-question">Tengo una pregunta</option>
-                            <option value="sponsor-bronze">Patrocinio Bronce (100–300 €)</option>
-                            <option value="sponsor-gold">Patrocinio Oro (500–1.000 €)</option>
-                            <option value="sponsor-platinum">Patrocinio Platino (1.000 € +)</option>
+                            <option value="sponsor">Quiero patrocinar como empresa</option>
                         </select>
                     </div>
                     <div class="field">
