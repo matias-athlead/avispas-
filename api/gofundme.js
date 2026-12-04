@@ -1,4 +1,4 @@
-// Devuelve lo recaudado en la campaña de GoFundMe (cache 5 min en el CDN de Vercel).
+// Devuelve lo recaudado en la campaña de GoFundMe (cache 20 s en el CDN de Vercel).
 const CAMPAIGN = 'uniraid-2027-y72jq';
 const URL = `https://www.gofundme.com/f/${CAMPAIGN}`;
 
@@ -30,7 +30,8 @@ module.exports = async (req, res) => {
         res.setHeader('Cache-Control', 's-maxage=20, stale-while-revalidate=40');
         res.status(200).json({
             raised: f.currentAmount?.amount ?? 0,
-            goal: f.goalAmount?.amount ?? 0,
+            // GoFundMe muestra a veces un objetivo automático ("SYSTEM") más bajo; usamos el que fijamos nosotros.
+            goal: f.userDefinedGoalAmount?.amount || f.goalAmount?.amount || 0,
             currency: f.currentAmount?.currencyCode || 'EUR',
             donations: f.donationCount ?? 0,
             updated: new Date().toISOString()
